@@ -21,6 +21,15 @@ func (e EventType) ToPointer() *EventType {
 	return &e
 }
 
+// EventTypeValues returns every known EventType value in schema order.
+func EventTypeValues() []EventType {
+	return []EventType{
+		EventTypeUsage,
+		EventTypeFee,
+		EventTypeDiscount,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EventType) IsExact() bool {
 	if e != nil {
@@ -42,6 +51,14 @@ const (
 
 func (e InvoiceLineItemPaymentTerm) ToPointer() *InvoiceLineItemPaymentTerm {
 	return &e
+}
+
+// InvoiceLineItemPaymentTermValues returns every known InvoiceLineItemPaymentTerm value in schema order.
+func InvoiceLineItemPaymentTermValues() []InvoiceLineItemPaymentTerm {
+	return []InvoiceLineItemPaymentTerm{
+		InvoiceLineItemPaymentTermInAdvance,
+		InvoiceLineItemPaymentTermInArrears,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -67,11 +84,60 @@ func (e InvoiceLineItemLineItemType) ToPointer() *InvoiceLineItemLineItemType {
 	return &e
 }
 
+// InvoiceLineItemLineItemTypeValues returns every known InvoiceLineItemLineItemType value in schema order.
+func InvoiceLineItemLineItemTypeValues() []InvoiceLineItemLineItemType {
+	return []InvoiceLineItemLineItemType{
+		InvoiceLineItemLineItemTypeCharge,
+		InvoiceLineItemLineItemTypeRefund,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *InvoiceLineItemLineItemType) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "charge", "refund":
+			return true
+		}
+	}
+	return false
+}
+
+// InvoiceLineItemType - The kind of the stored line. New values may be added, so treat an unrecognised one as a line of an unknown kind rather than failing. A `credit_draw` line records the credits a credit price drew from the customer's credit pool and bills no money; a `credit_overage` line bills the credits no pool grant could cover.
+type InvoiceLineItemType string
+
+const (
+	InvoiceLineItemTypeFee           InvoiceLineItemType = "fee"
+	InvoiceLineItemTypeMetered       InvoiceLineItemType = "metered"
+	InvoiceLineItemTypeCreditDraw    InvoiceLineItemType = "credit_draw"
+	InvoiceLineItemTypeCreditOverage InvoiceLineItemType = "credit_overage"
+	InvoiceLineItemTypeManual        InvoiceLineItemType = "manual"
+	InvoiceLineItemTypeDiscount      InvoiceLineItemType = "discount"
+	InvoiceLineItemTypeAdjustment    InvoiceLineItemType = "adjustment"
+)
+
+func (e InvoiceLineItemType) ToPointer() *InvoiceLineItemType {
+	return &e
+}
+
+// InvoiceLineItemTypeValues returns every known InvoiceLineItemType value in schema order.
+func InvoiceLineItemTypeValues() []InvoiceLineItemType {
+	return []InvoiceLineItemType{
+		InvoiceLineItemTypeFee,
+		InvoiceLineItemTypeMetered,
+		InvoiceLineItemTypeCreditDraw,
+		InvoiceLineItemTypeCreditOverage,
+		InvoiceLineItemTypeManual,
+		InvoiceLineItemTypeDiscount,
+		InvoiceLineItemTypeAdjustment,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *InvoiceLineItemType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "fee", "metered", "credit_draw", "credit_overage", "manual", "discount", "adjustment":
 			return true
 		}
 	}
@@ -107,7 +173,7 @@ type InvoiceLineItem struct {
 	MetricDescription string `json:"metricDescription"`
 	// Human-readable name of the billable metric or fee
 	MetricName string `json:"metricName"`
-	// Measurement unit label. Sample values: 'calls' for API calls, 'GB' for storage, 'hours' for compute time, 'tokens' for LLM tokens, 'charge' for fees
+	// What quantity counts. Sample values: 'calls' for API calls, 'GB' for storage, 'hours' for compute time, 'tokens' for LLM tokens, 'charge' for fees. On a `credit_overage` line, the short name of the price's pricing unit, such as 'credits': its quantity is credits and its unitPrice is money per credit. On a `credit_draw` line, the metric's unit: its quantity is usage.
 	MetricUnit string `json:"metricUnit"`
 	// Quantity of usage. Negative for refunds.
 	Quantity float64 `json:"quantity"`
@@ -119,8 +185,12 @@ type InvoiceLineItem struct {
 	TotalPrice string `json:"totalPrice"`
 	// Total tax in decimal dollars. Negative for refunds.
 	TotalTax string `json:"totalTax"`
-	// Unit price in decimal dollars
-	UnitPrice string `json:"unitPrice"`
+	// Unit price in decimal dollars. `null` on a `credit_draw` line, which draws credits and bills at no rate.
+	UnitPrice *string `json:"unitPrice"`
+	// The kind of the stored line. New values may be added, so treat an unrecognised one as a line of an unknown kind rather than failing. A `credit_draw` line records the credits a credit price drew from the customer's credit pool and bills no money; a `credit_overage` line bills the credits no pool grant could cover.
+	Type *InvoiceLineItemType `json:"type,omitzero"`
+	// Credits a `credit_draw` line draws from the customer's credit pool for its period, as a decimal string. `null` on every other line type.
+	Credits *string `json:"credits"`
 	// How the line's amount before tax was calculated: a trace of one evaluation, saved when the invoice was calculated and fixed once it is issued. Returned only with `expand=lineProvenance`. Every field but `status` is present when `status` is `recorded`. Every number is a plain decimal string.
 	Provenance *LineProvenance `json:"provenance,omitzero"`
 }
@@ -276,11 +346,25 @@ func (i *InvoiceLineItem) GetTotalTax() string {
 	return i.TotalTax
 }
 
-func (i *InvoiceLineItem) GetUnitPrice() string {
+func (i *InvoiceLineItem) GetUnitPrice() *string {
 	if i == nil {
-		return ""
+		return nil
 	}
 	return i.UnitPrice
+}
+
+func (i *InvoiceLineItem) GetType() *InvoiceLineItemType {
+	if i == nil {
+		return nil
+	}
+	return i.Type
+}
+
+func (i *InvoiceLineItem) GetCredits() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Credits
 }
 
 func (i *InvoiceLineItem) GetProvenance() *LineProvenance {

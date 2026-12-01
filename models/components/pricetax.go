@@ -20,6 +20,14 @@ func (e SupplyScope) ToPointer() *SupplyScope {
 	return &e
 }
 
+// SupplyScopeValues returns every known SupplyScope value in schema order.
+func SupplyScopeValues() []SupplyScope {
+	return []SupplyScope{
+		SupplyScopeInScope,
+		SupplyScopeOutsideScope,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SupplyScope) IsExact() bool {
 	if e != nil {
@@ -40,6 +48,13 @@ const (
 
 func (e OutsideScopeLabel) ToPointer() *OutsideScopeLabel {
 	return &e
+}
+
+// OutsideScopeLabelValues returns every known OutsideScopeLabel value in schema order.
+func OutsideScopeLabelValues() []OutsideScopeLabel {
+	return []OutsideScopeLabel{
+		OutsideScopeLabelCashback,
+	}
 }
 func (e *OutsideScopeLabel) UnmarshalJSON(data []byte) error {
 	var v string

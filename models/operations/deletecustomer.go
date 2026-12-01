@@ -29,6 +29,13 @@ const (
 func (e Error) ToPointer() *Error {
 	return &e
 }
+
+// ErrorValues returns every known Error value in schema order.
+func ErrorValues() []Error {
+	return []Error{
+		ErrorConflict,
+	}
+}
 func (e *Error) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -51,17 +58,30 @@ const (
 	DeleteCustomerTypeDisputes              DeleteCustomerType = "disputes"
 	DeleteCustomerTypeEntitlements          DeleteCustomerType = "entitlements"
 	DeleteCustomerTypeSubscriptionProposals DeleteCustomerType = "subscriptionProposals"
+	DeleteCustomerTypeContracts             DeleteCustomerType = "contracts"
 )
 
 func (e DeleteCustomerType) ToPointer() *DeleteCustomerType {
 	return &e
 }
 
+// DeleteCustomerTypeValues returns every known DeleteCustomerType value in schema order.
+func DeleteCustomerTypeValues() []DeleteCustomerType {
+	return []DeleteCustomerType{
+		DeleteCustomerTypeSubscriptions,
+		DeleteCustomerTypeInvoices,
+		DeleteCustomerTypeDisputes,
+		DeleteCustomerTypeEntitlements,
+		DeleteCustomerTypeSubscriptionProposals,
+		DeleteCustomerTypeContracts,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeleteCustomerType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "subscriptions", "invoices", "disputes", "entitlements", "subscriptionProposals":
+		case "subscriptions", "invoices", "disputes", "entitlements", "subscriptionProposals", "contracts":
 			return true
 		}
 	}

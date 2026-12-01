@@ -74,3 +74,101 @@ func (u *UpdateItemRequest) GetBody() UpdateItemRequestBody {
 	}
 	return u.Body
 }
+
+type UpdateItemStatus string
+
+const (
+	UpdateItemStatusScheduled UpdateItemStatus = "scheduled"
+	UpdateItemStatusActive    UpdateItemStatus = "active"
+)
+
+func (e UpdateItemStatus) ToPointer() *UpdateItemStatus {
+	return &e
+}
+
+// UpdateItemStatusValues returns every known UpdateItemStatus value in schema order.
+func UpdateItemStatusValues() []UpdateItemStatus {
+	return []UpdateItemStatus{
+		UpdateItemStatusScheduled,
+		UpdateItemStatusActive,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *UpdateItemStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "scheduled", "active":
+			return true
+		}
+	}
+	return false
+}
+
+type Contract struct {
+	ID     *string           `json:"id,omitzero"`
+	Status *UpdateItemStatus `json:"status,omitzero"`
+}
+
+func (c *Contract) GetID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ID
+}
+
+func (c *Contract) GetStatus() *UpdateItemStatus {
+	if c == nil {
+		return nil
+	}
+	return c.Status
+}
+
+type UpdateItemDetails struct {
+	// ITEM_IN_LIVE_CONTRACT when a live contract's line uses the item.
+	Code   *string `json:"code,omitzero"`
+	ItemID *string `json:"itemId,omitzero"`
+	// How many live contracts use the item.
+	Count *int64 `json:"count,omitzero"`
+	// Up to five of the live contracts that use the item.
+	Contracts []Contract `json:"contracts,omitzero"`
+}
+
+func (u UpdateItemDetails) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateItemDetails) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateItemDetails) GetCode() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Code
+}
+
+func (u *UpdateItemDetails) GetItemID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.ItemID
+}
+
+func (u *UpdateItemDetails) GetCount() *int64 {
+	if u == nil {
+		return nil
+	}
+	return u.Count
+}
+
+func (u *UpdateItemDetails) GetContracts() []Contract {
+	if u == nil {
+		return nil
+	}
+	return u.Contracts
+}

@@ -20,6 +20,16 @@ func (e SourceEventStatus) ToPointer() *SourceEventStatus {
 	return &e
 }
 
+// SourceEventStatusValues returns every known SourceEventStatus value in schema order.
+func SourceEventStatusValues() []SourceEventStatus {
+	return []SourceEventStatus{
+		SourceEventStatusPending,
+		SourceEventStatusProcessed,
+		SourceEventStatusFailed,
+		SourceEventStatusRejected,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SourceEventStatus) IsExact() bool {
 	if e != nil {

@@ -3,9 +3,9 @@
 package components
 
 type GroupTrendEntry struct {
-	// Unique identifier for the group (e.g. plan ID, or 'other')
+	// Unique identifier for the group: a plan ID, 'none' for invoices with no plan, or 'other'
 	GroupKey string `json:"groupKey"`
-	// Human-readable label for the group (e.g. plan name)
+	// Human-readable label for the group: a plan name, 'No plan', or 'Other'
 	GroupLabel string `json:"groupLabel"`
 	// Revenue for this group in this bucket, computed exactly as netRevenue. A group outside the top N, or with only a refund in the window, counts under 'other'.
 	Revenue string `json:"revenue"`

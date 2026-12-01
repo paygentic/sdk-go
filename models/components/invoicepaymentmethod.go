@@ -18,6 +18,14 @@ const (
 func (e InvoicePaymentMethod) ToPointer() *InvoicePaymentMethod {
 	return &e
 }
+
+// InvoicePaymentMethodValues returns every known InvoicePaymentMethod value in schema order.
+func InvoicePaymentMethodValues() []InvoicePaymentMethod {
+	return []InvoicePaymentMethod{
+		InvoicePaymentMethodOutOfBand,
+		InvoicePaymentMethodHostedLink,
+	}
+}
 func (e *InvoicePaymentMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

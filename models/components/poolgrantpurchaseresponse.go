@@ -19,6 +19,13 @@ const (
 func (e PoolGrantPurchaseResponseObject) ToPointer() *PoolGrantPurchaseResponseObject {
 	return &e
 }
+
+// PoolGrantPurchaseResponseObjectValues returns every known PoolGrantPurchaseResponseObject value in schema order.
+func PoolGrantPurchaseResponseObjectValues() []PoolGrantPurchaseResponseObject {
+	return []PoolGrantPurchaseResponseObject{
+		PoolGrantPurchaseResponseObjectGrantPurchase,
+	}
+}
 func (e *PoolGrantPurchaseResponseObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

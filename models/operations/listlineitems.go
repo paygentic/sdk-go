@@ -19,6 +19,14 @@ const (
 func (e ListLineItemsStatus) ToPointer() *ListLineItemsStatus {
 	return &e
 }
+
+// ListLineItemsStatusValues returns every known ListLineItemsStatus value in schema order.
+func ListLineItemsStatusValues() []ListLineItemsStatus {
+	return []ListLineItemsStatus{
+		ListLineItemsStatusPending,
+		ListLineItemsStatusInvoiced,
+	}
+}
 func (e *ListLineItemsStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

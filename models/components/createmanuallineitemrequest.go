@@ -9,15 +9,19 @@ import (
 )
 
 type CreateManualLineItemRequest struct {
-	// The subscription ID. Exactly one of subscriptionId or invoiceId must be provided.
+	// The subscription ID. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided.
 	SubscriptionID *string `json:"subscriptionId,omitzero"`
-	// The invoice ID to attach this item directly to. Exactly one of subscriptionId or invoiceId must be provided. The invoice must be in ACTIVE or CLOSING state.
+	// A line of one of your contracts, for a correction or a back-bill on that line. The contract and its version in force are read from it, and the line is in the contract's currency. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided.
+	ContractLineID *string `json:"contractLineId,omitzero"`
+	// A customer of your merchant, for a line that belongs to the customer only, with no subscription. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided.
+	CustomerID *string `json:"customerId,omitzero"`
+	// The invoice ID to attach this item directly to. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. The invoice must be ACTIVE or CLOSING; any other status is refused with 409.
 	InvoiceID *string `json:"invoiceId,omitzero"`
 	// Human-readable label shown on the invoice.
 	DisplayName string `json:"displayName"`
 	// Optional longer description shown on the invoice.
 	Description optionalnullable.OptionalNullable[string] `json:"description,omitzero"`
-	// ISO 4217 currency code (e.g., USD). Must match the subscription or invoice currency.
+	// ISO 4217 currency code (e.g., USD). Must match the subscription, contract or invoice currency. A line with customerId is invoiced in this currency.
 	Currency string `json:"currency"`
 	// Number of units.
 	Quantity float64 `json:"quantity"`
@@ -51,6 +55,20 @@ func (c *CreateManualLineItemRequest) GetSubscriptionID() *string {
 		return nil
 	}
 	return c.SubscriptionID
+}
+
+func (c *CreateManualLineItemRequest) GetContractLineID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ContractLineID
+}
+
+func (c *CreateManualLineItemRequest) GetCustomerID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.CustomerID
 }
 
 func (c *CreateManualLineItemRequest) GetInvoiceID() *string {

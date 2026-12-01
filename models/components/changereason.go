@@ -17,6 +17,17 @@ func (e ChangeReason) ToPointer() *ChangeReason {
 	return &e
 }
 
+// ChangeReasonValues returns every known ChangeReason value in schema order.
+func ChangeReasonValues() []ChangeReason {
+	return []ChangeReason{
+		ChangeReasonCommercial,
+		ChangeReasonCorrection,
+		ChangeReasonMigration,
+		ChangeReasonUnspecified,
+		ChangeReasonContractual,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ChangeReason) IsExact() bool {
 	if e != nil {

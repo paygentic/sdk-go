@@ -8,26 +8,105 @@ import (
 	"time"
 )
 
-// LineItemType - The type of line item. 'discount' and 'adjustment' line items have negative subtotal/total amounts: 'discount' is a grant discount, 'adjustment' is a discount agreed on the subscription.
+// LineItemSourceType - `subscription` for a line of a subscription, `contract` for a line generated from a contract, `manual` for a manual line on a contract line or on a customer alone. More values may be added.
+type LineItemSourceType string
+
+const (
+	LineItemSourceTypeSubscription LineItemSourceType = "subscription"
+	LineItemSourceTypeContract     LineItemSourceType = "contract"
+	LineItemSourceTypeManual       LineItemSourceType = "manual"
+)
+
+func (e LineItemSourceType) ToPointer() *LineItemSourceType {
+	return &e
+}
+
+// LineItemSourceTypeValues returns every known LineItemSourceType value in schema order.
+func LineItemSourceTypeValues() []LineItemSourceType {
+	return []LineItemSourceType{
+		LineItemSourceTypeSubscription,
+		LineItemSourceTypeContract,
+		LineItemSourceTypeManual,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *LineItemSourceType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "subscription", "contract", "manual":
+			return true
+		}
+	}
+	return false
+}
+
+// LineItemSource - Where this line item came from: its subscription, a version of its contract, or a manual line. A manual line added to a subscription has the subscription as its source.
+type LineItemSource struct {
+	// `subscription` for a line of a subscription, `contract` for a line generated from a contract, `manual` for a manual line on a contract line or on a customer alone. More values may be added.
+	Type LineItemSourceType `json:"type"`
+	// The subscription or contract ID. On a `manual` line, the contract ID when the line was added to a contract line, else absent.
+	ID *string `json:"id,omitzero"`
+	// The contract version the line was generated from. Present only when `type` is `contract`.
+	Version *int64 `json:"version,omitzero"`
+}
+
+func (l *LineItemSource) GetType() LineItemSourceType {
+	if l == nil {
+		return LineItemSourceType("")
+	}
+	return l.Type
+}
+
+func (l *LineItemSource) GetID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.ID
+}
+
+func (l *LineItemSource) GetVersion() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.Version
+}
+
+// LineItemType - The type of line item. New values may be added, so treat an unrecognised one as a line of an unknown kind rather than failing. 'credit_draw' records the credits a credit price drew from the customer's credit pool and bills no money. 'credit_overage' bills the credits of its credit_draw line that no pool grant could cover. 'discount' and 'adjustment' line items have negative subtotal/total amounts: 'discount' is a grant discount, 'adjustment' is a discount agreed on the subscription.
 type LineItemType string
 
 const (
-	LineItemTypeFee        LineItemType = "fee"
-	LineItemTypeMetered    LineItemType = "metered"
-	LineItemTypeManual     LineItemType = "manual"
-	LineItemTypeDiscount   LineItemType = "discount"
-	LineItemTypeAdjustment LineItemType = "adjustment"
+	LineItemTypeFee           LineItemType = "fee"
+	LineItemTypeMetered       LineItemType = "metered"
+	LineItemTypeCreditDraw    LineItemType = "credit_draw"
+	LineItemTypeCreditOverage LineItemType = "credit_overage"
+	LineItemTypeManual        LineItemType = "manual"
+	LineItemTypeDiscount      LineItemType = "discount"
+	LineItemTypeAdjustment    LineItemType = "adjustment"
 )
 
 func (e LineItemType) ToPointer() *LineItemType {
 	return &e
 }
 
+// LineItemTypeValues returns every known LineItemType value in schema order.
+func LineItemTypeValues() []LineItemType {
+	return []LineItemType{
+		LineItemTypeFee,
+		LineItemTypeMetered,
+		LineItemTypeCreditDraw,
+		LineItemTypeCreditOverage,
+		LineItemTypeManual,
+		LineItemTypeDiscount,
+		LineItemTypeAdjustment,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *LineItemType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "fee", "metered", "manual", "discount", "adjustment":
+		case "fee", "metered", "credit_draw", "credit_overage", "manual", "discount", "adjustment":
 			return true
 		}
 	}
@@ -44,6 +123,14 @@ const (
 
 func (e LineItemStatus) ToPointer() *LineItemStatus {
 	return &e
+}
+
+// LineItemStatusValues returns every known LineItemStatus value in schema order.
+func LineItemStatusValues() []LineItemStatus {
+	return []LineItemStatus{
+		LineItemStatusPending,
+		LineItemStatusInvoiced,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -69,6 +156,14 @@ func (e LineItemPaymentTerm) ToPointer() *LineItemPaymentTerm {
 	return &e
 }
 
+// LineItemPaymentTermValues returns every known LineItemPaymentTerm value in schema order.
+func LineItemPaymentTermValues() []LineItemPaymentTerm {
+	return []LineItemPaymentTerm{
+		LineItemPaymentTermInAdvance,
+		LineItemPaymentTermInArrears,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *LineItemPaymentTerm) IsExact() bool {
 	if e != nil {
@@ -83,8 +178,10 @@ func (e *LineItemPaymentTerm) IsExact() bool {
 type LineItem struct {
 	// The line item ID
 	ID string `json:"id"`
-	// The subscription this line item belongs to
-	SubscriptionID string `json:"subscriptionId"`
+	// The subscription this line item belongs to. Absent on a line with no subscription.
+	SubscriptionID *string `json:"subscriptionId,omitzero"`
+	// Where this line item came from: its subscription, a version of its contract, or a manual line. A manual line added to a subscription has the subscription as its source.
+	Source LineItemSource `json:"source"`
 	// The customer ID that owns this line item
 	CustomerID string `json:"customerId"`
 	// The price this line was generated from, or `null` when the line has no originating charge. With `itemId` it says whether a missing tag is fixable: `priceId` set and `itemId` null means the charge was simply untagged, which tagging it and restamping resolves; both null means the line records a grant-credit purchase, which is deferred revenue and is never tagged. Any measure of outstanding mapping work must exclude the latter or it can never reach zero.
@@ -93,7 +190,7 @@ type LineItem struct {
 	ItemID optionalnullable.OptionalNullable[string] `json:"itemId,omitzero"`
 	// The invoice ID if this item has been invoiced
 	InvoiceID optionalnullable.OptionalNullable[string] `json:"invoiceId,omitzero"`
-	// The type of line item. 'discount' and 'adjustment' line items have negative subtotal/total amounts: 'discount' is a grant discount, 'adjustment' is a discount agreed on the subscription.
+	// The type of line item. New values may be added, so treat an unrecognised one as a line of an unknown kind rather than failing. 'credit_draw' records the credits a credit price drew from the customer's credit pool and bills no money. 'credit_overage' bills the credits of its credit_draw line that no pool grant could cover. 'discount' and 'adjustment' line items have negative subtotal/total amounts: 'discount' is a grant discount, 'adjustment' is a discount agreed on the subscription.
 	Type LineItemType `json:"type"`
 	// Whether this item is pending or already on an invoice
 	Status LineItemStatus `json:"status"`
@@ -113,10 +210,12 @@ type LineItem struct {
 	CalculatedAt optionalnullable.OptionalNullable[time.Time] `json:"calculatedAt,omitzero"`
 	// Units sold. Null for metered lines until invoice close
 	Quantity optionalnullable.OptionalNullable[string] `json:"quantity,omitzero"`
-	// Price per unit in invoice currency
-	UnitPrice string `json:"unitPrice"`
+	// Price per unit in invoice currency. Null on a `credit_draw` line, which draws credits and bills at no rate. A `credit_overage` line reports 0 until its invoice closes, then the rate that bills the overage
+	UnitPrice *string `json:"unitPrice"`
 	// Raw metered usage. Null for fee/manual lines
 	MeteredQuantity optionalnullable.OptionalNullable[string] `json:"meteredQuantity,omitzero"`
+	// Credits a `credit_draw` line draws from the customer's credit pool for its period, as a decimal string. `null` on every other line type.
+	Credits optionalnullable.OptionalNullable[string] `json:"credits,omitzero"`
 	// The subscription adjustments of type `usageDiscount` that reduced this line's billable `quantity`. Empty for every other line. Where this is non-empty, `quantity` is below `meteredQuantity` because an operator waived units, rather than because a grant covered them.
 	UsageDiscountIds []string `json:"usageDiscountIds,omitzero"`
 	// When the line falls due relative to the window it covers. A fee line carries its price's term; a metered line is stamped `in_arrears`, though metered rows predating that rule carry `null`. Manual, grant-discount and adjustment lines are billed on no term of their own and are `null`. `null` is listed in the enum as well as via `nullable` because OpenAPI 3.0 validators check the enum independently — `nullable: true` alone does not admit it, and createLineItem (which always returns null here) was emitting a schema-violating body.
@@ -157,11 +256,18 @@ func (l *LineItem) GetID() string {
 	return l.ID
 }
 
-func (l *LineItem) GetSubscriptionID() string {
+func (l *LineItem) GetSubscriptionID() *string {
 	if l == nil {
-		return ""
+		return nil
 	}
 	return l.SubscriptionID
+}
+
+func (l *LineItem) GetSource() LineItemSource {
+	if l == nil {
+		return LineItemSource{}
+	}
+	return l.Source
 }
 
 func (l *LineItem) GetCustomerID() string {
@@ -262,9 +368,9 @@ func (l *LineItem) GetQuantity() optionalnullable.OptionalNullable[string] {
 	return l.Quantity
 }
 
-func (l *LineItem) GetUnitPrice() string {
+func (l *LineItem) GetUnitPrice() *string {
 	if l == nil {
-		return ""
+		return nil
 	}
 	return l.UnitPrice
 }
@@ -274,6 +380,13 @@ func (l *LineItem) GetMeteredQuantity() optionalnullable.OptionalNullable[string
 		return nil
 	}
 	return l.MeteredQuantity
+}
+
+func (l *LineItem) GetCredits() optionalnullable.OptionalNullable[string] {
+	if l == nil {
+		return nil
+	}
+	return l.Credits
 }
 
 func (l *LineItem) GetUsageDiscountIds() []string {

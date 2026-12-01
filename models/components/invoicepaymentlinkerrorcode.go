@@ -15,6 +15,15 @@ func (e InvoicePaymentLinkErrorCode) ToPointer() *InvoicePaymentLinkErrorCode {
 	return &e
 }
 
+// InvoicePaymentLinkErrorCodeValues returns every known InvoicePaymentLinkErrorCode value in schema order.
+func InvoicePaymentLinkErrorCodeValues() []InvoicePaymentLinkErrorCode {
+	return []InvoicePaymentLinkErrorCode{
+		InvoicePaymentLinkErrorCodeInvoiceNotLinkableStatus,
+		InvoicePaymentLinkErrorCodeInvoiceNoBalance,
+		InvoicePaymentLinkErrorCodeMerchantNoPaymentAccount,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *InvoicePaymentLinkErrorCode) IsExact() bool {
 	if e != nil {

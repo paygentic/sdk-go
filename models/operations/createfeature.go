@@ -20,6 +20,15 @@ const (
 func (e CreateFeatureType) ToPointer() *CreateFeatureType {
 	return &e
 }
+
+// CreateFeatureTypeValues returns every known CreateFeatureType value in schema order.
+func CreateFeatureTypeValues() []CreateFeatureType {
+	return []CreateFeatureType{
+		CreateFeatureTypeMetered,
+		CreateFeatureTypeStatic,
+		CreateFeatureTypeBoolean,
+	}
+}
 func (e *CreateFeatureType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

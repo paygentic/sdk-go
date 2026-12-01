@@ -19,6 +19,13 @@ const (
 func (e OrderBillingScheduleObject) ToPointer() *OrderBillingScheduleObject {
 	return &e
 }
+
+// OrderBillingScheduleObjectValues returns every known OrderBillingScheduleObject value in schema order.
+func OrderBillingScheduleObjectValues() []OrderBillingScheduleObject {
+	return []OrderBillingScheduleObject{
+		OrderBillingScheduleObjectBillingSchedule,
+	}
+}
 func (e *OrderBillingScheduleObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -46,6 +53,16 @@ func (e OrderBillingScheduleStatus) ToPointer() *OrderBillingScheduleStatus {
 	return &e
 }
 
+// OrderBillingScheduleStatusValues returns every known OrderBillingScheduleStatus value in schema order.
+func OrderBillingScheduleStatusValues() []OrderBillingScheduleStatus {
+	return []OrderBillingScheduleStatus{
+		OrderBillingScheduleStatusDraft,
+		OrderBillingScheduleStatusActive,
+		OrderBillingScheduleStatusCompleted,
+		OrderBillingScheduleStatusCancelled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OrderBillingScheduleStatus) IsExact() bool {
 	if e != nil {
@@ -69,6 +86,15 @@ func (e OrderBillingScheduleAlignmentPolicy) ToPointer() *OrderBillingScheduleAl
 	return &e
 }
 
+// OrderBillingScheduleAlignmentPolicyValues returns every known OrderBillingScheduleAlignmentPolicy value in schema order.
+func OrderBillingScheduleAlignmentPolicyValues() []OrderBillingScheduleAlignmentPolicy {
+	return []OrderBillingScheduleAlignmentPolicy{
+		OrderBillingScheduleAlignmentPolicyAnchor,
+		OrderBillingScheduleAlignmentPolicyCalendar,
+		OrderBillingScheduleAlignmentPolicyCoterm,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OrderBillingScheduleAlignmentPolicy) IsExact() bool {
 	if e != nil {
@@ -89,6 +115,14 @@ const (
 
 func (e OrderBillingScheduleProrationPolicy) ToPointer() *OrderBillingScheduleProrationPolicy {
 	return &e
+}
+
+// OrderBillingScheduleProrationPolicyValues returns every known OrderBillingScheduleProrationPolicy value in schema order.
+func OrderBillingScheduleProrationPolicyValues() []OrderBillingScheduleProrationPolicy {
+	return []OrderBillingScheduleProrationPolicy{
+		OrderBillingScheduleProrationPolicyNone,
+		OrderBillingScheduleProrationPolicyDaily,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -115,6 +149,18 @@ const (
 
 func (e OrderBillingSchedulePeriodPreset) ToPointer() *OrderBillingSchedulePeriodPreset {
 	return &e
+}
+
+// OrderBillingSchedulePeriodPresetValues returns every known OrderBillingSchedulePeriodPreset value in schema order.
+func OrderBillingSchedulePeriodPresetValues() []OrderBillingSchedulePeriodPreset {
+	return []OrderBillingSchedulePeriodPreset{
+		OrderBillingSchedulePeriodPresetSingle,
+		OrderBillingSchedulePeriodPresetP1M,
+		OrderBillingSchedulePeriodPresetP3M,
+		OrderBillingSchedulePeriodPresetP6M,
+		OrderBillingSchedulePeriodPresetP1Y,
+		OrderBillingSchedulePeriodPresetCustom,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -23,6 +23,15 @@ const (
 func (e CreatePlanBillingCadence) ToPointer() *CreatePlanBillingCadence {
 	return &e
 }
+
+// CreatePlanBillingCadenceValues returns every known CreatePlanBillingCadence value in schema order.
+func CreatePlanBillingCadenceValues() []CreatePlanBillingCadence {
+	return []CreatePlanBillingCadence{
+		CreatePlanBillingCadenceP1M,
+		CreatePlanBillingCadenceP3M,
+		CreatePlanBillingCadenceP1Y,
+	}
+}
 func (e *CreatePlanBillingCadence) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -53,6 +62,16 @@ const (
 
 func (e CreatePlanBillingInterval) ToPointer() *CreatePlanBillingInterval {
 	return &e
+}
+
+// CreatePlanBillingIntervalValues returns every known CreatePlanBillingInterval value in schema order.
+func CreatePlanBillingIntervalValues() []CreatePlanBillingInterval {
+	return []CreatePlanBillingInterval{
+		CreatePlanBillingIntervalMonthly,
+		CreatePlanBillingIntervalQuarterly,
+		CreatePlanBillingIntervalYearly,
+		CreatePlanBillingIntervalAnnual,
+	}
 }
 func (e *CreatePlanBillingInterval) UnmarshalJSON(data []byte) error {
 	var v string
@@ -85,6 +104,14 @@ const (
 func (e CreatePlanTaxBehavior) ToPointer() *CreatePlanTaxBehavior {
 	return &e
 }
+
+// CreatePlanTaxBehaviorValues returns every known CreatePlanTaxBehavior value in schema order.
+func CreatePlanTaxBehaviorValues() []CreatePlanTaxBehavior {
+	return []CreatePlanTaxBehavior{
+		CreatePlanTaxBehaviorExclusive,
+		CreatePlanTaxBehaviorInclusive,
+	}
+}
 func (e *CreatePlanTaxBehavior) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -111,6 +138,14 @@ const (
 
 func (e BillingVersion) ToPointer() *BillingVersion {
 	return &e
+}
+
+// BillingVersionValues returns every known BillingVersion value in schema order.
+func BillingVersionValues() []BillingVersion {
+	return []BillingVersion{
+		BillingVersionZero,
+		BillingVersionOne,
+	}
 }
 func (e *BillingVersion) UnmarshalJSON(data []byte) error {
 	var v int64

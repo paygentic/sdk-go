@@ -21,6 +21,14 @@ const (
 func (e CreatePricePaymentTerm) ToPointer() *CreatePricePaymentTerm {
 	return &e
 }
+
+// CreatePricePaymentTermValues returns every known CreatePricePaymentTerm value in schema order.
+func CreatePricePaymentTermValues() []CreatePricePaymentTerm {
+	return []CreatePricePaymentTerm{
+		CreatePricePaymentTermInArrears,
+		CreatePricePaymentTermInAdvance,
+	}
+}
 func (e *CreatePricePaymentTerm) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

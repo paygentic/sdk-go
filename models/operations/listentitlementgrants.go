@@ -68,6 +68,13 @@ const (
 func (e ListEntitlementGrantsObject) ToPointer() *ListEntitlementGrantsObject {
 	return &e
 }
+
+// ListEntitlementGrantsObjectValues returns every known ListEntitlementGrantsObject value in schema order.
+func ListEntitlementGrantsObjectValues() []ListEntitlementGrantsObject {
+	return []ListEntitlementGrantsObject{
+		ListEntitlementGrantsObjectList,
+	}
+}
 func (e *ListEntitlementGrantsObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

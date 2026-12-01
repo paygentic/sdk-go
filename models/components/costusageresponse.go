@@ -19,6 +19,13 @@ const (
 func (e CostUsageResponseObject) ToPointer() *CostUsageResponseObject {
 	return &e
 }
+
+// CostUsageResponseObjectValues returns every known CostUsageResponseObject value in schema order.
+func CostUsageResponseObjectValues() []CostUsageResponseObject {
+	return []CostUsageResponseObject{
+		CostUsageResponseObjectCost,
+	}
+}
 func (e *CostUsageResponseObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,13 @@ const (
 
 func (e CostUsageResponseType) ToPointer() *CostUsageResponseType {
 	return &e
+}
+
+// CostUsageResponseTypeValues returns every known CostUsageResponseType value in schema order.
+func CostUsageResponseTypeValues() []CostUsageResponseType {
+	return []CostUsageResponseType{
+		CostUsageResponseTypeMetered,
+	}
 }
 func (e *CostUsageResponseType) UnmarshalJSON(data []byte) error {
 	var v string

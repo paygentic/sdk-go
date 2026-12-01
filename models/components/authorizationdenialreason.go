@@ -15,6 +15,15 @@ func (e AuthorizationDenialReason) ToPointer() *AuthorizationDenialReason {
 	return &e
 }
 
+// AuthorizationDenialReasonValues returns every known AuthorizationDenialReason value in schema order.
+func AuthorizationDenialReasonValues() []AuthorizationDenialReason {
+	return []AuthorizationDenialReason{
+		AuthorizationDenialReasonNoPermission,
+		AuthorizationDenialReasonInsufficientScope,
+		AuthorizationDenialReasonNotMember,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AuthorizationDenialReason) IsExact() bool {
 	if e != nil {

@@ -20,6 +20,13 @@ const (
 func (e UpdateSubscriptionStatus) ToPointer() *UpdateSubscriptionStatus {
 	return &e
 }
+
+// UpdateSubscriptionStatusValues returns every known UpdateSubscriptionStatus value in schema order.
+func UpdateSubscriptionStatusValues() []UpdateSubscriptionStatus {
+	return []UpdateSubscriptionStatus{
+		UpdateSubscriptionStatusTerminated,
+	}
+}
 func (e *UpdateSubscriptionStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -18,6 +18,14 @@ const (
 func (e EntityTypeInput) ToPointer() *EntityTypeInput {
 	return &e
 }
+
+// EntityTypeInputValues returns every known EntityTypeInput value in schema order.
+func EntityTypeInputValues() []EntityTypeInput {
+	return []EntityTypeInput{
+		EntityTypeInputItem,
+		EntityTypeInputCustomer,
+	}
+}
 func (e *EntityTypeInput) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

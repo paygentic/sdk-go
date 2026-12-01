@@ -18,6 +18,13 @@ const (
 func (e FeatureObject) ToPointer() *FeatureObject {
 	return &e
 }
+
+// FeatureObjectValues returns every known FeatureObject value in schema order.
+func FeatureObjectValues() []FeatureObject {
+	return []FeatureObject{
+		FeatureObjectFeature,
+	}
+}
 func (e *FeatureObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -42,6 +49,15 @@ const (
 
 func (e FeatureType) ToPointer() *FeatureType {
 	return &e
+}
+
+// FeatureTypeValues returns every known FeatureType value in schema order.
+func FeatureTypeValues() []FeatureType {
+	return []FeatureType{
+		FeatureTypeMetered,
+		FeatureTypeStatic,
+		FeatureTypeBoolean,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

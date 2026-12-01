@@ -28,6 +28,13 @@ const (
 func (e ListScheduleIntervalsObject) ToPointer() *ListScheduleIntervalsObject {
 	return &e
 }
+
+// ListScheduleIntervalsObjectValues returns every known ListScheduleIntervalsObject value in schema order.
+func ListScheduleIntervalsObjectValues() []ListScheduleIntervalsObject {
+	return []ListScheduleIntervalsObject{
+		ListScheduleIntervalsObjectList,
+	}
+}
 func (e *ListScheduleIntervalsObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

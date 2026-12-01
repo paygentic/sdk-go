@@ -19,6 +19,13 @@ const (
 func (e ScheduleInvoiceObject) ToPointer() *ScheduleInvoiceObject {
 	return &e
 }
+
+// ScheduleInvoiceObjectValues returns every known ScheduleInvoiceObject value in schema order.
+func ScheduleInvoiceObjectValues() []ScheduleInvoiceObject {
+	return []ScheduleInvoiceObject{
+		ScheduleInvoiceObjectScheduleInvoice,
+	}
+}
 func (e *ScheduleInvoiceObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -43,6 +50,15 @@ const (
 
 func (e ScheduleInvoiceStatus) ToPointer() *ScheduleInvoiceStatus {
 	return &e
+}
+
+// ScheduleInvoiceStatusValues returns every known ScheduleInvoiceStatus value in schema order.
+func ScheduleInvoiceStatusValues() []ScheduleInvoiceStatus {
+	return []ScheduleInvoiceStatus{
+		ScheduleInvoiceStatusStaged,
+		ScheduleInvoiceStatusPushed,
+		ScheduleInvoiceStatusCancelled,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

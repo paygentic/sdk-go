@@ -18,6 +18,14 @@ const (
 func (e ElapsedPeriodBilling) ToPointer() *ElapsedPeriodBilling {
 	return &e
 }
+
+// ElapsedPeriodBillingValues returns every known ElapsedPeriodBilling value in schema order.
+func ElapsedPeriodBillingValues() []ElapsedPeriodBilling {
+	return []ElapsedPeriodBilling{
+		ElapsedPeriodBillingNone,
+		ElapsedPeriodBillingPerPeriod,
+	}
+}
 func (e *ElapsedPeriodBilling) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

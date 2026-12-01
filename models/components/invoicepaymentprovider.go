@@ -14,6 +14,14 @@ func (e InvoicePaymentProvider) ToPointer() *InvoicePaymentProvider {
 	return &e
 }
 
+// InvoicePaymentProviderValues returns every known InvoicePaymentProvider value in schema order.
+func InvoicePaymentProviderValues() []InvoicePaymentProvider {
+	return []InvoicePaymentProvider{
+		InvoicePaymentProviderStripe,
+		InvoicePaymentProviderAirwallex,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *InvoicePaymentProvider) IsExact() bool {
 	if e != nil {

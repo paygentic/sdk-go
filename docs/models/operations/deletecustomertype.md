@@ -23,3 +23,4 @@ custom := operations.DeleteCustomerType("custom_value")
 | `DeleteCustomerTypeDisputes`              | disputes                                  |
 | `DeleteCustomerTypeEntitlements`          | entitlements                              |
 | `DeleteCustomerTypeSubscriptionProposals` | subscriptionProposals                     |
+| `DeleteCustomerTypeContracts`             | contracts                                 |

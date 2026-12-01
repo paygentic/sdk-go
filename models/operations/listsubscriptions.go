@@ -21,6 +21,15 @@ const (
 func (e ListSubscriptionsStatus) ToPointer() *ListSubscriptionsStatus {
 	return &e
 }
+
+// ListSubscriptionsStatusValues returns every known ListSubscriptionsStatus value in schema order.
+func ListSubscriptionsStatusValues() []ListSubscriptionsStatus {
+	return []ListSubscriptionsStatus{
+		ListSubscriptionsStatusActive,
+		ListSubscriptionsStatusTerminated,
+		ListSubscriptionsStatusPendingPayment,
+	}
+}
 func (e *ListSubscriptionsStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -48,6 +57,13 @@ const (
 
 func (e Include) ToPointer() *Include {
 	return &e
+}
+
+// IncludeValues returns every known Include value in schema order.
+func IncludeValues() []Include {
+	return []Include{
+		IncludeCustomer,
+	}
 }
 func (e *Include) UnmarshalJSON(data []byte) error {
 	var v string

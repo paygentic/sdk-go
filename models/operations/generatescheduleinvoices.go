@@ -28,6 +28,13 @@ const (
 func (e GenerateScheduleInvoicesObject) ToPointer() *GenerateScheduleInvoicesObject {
 	return &e
 }
+
+// GenerateScheduleInvoicesObjectValues returns every known GenerateScheduleInvoicesObject value in schema order.
+func GenerateScheduleInvoicesObjectValues() []GenerateScheduleInvoicesObject {
+	return []GenerateScheduleInvoicesObject{
+		GenerateScheduleInvoicesObjectList,
+	}
+}
 func (e *GenerateScheduleInvoicesObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

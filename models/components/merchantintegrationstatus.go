@@ -15,6 +15,15 @@ func (e MerchantIntegrationStatus) ToPointer() *MerchantIntegrationStatus {
 	return &e
 }
 
+// MerchantIntegrationStatusValues returns every known MerchantIntegrationStatus value in schema order.
+func MerchantIntegrationStatusValues() []MerchantIntegrationStatus {
+	return []MerchantIntegrationStatus{
+		MerchantIntegrationStatusActive,
+		MerchantIntegrationStatusDisconnected,
+		MerchantIntegrationStatusError,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *MerchantIntegrationStatus) IsExact() bool {
 	if e != nil {

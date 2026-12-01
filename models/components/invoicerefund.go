@@ -20,6 +20,13 @@ const (
 func (e InvoiceRefundObject) ToPointer() *InvoiceRefundObject {
 	return &e
 }
+
+// InvoiceRefundObjectValues returns every known InvoiceRefundObject value in schema order.
+func InvoiceRefundObjectValues() []InvoiceRefundObject {
+	return []InvoiceRefundObject{
+		InvoiceRefundObjectInvoiceRefund,
+	}
+}
 func (e *InvoiceRefundObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,6 +51,14 @@ const (
 
 func (e InvoiceRefundStatus) ToPointer() *InvoiceRefundStatus {
 	return &e
+}
+
+// InvoiceRefundStatusValues returns every known InvoiceRefundStatus value in schema order.
+func InvoiceRefundStatusValues() []InvoiceRefundStatus {
+	return []InvoiceRefundStatus{
+		InvoiceRefundStatusIssued,
+		InvoiceRefundStatusVoided,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

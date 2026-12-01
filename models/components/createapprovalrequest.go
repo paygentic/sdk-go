@@ -18,6 +18,14 @@ const (
 func (e CreateApprovalRequestResourceType) ToPointer() *CreateApprovalRequestResourceType {
 	return &e
 }
+
+// CreateApprovalRequestResourceTypeValues returns every known CreateApprovalRequestResourceType value in schema order.
+func CreateApprovalRequestResourceTypeValues() []CreateApprovalRequestResourceType {
+	return []CreateApprovalRequestResourceType{
+		CreateApprovalRequestResourceTypeOrder,
+		CreateApprovalRequestResourceTypeInvoice,
+	}
+}
 func (e *CreateApprovalRequestResourceType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -45,6 +53,15 @@ const (
 
 func (e CreateApprovalRequestKind) ToPointer() *CreateApprovalRequestKind {
 	return &e
+}
+
+// CreateApprovalRequestKindValues returns every known CreateApprovalRequestKind value in schema order.
+func CreateApprovalRequestKindValues() []CreateApprovalRequestKind {
+	return []CreateApprovalRequestKind{
+		CreateApprovalRequestKindDataReview,
+		CreateApprovalRequestKindFinancialReview,
+		CreateApprovalRequestKindPush,
+	}
 }
 func (e *CreateApprovalRequestKind) UnmarshalJSON(data []byte) error {
 	var v string

@@ -18,6 +18,13 @@ const (
 func (e ErrorEnum) ToPointer() *ErrorEnum {
 	return &e
 }
+
+// ErrorEnumValues returns every known ErrorEnum value in schema order.
+func ErrorEnumValues() []ErrorEnum {
+	return []ErrorEnum{
+		ErrorEnumValidationError,
+	}
+}
 func (e *ErrorEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

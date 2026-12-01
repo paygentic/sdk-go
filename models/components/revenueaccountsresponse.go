@@ -17,6 +17,13 @@ const (
 func (e RevenueAccountsResponseObject) ToPointer() *RevenueAccountsResponseObject {
 	return &e
 }
+
+// RevenueAccountsResponseObjectValues returns every known RevenueAccountsResponseObject value in schema order.
+func RevenueAccountsResponseObjectValues() []RevenueAccountsResponseObject {
+	return []RevenueAccountsResponseObject{
+		RevenueAccountsResponseObjectList,
+	}
+}
 func (e *RevenueAccountsResponseObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

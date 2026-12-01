@@ -18,6 +18,13 @@ const (
 func (e UsageResponseObject) ToPointer() *UsageResponseObject {
 	return &e
 }
+
+// UsageResponseObjectValues returns every known UsageResponseObject value in schema order.
+func UsageResponseObjectValues() []UsageResponseObject {
+	return []UsageResponseObject{
+		UsageResponseObjectMeter,
+	}
+}
 func (e *UsageResponseObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

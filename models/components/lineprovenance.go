@@ -4,6 +4,7 @@ package components
 
 import (
 	"github.com/paygentic/sdk-go/internal/utils"
+	"github.com/paygentic/sdk-go/optionalnullable"
 	"time"
 )
 
@@ -21,8 +22,8 @@ type LineProvenance struct {
 	Period *LineCalculationPeriod `json:"period,omitzero"`
 	// When the calculation ran.
 	CalculatedAt *time.Time `json:"calculatedAt,omitzero"`
-	// The subscription the line belongs to.
-	SubscriptionID *string `json:"subscriptionId,omitzero"`
+	// The subscription the line belongs to. Null on a line of an invoice that belongs to a customer.
+	SubscriptionID optionalnullable.OptionalNullable[string] `json:"subscriptionId,omitzero"`
 	// The values the evaluation started from.
 	Inputs *LineCalculationInputs `json:"inputs,omitzero"`
 	// Every source a step or an input names, by key.
@@ -88,7 +89,7 @@ func (l *LineProvenance) GetCalculatedAt() *time.Time {
 	return l.CalculatedAt
 }
 
-func (l *LineProvenance) GetSubscriptionID() *string {
+func (l *LineProvenance) GetSubscriptionID() optionalnullable.OptionalNullable[string] {
 	if l == nil {
 		return nil
 	}

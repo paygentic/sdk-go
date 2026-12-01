@@ -25,6 +25,19 @@ const (
 func (e UpdateCostAggregation) ToPointer() *UpdateCostAggregation {
 	return &e
 }
+
+// UpdateCostAggregationValues returns every known UpdateCostAggregation value in schema order.
+func UpdateCostAggregationValues() []UpdateCostAggregation {
+	return []UpdateCostAggregation{
+		UpdateCostAggregationSum,
+		UpdateCostAggregationCount,
+		UpdateCostAggregationAvg,
+		UpdateCostAggregationMin,
+		UpdateCostAggregationMax,
+		UpdateCostAggregationUniqueCount,
+		UpdateCostAggregationLatest,
+	}
+}
 func (e *UpdateCostAggregation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

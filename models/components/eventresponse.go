@@ -18,6 +18,13 @@ const (
 func (e EventResponseObject) ToPointer() *EventResponseObject {
 	return &e
 }
+
+// EventResponseObjectValues returns every known EventResponseObject value in schema order.
+func EventResponseObjectValues() []EventResponseObject {
+	return []EventResponseObject{
+		EventResponseObjectEvent,
+	}
+}
 func (e *EventResponseObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -18,6 +18,13 @@ const (
 func (e PaymentObject) ToPointer() *PaymentObject {
 	return &e
 }
+
+// PaymentObjectValues returns every known PaymentObject value in schema order.
+func PaymentObjectValues() []PaymentObject {
+	return []PaymentObject{
+		PaymentObjectPayment,
+	}
+}
 func (e *PaymentObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -72,6 +79,17 @@ const (
 
 func (e PaymentStatus) ToPointer() *PaymentStatus {
 	return &e
+}
+
+// PaymentStatusValues returns every known PaymentStatus value in schema order.
+func PaymentStatusValues() []PaymentStatus {
+	return []PaymentStatus{
+		PaymentStatusPending,
+		PaymentStatusProcessing,
+		PaymentStatusCompleted,
+		PaymentStatusExpired,
+		PaymentStatusCancelled,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

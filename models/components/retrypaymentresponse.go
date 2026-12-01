@@ -18,6 +18,13 @@ const (
 func (e RetryPaymentResponseObject) ToPointer() *RetryPaymentResponseObject {
 	return &e
 }
+
+// RetryPaymentResponseObjectValues returns every known RetryPaymentResponseObject value in schema order.
+func RetryPaymentResponseObjectValues() []RetryPaymentResponseObject {
+	return []RetryPaymentResponseObject{
+		RetryPaymentResponseObjectRetryPaymentResult,
+	}
+}
 func (e *RetryPaymentResponseObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

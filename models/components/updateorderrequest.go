@@ -21,6 +21,15 @@ const (
 func (e UpdateOrderRequestType) ToPointer() *UpdateOrderRequestType {
 	return &e
 }
+
+// UpdateOrderRequestTypeValues returns every known UpdateOrderRequestType value in schema order.
+func UpdateOrderRequestTypeValues() []UpdateOrderRequestType {
+	return []UpdateOrderRequestType{
+		UpdateOrderRequestTypeNewBusiness,
+		UpdateOrderRequestTypeRenewal,
+		UpdateOrderRequestTypeExpansion,
+	}
+}
 func (e *UpdateOrderRequestType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

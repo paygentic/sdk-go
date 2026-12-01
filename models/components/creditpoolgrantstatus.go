@@ -16,6 +16,16 @@ func (e CreditPoolGrantStatus) ToPointer() *CreditPoolGrantStatus {
 	return &e
 }
 
+// CreditPoolGrantStatusValues returns every known CreditPoolGrantStatus value in schema order.
+func CreditPoolGrantStatusValues() []CreditPoolGrantStatus {
+	return []CreditPoolGrantStatus{
+		CreditPoolGrantStatusActive,
+		CreditPoolGrantStatusScheduled,
+		CreditPoolGrantStatusExpired,
+		CreditPoolGrantStatusVoided,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CreditPoolGrantStatus) IsExact() bool {
 	if e != nil {

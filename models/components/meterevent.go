@@ -18,6 +18,13 @@ const (
 func (e MeterEventObject) ToPointer() *MeterEventObject {
 	return &e
 }
+
+// MeterEventObjectValues returns every known MeterEventObject value in schema order.
+func MeterEventObjectValues() []MeterEventObject {
+	return []MeterEventObject{
+		MeterEventObjectMeterEvent,
+	}
+}
 func (e *MeterEventObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

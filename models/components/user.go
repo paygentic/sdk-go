@@ -19,6 +19,13 @@ const (
 func (e UserObject) ToPointer() *UserObject {
 	return &e
 }
+
+// UserObjectValues returns every known UserObject value in schema order.
+func UserObjectValues() []UserObject {
+	return []UserObject{
+		UserObjectUser,
+	}
+}
 func (e *UserObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,6 +51,16 @@ const (
 
 func (e State) ToPointer() *State {
 	return &e
+}
+
+// StateValues returns every known State value in schema order.
+func StateValues() []State {
+	return []State{
+		StateInvited,
+		StateActive,
+		StateSuspended,
+		StateDeclined,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -106,6 +123,14 @@ const (
 
 func (e UserType) ToPointer() *UserType {
 	return &e
+}
+
+// UserTypeValues returns every known UserType value in schema order.
+func UserTypeValues() []UserType {
+	return []UserType{
+		UserTypeCompany,
+		UserTypeIndividual,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

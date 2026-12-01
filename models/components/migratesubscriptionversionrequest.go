@@ -18,6 +18,14 @@ const (
 func (e Timing) ToPointer() *Timing {
 	return &e
 }
+
+// TimingValues returns every known Timing value in schema order.
+func TimingValues() []Timing {
+	return []Timing{
+		TimingNextPeriod,
+		TimingImmediate,
+	}
+}
 func (e *Timing) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

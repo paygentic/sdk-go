@@ -16,6 +16,16 @@ func (e PriceModel) ToPointer() *PriceModel {
 	return &e
 }
 
+// PriceModelValues returns every known PriceModel value in schema order.
+func PriceModelValues() []PriceModel {
+	return []PriceModel{
+		PriceModelStandard,
+		PriceModelDynamic,
+		PriceModelVolume,
+		PriceModelPercentage,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PriceModel) IsExact() bool {
 	if e != nil {

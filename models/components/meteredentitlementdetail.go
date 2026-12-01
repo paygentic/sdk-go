@@ -18,6 +18,13 @@ const (
 func (e MeteredEntitlementDetailObject) ToPointer() *MeteredEntitlementDetailObject {
 	return &e
 }
+
+// MeteredEntitlementDetailObjectValues returns every known MeteredEntitlementDetailObject value in schema order.
+func MeteredEntitlementDetailObjectValues() []MeteredEntitlementDetailObject {
+	return []MeteredEntitlementDetailObject{
+		MeteredEntitlementDetailObjectEntitlement,
+	}
+}
 func (e *MeteredEntitlementDetailObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

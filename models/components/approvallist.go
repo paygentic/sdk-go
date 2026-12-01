@@ -16,6 +16,13 @@ const (
 func (e ApprovalListObject) ToPointer() *ApprovalListObject {
 	return &e
 }
+
+// ApprovalListObjectValues returns every known ApprovalListObject value in schema order.
+func ApprovalListObjectValues() []ApprovalListObject {
+	return []ApprovalListObject{
+		ApprovalListObjectList,
+	}
+}
 func (e *ApprovalListObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

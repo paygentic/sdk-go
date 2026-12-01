@@ -15,6 +15,15 @@ func (e CostData) ToPointer() *CostData {
 	return &e
 }
 
+// CostDataValues returns every known CostData value in schema order.
+func CostDataValues() []CostData {
+	return []CostData{
+		CostDataRecorded,
+		CostDataPartial,
+		CostDataNone,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CostData) IsExact() bool {
 	if e != nil {

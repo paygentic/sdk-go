@@ -19,6 +19,13 @@ const (
 func (e ApprovalObject) ToPointer() *ApprovalObject {
 	return &e
 }
+
+// ApprovalObjectValues returns every known ApprovalObject value in schema order.
+func ApprovalObjectValues() []ApprovalObject {
+	return []ApprovalObject{
+		ApprovalObjectApproval,
+	}
+}
 func (e *ApprovalObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,6 +51,14 @@ func (e ApprovalResourceType) ToPointer() *ApprovalResourceType {
 	return &e
 }
 
+// ApprovalResourceTypeValues returns every known ApprovalResourceType value in schema order.
+func ApprovalResourceTypeValues() []ApprovalResourceType {
+	return []ApprovalResourceType{
+		ApprovalResourceTypeOrder,
+		ApprovalResourceTypeInvoice,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ApprovalResourceType) IsExact() bool {
 	if e != nil {
@@ -65,6 +80,15 @@ const (
 
 func (e ApprovalKind) ToPointer() *ApprovalKind {
 	return &e
+}
+
+// ApprovalKindValues returns every known ApprovalKind value in schema order.
+func ApprovalKindValues() []ApprovalKind {
+	return []ApprovalKind{
+		ApprovalKindDataReview,
+		ApprovalKindFinancialReview,
+		ApprovalKindPush,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -89,6 +113,16 @@ const (
 
 func (e ApprovalDecision) ToPointer() *ApprovalDecision {
 	return &e
+}
+
+// ApprovalDecisionValues returns every known ApprovalDecision value in schema order.
+func ApprovalDecisionValues() []ApprovalDecision {
+	return []ApprovalDecision{
+		ApprovalDecisionPending,
+		ApprovalDecisionApproved,
+		ApprovalDecisionRejected,
+		ApprovalDecisionCancelled,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

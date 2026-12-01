@@ -21,6 +21,16 @@ const (
 func (e Currency) ToPointer() *Currency {
 	return &e
 }
+
+// CurrencyValues returns every known Currency value in schema order.
+func CurrencyValues() []Currency {
+	return []Currency{
+		CurrencyUsd,
+		CurrencyEur,
+		CurrencyGbp,
+		CurrencyAud,
+	}
+}
 func (e *Currency) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

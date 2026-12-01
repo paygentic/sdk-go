@@ -236,7 +236,7 @@ func main() {
 
 ## Delete
 
-Soft deletes a test clock. The clock will be marked as deleted but not removed from the database.
+Soft deletes a test clock. The clock will be marked as deleted but not removed from the database. Customers that carry the clock are detached from it.
 
 ### Example Usage
 

@@ -21,6 +21,15 @@ const (
 func (e CreateBillingScheduleRequestAlignmentPolicy) ToPointer() *CreateBillingScheduleRequestAlignmentPolicy {
 	return &e
 }
+
+// CreateBillingScheduleRequestAlignmentPolicyValues returns every known CreateBillingScheduleRequestAlignmentPolicy value in schema order.
+func CreateBillingScheduleRequestAlignmentPolicyValues() []CreateBillingScheduleRequestAlignmentPolicy {
+	return []CreateBillingScheduleRequestAlignmentPolicy{
+		CreateBillingScheduleRequestAlignmentPolicyAnchor,
+		CreateBillingScheduleRequestAlignmentPolicyCalendar,
+		CreateBillingScheduleRequestAlignmentPolicyCoterm,
+	}
+}
 func (e *CreateBillingScheduleRequestAlignmentPolicy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -48,6 +57,14 @@ const (
 
 func (e CreateBillingScheduleRequestProrationPolicy) ToPointer() *CreateBillingScheduleRequestProrationPolicy {
 	return &e
+}
+
+// CreateBillingScheduleRequestProrationPolicyValues returns every known CreateBillingScheduleRequestProrationPolicy value in schema order.
+func CreateBillingScheduleRequestProrationPolicyValues() []CreateBillingScheduleRequestProrationPolicy {
+	return []CreateBillingScheduleRequestProrationPolicy{
+		CreateBillingScheduleRequestProrationPolicyNone,
+		CreateBillingScheduleRequestProrationPolicyDaily,
+	}
 }
 func (e *CreateBillingScheduleRequestProrationPolicy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -78,6 +95,18 @@ const (
 
 func (e CreateBillingScheduleRequestPeriodPreset) ToPointer() *CreateBillingScheduleRequestPeriodPreset {
 	return &e
+}
+
+// CreateBillingScheduleRequestPeriodPresetValues returns every known CreateBillingScheduleRequestPeriodPreset value in schema order.
+func CreateBillingScheduleRequestPeriodPresetValues() []CreateBillingScheduleRequestPeriodPreset {
+	return []CreateBillingScheduleRequestPeriodPreset{
+		CreateBillingScheduleRequestPeriodPresetSingle,
+		CreateBillingScheduleRequestPeriodPresetP1M,
+		CreateBillingScheduleRequestPeriodPresetP3M,
+		CreateBillingScheduleRequestPeriodPresetP6M,
+		CreateBillingScheduleRequestPeriodPresetP1Y,
+		CreateBillingScheduleRequestPeriodPresetCustom,
+	}
 }
 func (e *CreateBillingScheduleRequestPeriodPreset) UnmarshalJSON(data []byte) error {
 	var v string

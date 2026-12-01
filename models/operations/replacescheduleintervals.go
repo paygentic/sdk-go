@@ -36,6 +36,13 @@ const (
 func (e ReplaceScheduleIntervalsObject) ToPointer() *ReplaceScheduleIntervalsObject {
 	return &e
 }
+
+// ReplaceScheduleIntervalsObjectValues returns every known ReplaceScheduleIntervalsObject value in schema order.
+func ReplaceScheduleIntervalsObjectValues() []ReplaceScheduleIntervalsObject {
+	return []ReplaceScheduleIntervalsObject{
+		ReplaceScheduleIntervalsObjectList,
+	}
+}
 func (e *ReplaceScheduleIntervalsObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

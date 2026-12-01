@@ -18,6 +18,13 @@ const (
 func (e BooleanEntitlementDetailObject) ToPointer() *BooleanEntitlementDetailObject {
 	return &e
 }
+
+// BooleanEntitlementDetailObjectValues returns every known BooleanEntitlementDetailObject value in schema order.
+func BooleanEntitlementDetailObjectValues() []BooleanEntitlementDetailObject {
+	return []BooleanEntitlementDetailObject{
+		BooleanEntitlementDetailObjectEntitlement,
+	}
+}
 func (e *BooleanEntitlementDetailObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

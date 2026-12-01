@@ -22,6 +22,16 @@ const (
 func (e GetBillableMetricMeterWindowSize) ToPointer() *GetBillableMetricMeterWindowSize {
 	return &e
 }
+
+// GetBillableMetricMeterWindowSizeValues returns every known GetBillableMetricMeterWindowSize value in schema order.
+func GetBillableMetricMeterWindowSizeValues() []GetBillableMetricMeterWindowSize {
+	return []GetBillableMetricMeterWindowSize{
+		GetBillableMetricMeterWindowSizeMinute,
+		GetBillableMetricMeterWindowSizeHour,
+		GetBillableMetricMeterWindowSizeDay,
+		GetBillableMetricMeterWindowSizeMonth,
+	}
+}
 func (e *GetBillableMetricMeterWindowSize) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

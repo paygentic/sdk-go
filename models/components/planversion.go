@@ -18,6 +18,13 @@ const (
 func (e PlanVersionObject) ToPointer() *PlanVersionObject {
 	return &e
 }
+
+// PlanVersionObjectValues returns every known PlanVersionObject value in schema order.
+func PlanVersionObjectValues() []PlanVersionObject {
+	return []PlanVersionObject{
+		PlanVersionObjectPlanVersion,
+	}
+}
 func (e *PlanVersionObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -42,6 +49,14 @@ const (
 
 func (e PlanVersionStatus) ToPointer() *PlanVersionStatus {
 	return &e
+}
+
+// PlanVersionStatusValues returns every known PlanVersionStatus value in schema order.
+func PlanVersionStatusValues() []PlanVersionStatus {
+	return []PlanVersionStatus{
+		PlanVersionStatusPublished,
+		PlanVersionStatusArchived,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

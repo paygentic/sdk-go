@@ -21,6 +21,15 @@ const (
 func (e CreateOrderRequestType) ToPointer() *CreateOrderRequestType {
 	return &e
 }
+
+// CreateOrderRequestTypeValues returns every known CreateOrderRequestType value in schema order.
+func CreateOrderRequestTypeValues() []CreateOrderRequestType {
+	return []CreateOrderRequestType{
+		CreateOrderRequestTypeNewBusiness,
+		CreateOrderRequestTypeRenewal,
+		CreateOrderRequestTypeExpansion,
+	}
+}
 func (e *CreateOrderRequestType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

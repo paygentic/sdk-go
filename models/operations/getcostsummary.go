@@ -21,6 +21,15 @@ const (
 func (e Window) ToPointer() *Window {
 	return &e
 }
+
+// WindowValues returns every known Window value in schema order.
+func WindowValues() []Window {
+	return []Window{
+		WindowMinute,
+		WindowHour,
+		WindowDay,
+	}
+}
 func (e *Window) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

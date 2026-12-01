@@ -68,6 +68,13 @@ const (
 func (e ListFeaturesObject) ToPointer() *ListFeaturesObject {
 	return &e
 }
+
+// ListFeaturesObjectValues returns every known ListFeaturesObject value in schema order.
+func ListFeaturesObjectValues() []ListFeaturesObject {
+	return []ListFeaturesObject{
+		ListFeaturesObjectList,
+	}
+}
 func (e *ListFeaturesObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

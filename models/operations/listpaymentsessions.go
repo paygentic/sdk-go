@@ -24,6 +24,18 @@ const (
 func (e ListPaymentSessionsStatus) ToPointer() *ListPaymentSessionsStatus {
 	return &e
 }
+
+// ListPaymentSessionsStatusValues returns every known ListPaymentSessionsStatus value in schema order.
+func ListPaymentSessionsStatusValues() []ListPaymentSessionsStatus {
+	return []ListPaymentSessionsStatus{
+		ListPaymentSessionsStatusPending,
+		ListPaymentSessionsStatusProcessing,
+		ListPaymentSessionsStatusCompleted,
+		ListPaymentSessionsStatusFailed,
+		ListPaymentSessionsStatusExpired,
+		ListPaymentSessionsStatusCancelled,
+	}
+}
 func (e *ListPaymentSessionsStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -60,6 +72,16 @@ const (
 
 func (e EntityType) ToPointer() *EntityType {
 	return &e
+}
+
+// EntityTypeValues returns every known EntityType value in schema order.
+func EntityTypeValues() []EntityType {
+	return []EntityType{
+		EntityTypeInvoice,
+		EntityTypeSubscription,
+		EntityTypePayment,
+		EntityTypeTopup,
+	}
 }
 func (e *EntityType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -166,6 +188,13 @@ const (
 
 func (e ListPaymentSessionsObject) ToPointer() *ListPaymentSessionsObject {
 	return &e
+}
+
+// ListPaymentSessionsObjectValues returns every known ListPaymentSessionsObject value in schema order.
+func ListPaymentSessionsObjectValues() []ListPaymentSessionsObject {
+	return []ListPaymentSessionsObject{
+		ListPaymentSessionsObjectList,
+	}
 }
 func (e *ListPaymentSessionsObject) UnmarshalJSON(data []byte) error {
 	var v string

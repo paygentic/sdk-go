@@ -19,6 +19,13 @@ const (
 func (e BillableMetricObject) ToPointer() *BillableMetricObject {
 	return &e
 }
+
+// BillableMetricObjectValues returns every known BillableMetricObject value in schema order.
+func BillableMetricObjectValues() []BillableMetricObject {
+	return []BillableMetricObject{
+		BillableMetricObjectBillableMetric,
+	}
+}
 func (e *BillableMetricObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -47,6 +54,19 @@ const (
 
 func (e BillableMetricAggregation) ToPointer() *BillableMetricAggregation {
 	return &e
+}
+
+// BillableMetricAggregationValues returns every known BillableMetricAggregation value in schema order.
+func BillableMetricAggregationValues() []BillableMetricAggregation {
+	return []BillableMetricAggregation{
+		BillableMetricAggregationSum,
+		BillableMetricAggregationCount,
+		BillableMetricAggregationAvg,
+		BillableMetricAggregationMin,
+		BillableMetricAggregationMax,
+		BillableMetricAggregationUniqueCount,
+		BillableMetricAggregationLatest,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

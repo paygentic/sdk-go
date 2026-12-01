@@ -16,6 +16,13 @@ const (
 func (e SubscriptionReconciliationObject) ToPointer() *SubscriptionReconciliationObject {
 	return &e
 }
+
+// SubscriptionReconciliationObjectValues returns every known SubscriptionReconciliationObject value in schema order.
+func SubscriptionReconciliationObjectValues() []SubscriptionReconciliationObject {
+	return []SubscriptionReconciliationObject{
+		SubscriptionReconciliationObjectSubscriptionReconciliation,
+	}
+}
 func (e *SubscriptionReconciliationObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

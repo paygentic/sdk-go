@@ -19,6 +19,13 @@ const (
 func (e OrderObject) ToPointer() *OrderObject {
 	return &e
 }
+
+// OrderObjectValues returns every known OrderObject value in schema order.
+func OrderObjectValues() []OrderObject {
+	return []OrderObject{
+		OrderObjectOrder,
+	}
+}
 func (e *OrderObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -46,6 +53,16 @@ func (e ApprovalStatus) ToPointer() *ApprovalStatus {
 	return &e
 }
 
+// ApprovalStatusValues returns every known ApprovalStatus value in schema order.
+func ApprovalStatusValues() []ApprovalStatus {
+	return []ApprovalStatus{
+		ApprovalStatusDraft,
+		ApprovalStatusPending,
+		ApprovalStatusApproved,
+		ApprovalStatusRejected,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ApprovalStatus) IsExact() bool {
 	if e != nil {
@@ -67,6 +84,15 @@ const (
 
 func (e OrderType) ToPointer() *OrderType {
 	return &e
+}
+
+// OrderTypeValues returns every known OrderType value in schema order.
+func OrderTypeValues() []OrderType {
+	return []OrderType{
+		OrderTypeNewBusiness,
+		OrderTypeRenewal,
+		OrderTypeExpansion,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

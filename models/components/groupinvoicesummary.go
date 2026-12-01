@@ -3,9 +3,9 @@
 package components
 
 type GroupInvoiceSummary struct {
-	// Unique identifier for the group (e.g. plan ID, or 'other')
+	// Unique identifier for the group: a plan ID, 'none' for invoices with no plan, or 'other'
 	GroupKey string `json:"groupKey"`
-	// Human-readable label for the group (e.g. plan name)
+	// Human-readable label for the group: a plan name, 'No plan', or 'Other'
 	GroupLabel  string                 `json:"groupLabel"`
 	Outstanding InvoiceCategorySummary `json:"outstanding"`
 	Paid        InvoiceCategorySummary `json:"paid"`

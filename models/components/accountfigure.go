@@ -4,9 +4,9 @@ package components
 
 // AccountFigure - A number of invoices and their total amount due, gross of tax.
 type AccountFigure struct {
-	// Number of invoices with an amount due above zero. A credit invoice, or one whose amount due rounds to zero, is not counted.
+	// Number of invoices whose printed amount due is above zero, whatever the accounting system shows paid. A credit invoice, or one whose amount due rounds to zero, is not counted.
 	Count int64 `json:"count"`
-	// Total amount due in major units of the currency, in its decimal places
+	// Total amount due in major units of the currency, in its decimal places, less what the connected accounting system shows paid
 	Amount string `json:"amount"`
 }
 

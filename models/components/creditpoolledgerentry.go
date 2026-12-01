@@ -18,6 +18,13 @@ const (
 func (e CreditPoolLedgerEntryObject) ToPointer() *CreditPoolLedgerEntryObject {
 	return &e
 }
+
+// CreditPoolLedgerEntryObjectValues returns every known CreditPoolLedgerEntryObject value in schema order.
+func CreditPoolLedgerEntryObjectValues() []CreditPoolLedgerEntryObject {
+	return []CreditPoolLedgerEntryObject{
+		CreditPoolLedgerEntryObjectLedgerEntry,
+	}
+}
 func (e *CreditPoolLedgerEntryObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -46,6 +53,16 @@ func (e EntryType) ToPointer() *EntryType {
 	return &e
 }
 
+// EntryTypeValues returns every known EntryType value in schema order.
+func EntryTypeValues() []EntryType {
+	return []EntryType{
+		EntryTypeIncrement,
+		EntryTypeDecrement,
+		EntryTypeVoid,
+		EntryTypeExpiration,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EntryType) IsExact() bool {
 	if e != nil {
@@ -57,50 +74,33 @@ func (e *EntryType) IsExact() bool {
 	return false
 }
 
-// CreditPoolLedgerEntryGrant - The grant this entry relates to — the grant that funded the pool for `increment`, or the grant whose balance changed for `decrement`, `void`, and `expiration`.
-type CreditPoolLedgerEntryGrant struct {
+// CreditPoolLedgerEntryPrice - The credit price the credits were drawn through. Set on a `decrement` and on a reversal; null on every other entry.
+type CreditPoolLedgerEntryPrice struct {
+	// The price id.
 	ID string `json:"id"`
-	// The grant's own expiry, or null if it never expires.
-	ExpiresAt *time.Time `json:"expiresAt"`
-	// The pool's pricing-unit conversion rate ($ per credit), as a decimal string.
-	ConversionRate string `json:"conversionRate"`
 }
 
-func (c CreditPoolLedgerEntryGrant) MarshalJSON() ([]byte, error) {
+func (c CreditPoolLedgerEntryPrice) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(c, "", false)
 }
 
-func (c *CreditPoolLedgerEntryGrant) UnmarshalJSON(data []byte) error {
+func (c *CreditPoolLedgerEntryPrice) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (c *CreditPoolLedgerEntryGrant) GetID() string {
+func (c *CreditPoolLedgerEntryPrice) GetID() string {
 	if c == nil {
 		return ""
 	}
 	return c.ID
 }
 
-func (c *CreditPoolLedgerEntryGrant) GetExpiresAt() *time.Time {
-	if c == nil {
-		return nil
-	}
-	return c.ExpiresAt
-}
-
-func (c *CreditPoolLedgerEntryGrant) GetConversionRate() string {
-	if c == nil {
-		return ""
-	}
-	return c.ConversionRate
-}
-
 // CreditPoolLedgerEntry - A single, typed event in a pool's balance history.
 type CreditPoolLedgerEntry struct {
-	// Entry identifier. For an `increment` entry produced by a grant's original funding, this is the grant's own id (`grt_…`) and is stable across requests. For every other entry (recurrence-refill increments, `decrement`, `void`, `expiration`), this id is derived per request and is not a stable identifier for polling — key on `(grant.id, entryType, at)` instead.
+	// Entry identifier, stable across requests: key on `id`. A `decrement` carries the id of its draw record, a reversal its own record id, the first `increment` of a grant the grant's id (`grt_…`), and a refill, `void` or `expiration` an id derived from the grant and the instant. Two draws of one price from one grant at one instant are two entries with different ids.
 	ID     string                       `json:"id"`
 	Object *CreditPoolLedgerEntryObject `default:"ledgerEntry" json:"object"`
 	// What kind of balance movement this entry represents.
@@ -109,14 +109,21 @@ type CreditPoolLedgerEntry struct {
 	LedgerSequenceNumber int64 `json:"ledgerSequenceNumber"`
 	// When this entry occurred.
 	At time.Time `json:"at"`
-	// Signed change to the pool's total balance from this entry. Positive for `increment`; negative (or zero) for `decrement`, `void`, and `expiration`.
+	// Signed change to the pool's committed balance from this entry. Positive for `increment`, including the reversal of a draw; negative (or zero) for `decrement`, `void`, and `expiration`.
 	Amount float64 `json:"amount"`
-	// Pool's total balance immediately before this entry.
+	// Pool's committed balance immediately before this entry.
 	StartingBalance float64 `json:"startingBalance"`
-	// Pool's total balance immediately after this entry.
-	EndingBalance float64 `json:"endingBalance"`
-	// The grant this entry relates to — the grant that funded the pool for `increment`, or the grant whose balance changed for `decrement`, `void`, and `expiration`.
-	Grant CreditPoolLedgerEntryGrant `json:"grant"`
+	// Pool's committed balance immediately after this entry.
+	EndingBalance float64               `json:"endingBalance"`
+	Grant         CreditPoolLedgerGrant `json:"grant"`
+	// The credit price the credits were drawn through. Set on a `decrement` and on a reversal; null on every other entry.
+	Price *CreditPoolLedgerEntryPrice `json:"price"`
+	// Every metered feature of the price, sorted by `key`, including features deleted after they were attached. Set on a `decrement` and on a reversal; null on every other entry.
+	Features []CreditPoolLedgerFeature `json:"features"`
+	// The metric value of the usage of the billed period the draw covers, in the metric's own unit. A draw funded from several grants appears as one decrement per grant, and each repeats the period's whole usage: sum `amount`, never `quantity`, across decrements. A reversal carries the quantity of the draw it undoes. Null on every other entry.
+	Quantity *float64 `json:"quantity"`
+	// On a reversal, the `id` of the `decrement` entry it undoes. Null on every other entry.
+	Reverses *string `json:"reverses"`
 }
 
 func (c CreditPoolLedgerEntry) MarshalJSON() ([]byte, error) {
@@ -186,9 +193,37 @@ func (c *CreditPoolLedgerEntry) GetEndingBalance() float64 {
 	return c.EndingBalance
 }
 
-func (c *CreditPoolLedgerEntry) GetGrant() CreditPoolLedgerEntryGrant {
+func (c *CreditPoolLedgerEntry) GetGrant() CreditPoolLedgerGrant {
 	if c == nil {
-		return CreditPoolLedgerEntryGrant{}
+		return CreditPoolLedgerGrant{}
 	}
 	return c.Grant
+}
+
+func (c *CreditPoolLedgerEntry) GetPrice() *CreditPoolLedgerEntryPrice {
+	if c == nil {
+		return nil
+	}
+	return c.Price
+}
+
+func (c *CreditPoolLedgerEntry) GetFeatures() []CreditPoolLedgerFeature {
+	if c == nil {
+		return nil
+	}
+	return c.Features
+}
+
+func (c *CreditPoolLedgerEntry) GetQuantity() *float64 {
+	if c == nil {
+		return nil
+	}
+	return c.Quantity
+}
+
+func (c *CreditPoolLedgerEntry) GetReverses() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Reverses
 }

@@ -24,6 +24,16 @@ const (
 func (e EntryType) ToPointer() *EntryType {
 	return &e
 }
+
+// EntryTypeValues returns every known EntryType value in schema order.
+func EntryTypeValues() []EntryType {
+	return []EntryType{
+		EntryTypeIncrement,
+		EntryTypeDecrement,
+		EntryTypeVoid,
+		EntryTypeExpiration,
+	}
+}
 func (e *EntryType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,7 +54,7 @@ func (e *EntryType) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// Granularity - Roll the ledger up into calendar-aligned buckets (UTC) instead of itemized entries. Calendar periods with no activity are omitted from the response. To see the individual entries behind a bucket, request the itemized ledger (omit `granularity`) with the same `entryType` filter and `from`/`to` narrowed to that bucket's `period`.
+// Granularity - Roll the ledger up into calendar-aligned buckets (UTC) instead of itemized entries. Calendar periods with no activity are omitted from the response. A window of more than 800 buckets is refused with a 400 before any usage is read: `hour` allows at most 33 days, `day` and `month` the 366-day window limit. To see the individual entries behind a bucket, request the itemized ledger (omit `granularity`) with the same `entryType` filter and `from`/`to` narrowed to that bucket's `period`.
 type Granularity string
 
 const (
@@ -55,6 +65,15 @@ const (
 
 func (e Granularity) ToPointer() *Granularity {
 	return &e
+}
+
+// GranularityValues returns every known Granularity value in schema order.
+func GranularityValues() []Granularity {
+	return []Granularity{
+		GranularityHour,
+		GranularityDay,
+		GranularityMonth,
+	}
 }
 func (e *Granularity) UnmarshalJSON(data []byte) error {
 	var v string
@@ -82,7 +101,7 @@ type GetCreditPoolLedgerRequest struct {
 	To time.Time `queryParam:"style=form,explode=true,name=to"`
 	// Restrict the response to a single entry type: `increment` (grant funding, including recurrence refills), `decrement` (usage drawdown), `void` (early grant termination), or `expiration` (unused balance lapsing at a grant's expiry). When `granularity` is also set, this filter scopes which entries feed each bucket's net fields and `entryCount`, but never the reported balances.
 	EntryType *EntryType `queryParam:"style=form,explode=true,name=entryType"`
-	// Roll the ledger up into calendar-aligned buckets (UTC) instead of itemized entries. Calendar periods with no activity are omitted from the response. To see the individual entries behind a bucket, request the itemized ledger (omit `granularity`) with the same `entryType` filter and `from`/`to` narrowed to that bucket's `period`.
+	// Roll the ledger up into calendar-aligned buckets (UTC) instead of itemized entries. Calendar periods with no activity are omitted from the response. A window of more than 800 buckets is refused with a 400 before any usage is read: `hour` allows at most 33 days, `day` and `month` the 366-day window limit. To see the individual entries behind a bucket, request the itemized ledger (omit `granularity`) with the same `entryType` filter and `from`/`to` narrowed to that bucket's `period`.
 	Granularity *Granularity `queryParam:"style=form,explode=true,name=granularity"`
 	// Maximum number of entries (or buckets, when `granularity` is set) to return.
 	Limit *int64 `default:"50" queryParam:"style=form,explode=true,name=limit"`

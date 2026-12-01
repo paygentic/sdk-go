@@ -48,6 +48,14 @@ func (e SubscriptionIntervalChangeCopyBillingMode) ToPointer() *SubscriptionInte
 	return &e
 }
 
+// SubscriptionIntervalChangeCopyBillingModeValues returns every known SubscriptionIntervalChangeCopyBillingMode value in schema order.
+func SubscriptionIntervalChangeCopyBillingModeValues() []SubscriptionIntervalChangeCopyBillingMode {
+	return []SubscriptionIntervalChangeCopyBillingMode{
+		SubscriptionIntervalChangeCopyBillingModeAdvance,
+		SubscriptionIntervalChangeCopyBillingModeArrears,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SubscriptionIntervalChangeCopyBillingMode) IsExact() bool {
 	if e != nil {

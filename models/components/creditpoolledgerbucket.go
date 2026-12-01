@@ -6,24 +6,28 @@ import (
 	"github.com/paygentic/sdk-go/internal/utils"
 )
 
-// CreditPoolLedgerBucket - A rollup of ledger activity over one calendar-aligned period.
+// CreditPoolLedgerBucket - A rollup of ledger activity over one calendar-aligned period, a sampled view: committed entries plus the estimated draw of the unsettled periods it overlaps.
 type CreditPoolLedgerBucket struct {
 	// This bucket's calendar-aligned period (UTC). The first and last bucket in the response are clamped to the requested `from`/`to` rather than the full calendar period.
 	Period CreditPoolLedgerPeriod `json:"period"`
-	// Pool's total balance at `period.from`.
+	// Pool's balance at the end of the bucket before this one, or the window's `startingBalance` for the first.
 	StartingBalance float64 `json:"startingBalance"`
-	// Pool's total balance at `period.to`.
+	// Pool's balance at `period.to`. On an `estimated` bucket it includes the estimated draws.
 	EndingBalance float64 `json:"endingBalance"`
 	// Net credits added during this period from `increment` entries. Zero when excluded by an `entryType` filter.
 	Incremented float64 `json:"incremented"`
-	// Net credits drawn down during this period from `decrement` entries (negative or zero). Zero when excluded by an `entryType` filter.
+	// Net credits drawn down during this period: `decrement` entries plus the change in the estimated draw since the bucket before. Negative, or positive when a metric fell. The buckets of one open period add up to its cost so far. Zero when excluded by an `entryType` filter.
 	Decremented float64 `json:"decremented"`
-	// Net credits removed during this period from `void` entries (negative or zero). Zero when excluded by an `entryType` filter.
+	// Net credits removed during this period by voids: `void` entries plus the change in what voided grants still hold while their void is an estimate, since the bucket before. Negative, or positive when later usage draws an estimated void down. Zero when excluded by an `entryType` filter.
 	Voided float64 `json:"voided"`
-	// Net credits removed during this period from `expiration` entries (negative or zero). Zero when excluded by an `entryType` filter.
+	// Net credits removed during this period by expiries: `expiration` entries plus the change in what expired grants still hold while their expiry is an estimate, since the bucket before. Negative, or positive when later usage draws an estimated expiry down. Zero when excluded by an `entryType` filter.
 	Expired float64 `json:"expired"`
 	// Number of ledger entries (after any `entryType` filter) that fell within this period.
 	EntryCount int64 `json:"entryCount"`
+	// Per price, the estimated draw of the unsettled periods this bucket overlaps, cumulative from each period's start to the bucket's end. Empty when no period is unsettled here. An `entryType` filter does not narrow it.
+	Drawdown []CreditPoolLedgerDrawdown `json:"drawdown"`
+	// True when the bucket overlaps an unsettled billed period, or an estimated void or expiry moved its balance.
+	Estimated bool `json:"estimated"`
 }
 
 func (c CreditPoolLedgerBucket) MarshalJSON() ([]byte, error) {
@@ -91,4 +95,18 @@ func (c *CreditPoolLedgerBucket) GetEntryCount() int64 {
 		return 0
 	}
 	return c.EntryCount
+}
+
+func (c *CreditPoolLedgerBucket) GetDrawdown() []CreditPoolLedgerDrawdown {
+	if c == nil {
+		return []CreditPoolLedgerDrawdown{}
+	}
+	return c.Drawdown
+}
+
+func (c *CreditPoolLedgerBucket) GetEstimated() bool {
+	if c == nil {
+		return false
+	}
+	return c.Estimated
 }

@@ -18,6 +18,15 @@ func (e PriceFeatureType) ToPointer() *PriceFeatureType {
 	return &e
 }
 
+// PriceFeatureTypeValues returns every known PriceFeatureType value in schema order.
+func PriceFeatureTypeValues() []PriceFeatureType {
+	return []PriceFeatureType{
+		PriceFeatureTypeMetered,
+		PriceFeatureTypeStatic,
+		PriceFeatureTypeBoolean,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PriceFeatureType) IsExact() bool {
 	if e != nil {

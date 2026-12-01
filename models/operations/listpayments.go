@@ -23,6 +23,17 @@ const (
 func (e ListPaymentsStatus) ToPointer() *ListPaymentsStatus {
 	return &e
 }
+
+// ListPaymentsStatusValues returns every known ListPaymentsStatus value in schema order.
+func ListPaymentsStatusValues() []ListPaymentsStatus {
+	return []ListPaymentsStatus{
+		ListPaymentsStatusPending,
+		ListPaymentsStatusProcessing,
+		ListPaymentsStatusCompleted,
+		ListPaymentsStatusExpired,
+		ListPaymentsStatusCancelled,
+	}
+}
 func (e *ListPaymentsStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -112,6 +123,13 @@ const (
 
 func (e ListPaymentsObject) ToPointer() *ListPaymentsObject {
 	return &e
+}
+
+// ListPaymentsObjectValues returns every known ListPaymentsObject value in schema order.
+func ListPaymentsObjectValues() []ListPaymentsObject {
+	return []ListPaymentsObject{
+		ListPaymentsObjectList,
+	}
 }
 func (e *ListPaymentsObject) UnmarshalJSON(data []byte) error {
 	var v string

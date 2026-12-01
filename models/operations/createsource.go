@@ -19,6 +19,14 @@ const (
 func (e CreateSourceProcessingMode) ToPointer() *CreateSourceProcessingMode {
 	return &e
 }
+
+// CreateSourceProcessingModeValues returns every known CreateSourceProcessingMode value in schema order.
+func CreateSourceProcessingModeValues() []CreateSourceProcessingMode {
+	return []CreateSourceProcessingMode{
+		CreateSourceProcessingModeAutomatic,
+		CreateSourceProcessingModeManual,
+	}
+}
 func (e *CreateSourceProcessingMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,6 +52,13 @@ const (
 
 func (e CreateSourceType) ToPointer() *CreateSourceType {
 	return &e
+}
+
+// CreateSourceTypeValues returns every known CreateSourceType value in schema order.
+func CreateSourceTypeValues() []CreateSourceType {
+	return []CreateSourceType{
+		CreateSourceTypeStripeRevenue,
+	}
 }
 func (e *CreateSourceType) UnmarshalJSON(data []byte) error {
 	var v string

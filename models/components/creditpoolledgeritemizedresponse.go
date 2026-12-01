@@ -11,8 +11,10 @@ type CreditPoolLedgerItemizedResponse struct {
 	StartingBalance float64 `json:"startingBalance"`
 	// Pool's total balance at the requested window's `to`.
 	EndingBalance float64 `json:"endingBalance"`
-	// Ledger entries within the requested window, ordered oldest first.
+	// Committed ledger entries within the requested window, ordered oldest first.
 	Entries []CreditPoolLedgerEntry `json:"entries"`
+	// An estimate of what no invoice has settled yet, as of `asOf`. It never changes `startingBalance` or `endingBalance`, and the `entryType` filter does not narrow it.
+	Pending *CreditPoolLedgerPending `json:"pending,omitzero"`
 	// Offset-based pagination response.
 	Pagination OffsetPagination `json:"pagination"`
 }
@@ -47,6 +49,13 @@ func (c *CreditPoolLedgerItemizedResponse) GetEntries() []CreditPoolLedgerEntry 
 		return []CreditPoolLedgerEntry{}
 	}
 	return c.Entries
+}
+
+func (c *CreditPoolLedgerItemizedResponse) GetPending() *CreditPoolLedgerPending {
+	if c == nil {
+		return nil
+	}
+	return c.Pending
 }
 
 func (c *CreditPoolLedgerItemizedResponse) GetPagination() OffsetPagination {

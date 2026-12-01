@@ -18,6 +18,13 @@ const (
 func (e CreateCostType) ToPointer() *CreateCostType {
 	return &e
 }
+
+// CreateCostTypeValues returns every known CreateCostType value in schema order.
+func CreateCostTypeValues() []CreateCostType {
+	return []CreateCostType{
+		CreateCostTypeMetered,
+	}
+}
 func (e *CreateCostType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -47,6 +54,19 @@ const (
 
 func (e CreateCostAggregation) ToPointer() *CreateCostAggregation {
 	return &e
+}
+
+// CreateCostAggregationValues returns every known CreateCostAggregation value in schema order.
+func CreateCostAggregationValues() []CreateCostAggregation {
+	return []CreateCostAggregation{
+		CreateCostAggregationSum,
+		CreateCostAggregationCount,
+		CreateCostAggregationAvg,
+		CreateCostAggregationMin,
+		CreateCostAggregationMax,
+		CreateCostAggregationUniqueCount,
+		CreateCostAggregationLatest,
+	}
 }
 func (e *CreateCostAggregation) UnmarshalJSON(data []byte) error {
 	var v string

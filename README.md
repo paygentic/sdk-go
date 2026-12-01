@@ -256,6 +256,15 @@ func main() {
 * [ListScheduleInvoices](docs/sdks/billingschedules/README.md#listscheduleinvoices) - List staged invoices
 * [GenerateScheduleInvoices](docs/sdks/billingschedules/README.md#generatescheduleinvoices) - Generate staged invoices
 
+### [Contracts](docs/sdks/contracts/README.md)
+
+* [CreateContract](docs/sdks/contracts/README.md#createcontract) - Create
+* [ListContracts](docs/sdks/contracts/README.md#listcontracts) - List
+* [GetContract](docs/sdks/contracts/README.md#getcontract) - Get
+* [UpdateContract](docs/sdks/contracts/README.md#updatecontract) - Update
+* [DecideContract](docs/sdks/contracts/README.md#decidecontract) - Approve or reject
+* [GetContractProjected](docs/sdks/contracts/README.md#getcontractprojected) - Projected invoices
+
 ### [Costs](docs/sdks/costs/README.md)
 
 * [CreateCost](docs/sdks/costs/README.md#createcost) - Create
@@ -455,15 +464,6 @@ func main() {
 * [Get](docs/sdks/rules/README.md#get) - Get Rule
 * [Update](docs/sdks/rules/README.md#update) - Update Rule
 * [Delete](docs/sdks/rules/README.md#delete) - Delete Rule
-
-### [SubscriptionProposals](docs/sdks/subscriptionproposals/README.md)
-
-* [ListSubscriptionProposals](docs/sdks/subscriptionproposals/README.md#listsubscriptionproposals) - List
-* [CreateSubscriptionProposal](docs/sdks/subscriptionproposals/README.md#createsubscriptionproposal) - Create
-* [GetSubscriptionProposal](docs/sdks/subscriptionproposals/README.md#getsubscriptionproposal) - Get
-* [UpdateSubscriptionProposal](docs/sdks/subscriptionproposals/README.md#updatesubscriptionproposal) - Amend
-* [DecideSubscriptionProposal](docs/sdks/subscriptionproposals/README.md#decidesubscriptionproposal) - Approve or reject
-* [ListSubscriptionProposalProjectedInvoices](docs/sdks/subscriptionproposals/README.md#listsubscriptionproposalprojectedinvoices) - List projected
 
 ### [Subscriptions](docs/sdks/subscriptions/README.md)
 

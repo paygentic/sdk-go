@@ -19,6 +19,13 @@ const (
 func (e OrderLineItemObject) ToPointer() *OrderLineItemObject {
 	return &e
 }
+
+// OrderLineItemObjectValues returns every known OrderLineItemObject value in schema order.
+func OrderLineItemObjectValues() []OrderLineItemObject {
+	return []OrderLineItemObject{
+		OrderLineItemObjectOrderLineItem,
+	}
+}
 func (e *OrderLineItemObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

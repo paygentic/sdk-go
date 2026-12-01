@@ -18,6 +18,13 @@ const (
 func (e CreditPoolGrantObject) ToPointer() *CreditPoolGrantObject {
 	return &e
 }
+
+// CreditPoolGrantObjectValues returns every known CreditPoolGrantObject value in schema order.
+func CreditPoolGrantObjectValues() []CreditPoolGrantObject {
+	return []CreditPoolGrantObject{
+		CreditPoolGrantObjectGrant,
+	}
+}
 func (e *CreditPoolGrantObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

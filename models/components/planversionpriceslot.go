@@ -19,6 +19,13 @@ const (
 func (e PlanVersionPriceSlotObject) ToPointer() *PlanVersionPriceSlotObject {
 	return &e
 }
+
+// PlanVersionPriceSlotObjectValues returns every known PlanVersionPriceSlotObject value in schema order.
+func PlanVersionPriceSlotObjectValues() []PlanVersionPriceSlotObject {
+	return []PlanVersionPriceSlotObject{
+		PlanVersionPriceSlotObjectPrice,
+	}
+}
 func (e *PlanVersionPriceSlotObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -46,6 +53,16 @@ func (e PlanVersionPriceSlotModel) ToPointer() *PlanVersionPriceSlotModel {
 	return &e
 }
 
+// PlanVersionPriceSlotModelValues returns every known PlanVersionPriceSlotModel value in schema order.
+func PlanVersionPriceSlotModelValues() []PlanVersionPriceSlotModel {
+	return []PlanVersionPriceSlotModel{
+		PlanVersionPriceSlotModelStandard,
+		PlanVersionPriceSlotModelDynamic,
+		PlanVersionPriceSlotModelVolume,
+		PlanVersionPriceSlotModelPercentage,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PlanVersionPriceSlotModel) IsExact() bool {
 	if e != nil {
@@ -66,6 +83,14 @@ const (
 
 func (e PlanVersionPriceSlotPaymentTerm) ToPointer() *PlanVersionPriceSlotPaymentTerm {
 	return &e
+}
+
+// PlanVersionPriceSlotPaymentTermValues returns every known PlanVersionPriceSlotPaymentTerm value in schema order.
+func PlanVersionPriceSlotPaymentTermValues() []PlanVersionPriceSlotPaymentTerm {
+	return []PlanVersionPriceSlotPaymentTerm{
+		PlanVersionPriceSlotPaymentTermInArrears,
+		PlanVersionPriceSlotPaymentTermInAdvance,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -89,6 +114,14 @@ const (
 
 func (e PlanVersionPriceSlotRateType) ToPointer() *PlanVersionPriceSlotRateType {
 	return &e
+}
+
+// PlanVersionPriceSlotRateTypeValues returns every known PlanVersionPriceSlotRateType value in schema order.
+func PlanVersionPriceSlotRateTypeValues() []PlanVersionPriceSlotRateType {
+	return []PlanVersionPriceSlotRateType{
+		PlanVersionPriceSlotRateTypeAmount,
+		PlanVersionPriceSlotRateTypeProportion,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

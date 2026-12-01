@@ -18,6 +18,13 @@ const (
 func (e SubscriptionAdjustmentObject) ToPointer() *SubscriptionAdjustmentObject {
 	return &e
 }
+
+// SubscriptionAdjustmentObjectValues returns every known SubscriptionAdjustmentObject value in schema order.
+func SubscriptionAdjustmentObjectValues() []SubscriptionAdjustmentObject {
+	return []SubscriptionAdjustmentObject{
+		SubscriptionAdjustmentObjectSubscriptionAdjustment,
+	}
+}
 func (e *SubscriptionAdjustmentObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -43,6 +50,16 @@ const (
 
 func (e SubscriptionAdjustmentType) ToPointer() *SubscriptionAdjustmentType {
 	return &e
+}
+
+// SubscriptionAdjustmentTypeValues returns every known SubscriptionAdjustmentType value in schema order.
+func SubscriptionAdjustmentTypeValues() []SubscriptionAdjustmentType {
+	return []SubscriptionAdjustmentType{
+		SubscriptionAdjustmentTypePercentageDiscount,
+		SubscriptionAdjustmentTypeUsageDiscount,
+		SubscriptionAdjustmentTypeMinimumQuantity,
+		SubscriptionAdjustmentTypeMaximumQuantity,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

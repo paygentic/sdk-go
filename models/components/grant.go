@@ -19,6 +19,13 @@ const (
 func (e GrantObject) ToPointer() *GrantObject {
 	return &e
 }
+
+// GrantObjectValues returns every known GrantObject value in schema order.
+func GrantObjectValues() []GrantObject {
+	return []GrantObject{
+		GrantObjectGrant,
+	}
+}
 func (e *GrantObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

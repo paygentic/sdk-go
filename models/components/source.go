@@ -18,6 +18,13 @@ const (
 func (e SourceObject) ToPointer() *SourceObject {
 	return &e
 }
+
+// SourceObjectValues returns every known SourceObject value in schema order.
+func SourceObjectValues() []SourceObject {
+	return []SourceObject{
+		SourceObjectSource,
+	}
+}
 func (e *SourceObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -43,6 +50,14 @@ func (e ProcessingMode) ToPointer() *ProcessingMode {
 	return &e
 }
 
+// ProcessingModeValues returns every known ProcessingMode value in schema order.
+func ProcessingModeValues() []ProcessingMode {
+	return []ProcessingMode{
+		ProcessingModeAutomatic,
+		ProcessingModeManual,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ProcessingMode) IsExact() bool {
 	if e != nil {
@@ -62,6 +77,13 @@ const (
 
 func (e SourceType) ToPointer() *SourceType {
 	return &e
+}
+
+// SourceTypeValues returns every known SourceType value in schema order.
+func SourceTypeValues() []SourceType {
+	return []SourceType{
+		SourceTypeStripeRevenue,
+	}
 }
 func (e *SourceType) UnmarshalJSON(data []byte) error {
 	var v string

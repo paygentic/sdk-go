@@ -19,6 +19,14 @@ func (e SubscriptionIntervalKind) ToPointer() *SubscriptionIntervalKind {
 	return &e
 }
 
+// SubscriptionIntervalKindValues returns every known SubscriptionIntervalKind value in schema order.
+func SubscriptionIntervalKindValues() []SubscriptionIntervalKind {
+	return []SubscriptionIntervalKind{
+		SubscriptionIntervalKindPlanLine,
+		SubscriptionIntervalKindSubscriptionOwned,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SubscriptionIntervalKind) IsExact() bool {
 	if e != nil {
@@ -69,6 +77,14 @@ const (
 
 func (e SubscriptionIntervalBillingMode) ToPointer() *SubscriptionIntervalBillingMode {
 	return &e
+}
+
+// SubscriptionIntervalBillingModeValues returns every known SubscriptionIntervalBillingMode value in schema order.
+func SubscriptionIntervalBillingModeValues() []SubscriptionIntervalBillingMode {
+	return []SubscriptionIntervalBillingMode{
+		SubscriptionIntervalBillingModeAdvance,
+		SubscriptionIntervalBillingModeArrears,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

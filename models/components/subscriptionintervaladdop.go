@@ -51,6 +51,14 @@ const (
 func (e SubscriptionIntervalAddOpBillingMode) ToPointer() *SubscriptionIntervalAddOpBillingMode {
 	return &e
 }
+
+// SubscriptionIntervalAddOpBillingModeValues returns every known SubscriptionIntervalAddOpBillingMode value in schema order.
+func SubscriptionIntervalAddOpBillingModeValues() []SubscriptionIntervalAddOpBillingMode {
+	return []SubscriptionIntervalAddOpBillingMode{
+		SubscriptionIntervalAddOpBillingModeAdvance,
+		SubscriptionIntervalAddOpBillingModeArrears,
+	}
+}
 func (e *SubscriptionIntervalAddOpBillingMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

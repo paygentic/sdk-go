@@ -19,6 +19,14 @@ func (e EffectiveDate) ToPointer() *EffectiveDate {
 	return &e
 }
 
+// EffectiveDateValues returns every known EffectiveDate value in schema order.
+func EffectiveDateValues() []EffectiveDate {
+	return []EffectiveDate{
+		EffectiveDateEndOfCurrentPeriod,
+		EffectiveDateImmediate,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EffectiveDate) IsExact() bool {
 	if e != nil {
@@ -39,6 +47,13 @@ const (
 
 func (e Proration) ToPointer() *Proration {
 	return &e
+}
+
+// ProrationValues returns every known Proration value in schema order.
+func ProrationValues() []Proration {
+	return []Proration{
+		ProrationNone,
+	}
 }
 func (e *Proration) UnmarshalJSON(data []byte) error {
 	var v string

@@ -141,7 +141,11 @@ type UpdateCustomerRequestBody struct {
 	TaxID optionalnullable.OptionalNullable[string] `json:"taxId,omitzero"`
 	// Merchant-defined identifier for this customer in their own system. Set to null to clear.
 	ExternalID optionalnullable.OptionalNullable[string] `json:"externalId,omitzero"`
-	TaxRates   *TaxRates                                 `json:"taxRates,omitzero"`
+	// Payment term in days ("Net X") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Set to null to fall back to the merchant's `defaultPaymentTermDays`. A subscription already started keeps the term it started with.
+	PaymentTermDays optionalnullable.OptionalNullable[int64] `json:"paymentTermDays,omitzero"`
+	// A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production. Set to null to detach the clock.
+	TestClockID optionalnullable.OptionalNullable[string] `json:"testClockId,omitzero"`
+	TaxRates    *TaxRates                                 `json:"taxRates,omitzero"`
 	// Notification preferences for this customer. Only provided fields are updated.
 	NotificationSettings *NotificationSettings `json:"notificationSettings,omitzero"`
 }
@@ -169,6 +173,20 @@ func (u *UpdateCustomerRequestBody) GetExternalID() optionalnullable.OptionalNul
 		return nil
 	}
 	return u.ExternalID
+}
+
+func (u *UpdateCustomerRequestBody) GetPaymentTermDays() optionalnullable.OptionalNullable[int64] {
+	if u == nil {
+		return nil
+	}
+	return u.PaymentTermDays
+}
+
+func (u *UpdateCustomerRequestBody) GetTestClockID() optionalnullable.OptionalNullable[string] {
+	if u == nil {
+		return nil
+	}
+	return u.TestClockID
 }
 
 func (u *UpdateCustomerRequestBody) GetTaxRates() *TaxRates {

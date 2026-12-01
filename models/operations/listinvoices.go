@@ -9,7 +9,7 @@ import (
 	"github.com/paygentic/sdk-go/models/components"
 )
 
-// NextActionAt - Filter for invoices ready for processing (platform only)
+// NextActionAt - Filter for invoices ready for processing (platform only). Lists subscription invoices only: invoices that belong to a customer are not processed this way yet.
 type NextActionAt string
 
 const (
@@ -18,6 +18,13 @@ const (
 
 func (e NextActionAt) ToPointer() *NextActionAt {
 	return &e
+}
+
+// NextActionAtValues returns every known NextActionAt value in schema order.
+func NextActionAtValues() []NextActionAt {
+	return []NextActionAt{
+		NextActionAtReady,
+	}
 }
 func (e *NextActionAt) UnmarshalJSON(data []byte) error {
 	var v string
@@ -52,6 +59,23 @@ const (
 
 func (e ListInvoicesStatus) ToPointer() *ListInvoicesStatus {
 	return &e
+}
+
+// ListInvoicesStatusValues returns every known ListInvoicesStatus value in schema order.
+func ListInvoicesStatusValues() []ListInvoicesStatus {
+	return []ListInvoicesStatus{
+		ListInvoicesStatusActive,
+		ListInvoicesStatusClosing,
+		ListInvoicesStatusClosed,
+		ListInvoicesStatusCalculating,
+		ListInvoicesStatusDraft,
+		ListInvoicesStatusIssued,
+		ListInvoicesStatusPaymentFailed,
+		ListInvoicesStatusPaid,
+		ListInvoicesStatusCancelled,
+		ListInvoicesStatusWrittenOff,
+		ListInvoicesStatusFailed,
+	}
 }
 func (e *ListInvoicesStatus) UnmarshalJSON(data []byte) error {
 	var v string
@@ -92,7 +116,7 @@ type ListInvoicesRequest struct {
 	Limit *int64 `default:"10" queryParam:"style=form,explode=true,name=limit"`
 	// Number of invoices to skip for pagination
 	Offset *int64 `default:"0" queryParam:"style=form,explode=true,name=offset"`
-	// Filter for invoices ready for processing (platform only)
+	// Filter for invoices ready for processing (platform only). Lists subscription invoices only: invoices that belong to a customer are not processed this way yet.
 	NextActionAt *NextActionAt `queryParam:"style=form,explode=true,name=nextActionAt"`
 	// Filter invoices by status
 	Status *ListInvoicesStatus `queryParam:"style=form,explode=true,name=status"`
@@ -172,6 +196,13 @@ const (
 
 func (e ListInvoicesObject) ToPointer() *ListInvoicesObject {
 	return &e
+}
+
+// ListInvoicesObjectValues returns every known ListInvoicesObject value in schema order.
+func ListInvoicesObjectValues() []ListInvoicesObject {
+	return []ListInvoicesObject{
+		ListInvoicesObjectList,
+	}
 }
 func (e *ListInvoicesObject) UnmarshalJSON(data []byte) error {
 	var v string

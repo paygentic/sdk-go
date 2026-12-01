@@ -15,6 +15,15 @@ func (e EntitlementStatus) ToPointer() *EntitlementStatus {
 	return &e
 }
 
+// EntitlementStatusValues returns every known EntitlementStatus value in schema order.
+func EntitlementStatusValues() []EntitlementStatus {
+	return []EntitlementStatus{
+		EntitlementStatusActive,
+		EntitlementStatusCanceled,
+		EntitlementStatusExpired,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EntitlementStatus) IsExact() bool {
 	if e != nil {

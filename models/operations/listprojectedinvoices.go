@@ -78,6 +78,13 @@ const (
 func (e ListProjectedInvoicesObject) ToPointer() *ListProjectedInvoicesObject {
 	return &e
 }
+
+// ListProjectedInvoicesObjectValues returns every known ListProjectedInvoicesObject value in schema order.
+func ListProjectedInvoicesObjectValues() []ListProjectedInvoicesObject {
+	return []ListProjectedInvoicesObject{
+		ListProjectedInvoicesObjectList,
+	}
+}
 func (e *ListProjectedInvoicesObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

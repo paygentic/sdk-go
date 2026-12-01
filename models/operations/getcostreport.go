@@ -21,6 +21,15 @@ const (
 func (e GetCostReportWindowSize) ToPointer() *GetCostReportWindowSize {
 	return &e
 }
+
+// GetCostReportWindowSizeValues returns every known GetCostReportWindowSize value in schema order.
+func GetCostReportWindowSizeValues() []GetCostReportWindowSize {
+	return []GetCostReportWindowSize{
+		GetCostReportWindowSizeHour,
+		GetCostReportWindowSizeDay,
+		GetCostReportWindowSizeMonth,
+	}
+}
 func (e *GetCostReportWindowSize) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -50,6 +59,14 @@ const (
 func (e Sort) ToPointer() *Sort {
 	return &e
 }
+
+// SortValues returns every known Sort value in schema order.
+func SortValues() []Sort {
+	return []Sort{
+		SortTotalCost,
+		SortTotalQuantity,
+	}
+}
 func (e *Sort) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -76,6 +93,14 @@ const (
 
 func (e SortDir) ToPointer() *SortDir {
 	return &e
+}
+
+// SortDirValues returns every known SortDir value in schema order.
+func SortDirValues() []SortDir {
+	return []SortDir{
+		SortDirAsc,
+		SortDirDesc,
+	}
 }
 func (e *SortDir) UnmarshalJSON(data []byte) error {
 	var v string

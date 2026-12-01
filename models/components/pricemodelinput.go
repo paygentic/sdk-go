@@ -18,6 +18,14 @@ const (
 func (e PriceModelInput) ToPointer() *PriceModelInput {
 	return &e
 }
+
+// PriceModelInputValues returns every known PriceModelInput value in schema order.
+func PriceModelInputValues() []PriceModelInput {
+	return []PriceModelInput{
+		PriceModelInputStandard,
+		PriceModelInputVolume,
+	}
+}
 func (e *PriceModelInput) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

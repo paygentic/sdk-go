@@ -22,6 +22,16 @@ const (
 func (e UpdateBillingScheduleRequestStatus) ToPointer() *UpdateBillingScheduleRequestStatus {
 	return &e
 }
+
+// UpdateBillingScheduleRequestStatusValues returns every known UpdateBillingScheduleRequestStatus value in schema order.
+func UpdateBillingScheduleRequestStatusValues() []UpdateBillingScheduleRequestStatus {
+	return []UpdateBillingScheduleRequestStatus{
+		UpdateBillingScheduleRequestStatusDraft,
+		UpdateBillingScheduleRequestStatusActive,
+		UpdateBillingScheduleRequestStatusCompleted,
+		UpdateBillingScheduleRequestStatusCancelled,
+	}
+}
 func (e *UpdateBillingScheduleRequestStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -53,6 +63,15 @@ const (
 func (e UpdateBillingScheduleRequestAlignmentPolicy) ToPointer() *UpdateBillingScheduleRequestAlignmentPolicy {
 	return &e
 }
+
+// UpdateBillingScheduleRequestAlignmentPolicyValues returns every known UpdateBillingScheduleRequestAlignmentPolicy value in schema order.
+func UpdateBillingScheduleRequestAlignmentPolicyValues() []UpdateBillingScheduleRequestAlignmentPolicy {
+	return []UpdateBillingScheduleRequestAlignmentPolicy{
+		UpdateBillingScheduleRequestAlignmentPolicyAnchor,
+		UpdateBillingScheduleRequestAlignmentPolicyCalendar,
+		UpdateBillingScheduleRequestAlignmentPolicyCoterm,
+	}
+}
 func (e *UpdateBillingScheduleRequestAlignmentPolicy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -80,6 +99,14 @@ const (
 
 func (e UpdateBillingScheduleRequestProrationPolicy) ToPointer() *UpdateBillingScheduleRequestProrationPolicy {
 	return &e
+}
+
+// UpdateBillingScheduleRequestProrationPolicyValues returns every known UpdateBillingScheduleRequestProrationPolicy value in schema order.
+func UpdateBillingScheduleRequestProrationPolicyValues() []UpdateBillingScheduleRequestProrationPolicy {
+	return []UpdateBillingScheduleRequestProrationPolicy{
+		UpdateBillingScheduleRequestProrationPolicyNone,
+		UpdateBillingScheduleRequestProrationPolicyDaily,
+	}
 }
 func (e *UpdateBillingScheduleRequestProrationPolicy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -110,6 +137,18 @@ const (
 
 func (e UpdateBillingScheduleRequestPeriodPreset) ToPointer() *UpdateBillingScheduleRequestPeriodPreset {
 	return &e
+}
+
+// UpdateBillingScheduleRequestPeriodPresetValues returns every known UpdateBillingScheduleRequestPeriodPreset value in schema order.
+func UpdateBillingScheduleRequestPeriodPresetValues() []UpdateBillingScheduleRequestPeriodPreset {
+	return []UpdateBillingScheduleRequestPeriodPreset{
+		UpdateBillingScheduleRequestPeriodPresetSingle,
+		UpdateBillingScheduleRequestPeriodPresetP1M,
+		UpdateBillingScheduleRequestPeriodPresetP3M,
+		UpdateBillingScheduleRequestPeriodPresetP6M,
+		UpdateBillingScheduleRequestPeriodPresetP1Y,
+		UpdateBillingScheduleRequestPeriodPresetCustom,
+	}
 }
 func (e *UpdateBillingScheduleRequestPeriodPreset) UnmarshalJSON(data []byte) error {
 	var v string

@@ -17,6 +17,13 @@ const (
 func (e InvoiceRefundListObject) ToPointer() *InvoiceRefundListObject {
 	return &e
 }
+
+// InvoiceRefundListObjectValues returns every known InvoiceRefundListObject value in schema order.
+func InvoiceRefundListObjectValues() []InvoiceRefundListObject {
+	return []InvoiceRefundListObject{
+		InvoiceRefundListObjectList,
+	}
+}
 func (e *InvoiceRefundListObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

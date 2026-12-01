@@ -25,6 +25,19 @@ const (
 func (e CreateBillableMetricAggregation) ToPointer() *CreateBillableMetricAggregation {
 	return &e
 }
+
+// CreateBillableMetricAggregationValues returns every known CreateBillableMetricAggregation value in schema order.
+func CreateBillableMetricAggregationValues() []CreateBillableMetricAggregation {
+	return []CreateBillableMetricAggregation{
+		CreateBillableMetricAggregationSum,
+		CreateBillableMetricAggregationCount,
+		CreateBillableMetricAggregationAvg,
+		CreateBillableMetricAggregationMin,
+		CreateBillableMetricAggregationMax,
+		CreateBillableMetricAggregationUniqueCount,
+		CreateBillableMetricAggregationLatest,
+	}
+}
 func (e *CreateBillableMetricAggregation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

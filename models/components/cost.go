@@ -19,6 +19,13 @@ const (
 func (e CostObject) ToPointer() *CostObject {
 	return &e
 }
+
+// CostObjectValues returns every known CostObject value in schema order.
+func CostObjectValues() []CostObject {
+	return []CostObject{
+		CostObjectCost,
+	}
+}
 func (e *CostObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,13 @@ const (
 
 func (e CostType) ToPointer() *CostType {
 	return &e
+}
+
+// CostTypeValues returns every known CostType value in schema order.
+func CostTypeValues() []CostType {
+	return []CostType{
+		CostTypeMetered,
+	}
 }
 func (e *CostType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -70,6 +84,19 @@ const (
 
 func (e CostAggregation) ToPointer() *CostAggregation {
 	return &e
+}
+
+// CostAggregationValues returns every known CostAggregation value in schema order.
+func CostAggregationValues() []CostAggregation {
+	return []CostAggregation{
+		CostAggregationSum,
+		CostAggregationCount,
+		CostAggregationAvg,
+		CostAggregationMin,
+		CostAggregationMax,
+		CostAggregationUniqueCount,
+		CostAggregationLatest,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

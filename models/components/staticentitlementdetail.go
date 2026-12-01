@@ -18,6 +18,13 @@ const (
 func (e StaticEntitlementDetailObject) ToPointer() *StaticEntitlementDetailObject {
 	return &e
 }
+
+// StaticEntitlementDetailObjectValues returns every known StaticEntitlementDetailObject value in schema order.
+func StaticEntitlementDetailObjectValues() []StaticEntitlementDetailObject {
+	return []StaticEntitlementDetailObject{
+		StaticEntitlementDetailObjectEntitlement,
+	}
+}
 func (e *StaticEntitlementDetailObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -18,6 +18,13 @@ const (
 func (e PricingUnitObject) ToPointer() *PricingUnitObject {
 	return &e
 }
+
+// PricingUnitObjectValues returns every known PricingUnitObject value in schema order.
+func PricingUnitObjectValues() []PricingUnitObject {
+	return []PricingUnitObject{
+		PricingUnitObjectPricingUnit,
+	}
+}
 func (e *PricingUnitObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

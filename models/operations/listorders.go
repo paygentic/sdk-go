@@ -22,6 +22,17 @@ const (
 func (e ListOrdersStatus) ToPointer() *ListOrdersStatus {
 	return &e
 }
+
+// ListOrdersStatusValues returns every known ListOrdersStatus value in schema order.
+func ListOrdersStatusValues() []ListOrdersStatus {
+	return []ListOrdersStatus{
+		ListOrdersStatusDraft,
+		ListOrdersStatusPending,
+		ListOrdersStatusApproved,
+		ListOrdersStatusRejected,
+		ListOrdersStatusCancelled,
+	}
+}
 func (e *ListOrdersStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -55,6 +66,15 @@ const (
 
 func (e ListOrdersType) ToPointer() *ListOrdersType {
 	return &e
+}
+
+// ListOrdersTypeValues returns every known ListOrdersType value in schema order.
+func ListOrdersTypeValues() []ListOrdersType {
+	return []ListOrdersType{
+		ListOrdersTypeNewBusiness,
+		ListOrdersTypeRenewal,
+		ListOrdersTypeExpansion,
+	}
 }
 func (e *ListOrdersType) UnmarshalJSON(data []byte) error {
 	var v string

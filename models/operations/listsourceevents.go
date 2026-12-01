@@ -22,6 +22,16 @@ const (
 func (e ListSourceEventsStatus) ToPointer() *ListSourceEventsStatus {
 	return &e
 }
+
+// ListSourceEventsStatusValues returns every known ListSourceEventsStatus value in schema order.
+func ListSourceEventsStatusValues() []ListSourceEventsStatus {
+	return []ListSourceEventsStatus{
+		ListSourceEventsStatusPending,
+		ListSourceEventsStatusProcessed,
+		ListSourceEventsStatusFailed,
+		ListSourceEventsStatusRejected,
+	}
+}
 func (e *ListSourceEventsStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

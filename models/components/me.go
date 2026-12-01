@@ -17,6 +17,13 @@ const (
 func (e OrganizationType) ToPointer() *OrganizationType {
 	return &e
 }
+
+// OrganizationTypeValues returns every known OrganizationType value in schema order.
+func OrganizationTypeValues() []OrganizationType {
+	return []OrganizationType{
+		OrganizationTypeMerchant,
+	}
+}
 func (e *OrganizationType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

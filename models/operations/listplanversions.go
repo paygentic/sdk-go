@@ -58,6 +58,13 @@ const (
 func (e ListPlanVersionsObject) ToPointer() *ListPlanVersionsObject {
 	return &e
 }
+
+// ListPlanVersionsObjectValues returns every known ListPlanVersionsObject value in schema order.
+func ListPlanVersionsObjectValues() []ListPlanVersionsObject {
+	return []ListPlanVersionsObject{
+		ListPlanVersionsObjectList,
+	}
+}
 func (e *ListPlanVersionsObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

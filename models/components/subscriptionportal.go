@@ -18,6 +18,13 @@ const (
 func (e SubscriptionPortalObject) ToPointer() *SubscriptionPortalObject {
 	return &e
 }
+
+// SubscriptionPortalObjectValues returns every known SubscriptionPortalObject value in schema order.
+func SubscriptionPortalObjectValues() []SubscriptionPortalObject {
+	return []SubscriptionPortalObject{
+		SubscriptionPortalObjectSubscriptionPortal,
+	}
+}
 func (e *SubscriptionPortalObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

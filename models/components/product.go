@@ -18,6 +18,13 @@ const (
 func (e ProductObject) ToPointer() *ProductObject {
 	return &e
 }
+
+// ProductObjectValues returns every known ProductObject value in schema order.
+func ProductObjectValues() []ProductObject {
+	return []ProductObject{
+		ProductObjectProduct,
+	}
+}
 func (e *ProductObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

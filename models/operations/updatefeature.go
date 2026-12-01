@@ -20,6 +20,15 @@ const (
 func (e UpdateFeatureType) ToPointer() *UpdateFeatureType {
 	return &e
 }
+
+// UpdateFeatureTypeValues returns every known UpdateFeatureType value in schema order.
+func UpdateFeatureTypeValues() []UpdateFeatureType {
+	return []UpdateFeatureType{
+		UpdateFeatureTypeMetered,
+		UpdateFeatureTypeStatic,
+		UpdateFeatureTypeBoolean,
+	}
+}
 func (e *UpdateFeatureType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

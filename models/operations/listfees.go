@@ -77,6 +77,13 @@ const (
 func (e ListFeesObject) ToPointer() *ListFeesObject {
 	return &e
 }
+
+// ListFeesObjectValues returns every known ListFeesObject value in schema order.
+func ListFeesObjectValues() []ListFeesObject {
+	return []ListFeesObject{
+		ListFeesObjectList,
+	}
+}
 func (e *ListFeesObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

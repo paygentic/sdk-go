@@ -19,6 +19,13 @@ const (
 func (e ScheduleIntervalObject) ToPointer() *ScheduleIntervalObject {
 	return &e
 }
+
+// ScheduleIntervalObjectValues returns every known ScheduleIntervalObject value in schema order.
+func ScheduleIntervalObjectValues() []ScheduleIntervalObject {
+	return []ScheduleIntervalObject{
+		ScheduleIntervalObjectScheduleInterval,
+	}
+}
 func (e *ScheduleIntervalObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -72,6 +79,14 @@ const (
 
 func (e ScheduleIntervalBillingMode) ToPointer() *ScheduleIntervalBillingMode {
 	return &e
+}
+
+// ScheduleIntervalBillingModeValues returns every known ScheduleIntervalBillingMode value in schema order.
+func ScheduleIntervalBillingModeValues() []ScheduleIntervalBillingMode {
+	return []ScheduleIntervalBillingMode{
+		ScheduleIntervalBillingModeAdvance,
+		ScheduleIntervalBillingModeArrears,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -19,6 +19,13 @@ const (
 func (e PaymentMethodObject) ToPointer() *PaymentMethodObject {
 	return &e
 }
+
+// PaymentMethodObjectValues returns every known PaymentMethodObject value in schema order.
+func PaymentMethodObjectValues() []PaymentMethodObject {
+	return []PaymentMethodObject{
+		PaymentMethodObjectPaymentMethod,
+	}
+}
 func (e *PaymentMethodObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

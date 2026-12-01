@@ -19,6 +19,13 @@ const (
 func (e ExternalReferenceObject) ToPointer() *ExternalReferenceObject {
 	return &e
 }
+
+// ExternalReferenceObjectValues returns every known ExternalReferenceObject value in schema order.
+func ExternalReferenceObjectValues() []ExternalReferenceObject {
+	return []ExternalReferenceObject{
+		ExternalReferenceObjectExternalReference,
+	}
+}
 func (e *ExternalReferenceObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

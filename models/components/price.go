@@ -19,6 +19,13 @@ const (
 func (e PriceObject) ToPointer() *PriceObject {
 	return &e
 }
+
+// PriceObjectValues returns every known PriceObject value in schema order.
+func PriceObjectValues() []PriceObject {
+	return []PriceObject{
+		PriceObjectPrice,
+	}
+}
 func (e *PriceObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -42,6 +49,14 @@ const (
 
 func (e PricePaymentTerm) ToPointer() *PricePaymentTerm {
 	return &e
+}
+
+// PricePaymentTermValues returns every known PricePaymentTerm value in schema order.
+func PricePaymentTermValues() []PricePaymentTerm {
+	return []PricePaymentTerm{
+		PricePaymentTermInArrears,
+		PricePaymentTermInAdvance,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

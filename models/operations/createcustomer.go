@@ -62,6 +62,10 @@ type CreateCustomerRequest struct {
 	ExternalID *string `json:"externalId,omitzero"`
 	// An object mapping plan IDs, metric IDs, or 'default' to a tax rate percentage (e.g., 13 for 13%)
 	TaxRates map[string]float64 `json:"taxRates,omitzero"`
+	// Payment term in days ("Net X") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Without it both take the merchant's `defaultPaymentTermDays`.
+	PaymentTermDays *int64 `json:"paymentTermDays,omitzero"`
+	// A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production.
+	TestClockID *string `json:"testClockId,omitzero"`
 }
 
 func (c CreateCustomerRequest) MarshalJSON() ([]byte, error) {
@@ -115,6 +119,20 @@ func (c *CreateCustomerRequest) GetTaxRates() map[string]float64 {
 		return nil
 	}
 	return c.TaxRates
+}
+
+func (c *CreateCustomerRequest) GetPaymentTermDays() *int64 {
+	if c == nil {
+		return nil
+	}
+	return c.PaymentTermDays
+}
+
+func (c *CreateCustomerRequest) GetTestClockID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.TestClockID
 }
 
 // CreateCustomerResponseBody2 - Customer created successfully

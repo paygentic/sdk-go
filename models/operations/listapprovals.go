@@ -19,6 +19,14 @@ const (
 func (e ResourceType) ToPointer() *ResourceType {
 	return &e
 }
+
+// ResourceTypeValues returns every known ResourceType value in schema order.
+func ResourceTypeValues() []ResourceType {
+	return []ResourceType{
+		ResourceTypeOrder,
+		ResourceTypeInvoice,
+	}
+}
 func (e *ResourceType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -46,6 +54,15 @@ const (
 
 func (e Kind) ToPointer() *Kind {
 	return &e
+}
+
+// KindValues returns every known Kind value in schema order.
+func KindValues() []Kind {
+	return []Kind{
+		KindDataReview,
+		KindFinancialReview,
+		KindPush,
+	}
 }
 func (e *Kind) UnmarshalJSON(data []byte) error {
 	var v string
@@ -77,6 +94,16 @@ const (
 
 func (e Decision) ToPointer() *Decision {
 	return &e
+}
+
+// DecisionValues returns every known Decision value in schema order.
+func DecisionValues() []Decision {
+	return []Decision{
+		DecisionPending,
+		DecisionApproved,
+		DecisionRejected,
+		DecisionCancelled,
+	}
 }
 func (e *Decision) UnmarshalJSON(data []byte) error {
 	var v string

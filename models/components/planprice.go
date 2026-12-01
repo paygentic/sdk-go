@@ -19,6 +19,13 @@ const (
 func (e PlanPriceObject) ToPointer() *PlanPriceObject {
 	return &e
 }
+
+// PlanPriceObjectValues returns every known PlanPriceObject value in schema order.
+func PlanPriceObjectValues() []PlanPriceObject {
+	return []PlanPriceObject{
+		PlanPriceObjectPrice,
+	}
+}
 func (e *PlanPriceObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -46,6 +53,16 @@ func (e PlanPriceModel) ToPointer() *PlanPriceModel {
 	return &e
 }
 
+// PlanPriceModelValues returns every known PlanPriceModel value in schema order.
+func PlanPriceModelValues() []PlanPriceModel {
+	return []PlanPriceModel{
+		PlanPriceModelStandard,
+		PlanPriceModelDynamic,
+		PlanPriceModelVolume,
+		PlanPriceModelPercentage,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PlanPriceModel) IsExact() bool {
 	if e != nil {
@@ -66,6 +83,14 @@ const (
 
 func (e PlanPricePaymentTerm) ToPointer() *PlanPricePaymentTerm {
 	return &e
+}
+
+// PlanPricePaymentTermValues returns every known PlanPricePaymentTerm value in schema order.
+func PlanPricePaymentTermValues() []PlanPricePaymentTerm {
+	return []PlanPricePaymentTerm{
+		PlanPricePaymentTermInArrears,
+		PlanPricePaymentTermInAdvance,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -89,6 +114,14 @@ const (
 
 func (e PlanPriceRateType) ToPointer() *PlanPriceRateType {
 	return &e
+}
+
+// PlanPriceRateTypeValues returns every known PlanPriceRateType value in schema order.
+func PlanPriceRateTypeValues() []PlanPriceRateType {
+	return []PlanPriceRateType{
+		PlanPriceRateTypeAmount,
+		PlanPriceRateTypeProportion,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -1,0 +1,13 @@
+# CreditPoolLedgerDrawdown
+
+One price's estimated draw: the usage and the credits it costs.
+
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `Price`                                                                                              | [components.CreditPoolLedgerDrawdownPrice](../../models/components/creditpoolledgerdrawdownprice.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| `Features`                                                                                           | [][components.CreditPoolLedgerFeature](../../models/components/creditpoolledgerfeature.md)           | :heavy_check_mark:                                                                                   | Every metered feature of the price, sorted by `key`.                                                 |
+| `Quantity`                                                                                           | `float64`                                                                                            | :heavy_check_mark:                                                                                   | The metric value of the price's usage in the unsettled periods.                                      |
+| `Amount`                                                                                             | `float64`                                                                                            | :heavy_check_mark:                                                                                   | Credits the usage costs, period to date. Positive when credits are drawn.                            |

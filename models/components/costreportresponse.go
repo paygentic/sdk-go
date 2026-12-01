@@ -19,6 +19,13 @@ const (
 func (e CostReportResponseObject) ToPointer() *CostReportResponseObject {
 	return &e
 }
+
+// CostReportResponseObjectValues returns every known CostReportResponseObject value in schema order.
+func CostReportResponseObjectValues() []CostReportResponseObject {
+	return []CostReportResponseObject{
+		CostReportResponseObjectCostReport,
+	}
+}
 func (e *CostReportResponseObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -19,6 +19,13 @@ const (
 func (e PlanObject) ToPointer() *PlanObject {
 	return &e
 }
+
+// PlanObjectValues returns every known PlanObject value in schema order.
+func PlanObjectValues() []PlanObject {
+	return []PlanObject{
+		PlanObjectPlan,
+	}
+}
 func (e *PlanObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,6 +51,15 @@ const (
 
 func (e BillingCadence) ToPointer() *BillingCadence {
 	return &e
+}
+
+// BillingCadenceValues returns every known BillingCadence value in schema order.
+func BillingCadenceValues() []BillingCadence {
+	return []BillingCadence{
+		BillingCadenceP1M,
+		BillingCadenceP3M,
+		BillingCadenceP1Y,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -86,6 +102,14 @@ const (
 
 func (e TaxBehavior) ToPointer() *TaxBehavior {
 	return &e
+}
+
+// TaxBehaviorValues returns every known TaxBehavior value in schema order.
+func TaxBehaviorValues() []TaxBehavior {
+	return []TaxBehavior{
+		TaxBehaviorExclusive,
+		TaxBehaviorInclusive,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

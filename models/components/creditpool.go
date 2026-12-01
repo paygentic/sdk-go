@@ -18,6 +18,13 @@ const (
 func (e CreditPoolObject) ToPointer() *CreditPoolObject {
 	return &e
 }
+
+// CreditPoolObjectValues returns every known CreditPoolObject value in schema order.
+func CreditPoolObjectValues() []CreditPoolObject {
+	return []CreditPoolObject{
+		CreditPoolObjectCreditPool,
+	}
+}
 func (e *CreditPoolObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

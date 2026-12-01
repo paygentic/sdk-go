@@ -20,6 +20,15 @@ const (
 func (e UpdateApprovalRequestDecision) ToPointer() *UpdateApprovalRequestDecision {
 	return &e
 }
+
+// UpdateApprovalRequestDecisionValues returns every known UpdateApprovalRequestDecision value in schema order.
+func UpdateApprovalRequestDecisionValues() []UpdateApprovalRequestDecision {
+	return []UpdateApprovalRequestDecision{
+		UpdateApprovalRequestDecisionApproved,
+		UpdateApprovalRequestDecisionRejected,
+		UpdateApprovalRequestDecisionCancelled,
+	}
+}
 func (e *UpdateApprovalRequestDecision) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

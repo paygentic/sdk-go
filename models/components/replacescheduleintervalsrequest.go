@@ -50,6 +50,14 @@ const (
 func (e ReplaceScheduleIntervalsRequestBillingMode) ToPointer() *ReplaceScheduleIntervalsRequestBillingMode {
 	return &e
 }
+
+// ReplaceScheduleIntervalsRequestBillingModeValues returns every known ReplaceScheduleIntervalsRequestBillingMode value in schema order.
+func ReplaceScheduleIntervalsRequestBillingModeValues() []ReplaceScheduleIntervalsRequestBillingMode {
+	return []ReplaceScheduleIntervalsRequestBillingMode{
+		ReplaceScheduleIntervalsRequestBillingModeAdvance,
+		ReplaceScheduleIntervalsRequestBillingModeArrears,
+	}
+}
 func (e *ReplaceScheduleIntervalsRequestBillingMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

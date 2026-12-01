@@ -77,6 +77,13 @@ const (
 func (e ListBillableMetricsObject) ToPointer() *ListBillableMetricsObject {
 	return &e
 }
+
+// ListBillableMetricsObjectValues returns every known ListBillableMetricsObject value in schema order.
+func ListBillableMetricsObjectValues() []ListBillableMetricsObject {
+	return []ListBillableMetricsObject{
+		ListBillableMetricsObjectList,
+	}
+}
 func (e *ListBillableMetricsObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

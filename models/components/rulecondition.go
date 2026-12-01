@@ -25,6 +25,18 @@ func (e Operator) ToPointer() *Operator {
 	return &e
 }
 
+// OperatorValues returns every known Operator value in schema order.
+func OperatorValues() []Operator {
+	return []Operator{
+		OperatorEquals,
+		OperatorContains,
+		OperatorBetween,
+		OperatorGreaterThan,
+		OperatorLessThan,
+		OperatorDomain,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Operator) IsExact() bool {
 	if e != nil {
@@ -48,6 +60,16 @@ const (
 
 func (e RuleConditionType) ToPointer() *RuleConditionType {
 	return &e
+}
+
+// RuleConditionTypeValues returns every known RuleConditionType value in schema order.
+func RuleConditionTypeValues() []RuleConditionType {
+	return []RuleConditionType{
+		RuleConditionTypeDate,
+		RuleConditionTypeCustomerName,
+		RuleConditionTypeCustomerEmail,
+		RuleConditionTypeAmount,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -23,6 +23,15 @@ const (
 func (e UpdatePlanBillingCadence) ToPointer() *UpdatePlanBillingCadence {
 	return &e
 }
+
+// UpdatePlanBillingCadenceValues returns every known UpdatePlanBillingCadence value in schema order.
+func UpdatePlanBillingCadenceValues() []UpdatePlanBillingCadence {
+	return []UpdatePlanBillingCadence{
+		UpdatePlanBillingCadenceP1M,
+		UpdatePlanBillingCadenceP3M,
+		UpdatePlanBillingCadenceP1Y,
+	}
+}
 func (e *UpdatePlanBillingCadence) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -54,6 +63,16 @@ const (
 func (e UpdatePlanBillingInterval) ToPointer() *UpdatePlanBillingInterval {
 	return &e
 }
+
+// UpdatePlanBillingIntervalValues returns every known UpdatePlanBillingInterval value in schema order.
+func UpdatePlanBillingIntervalValues() []UpdatePlanBillingInterval {
+	return []UpdatePlanBillingInterval{
+		UpdatePlanBillingIntervalMonthly,
+		UpdatePlanBillingIntervalQuarterly,
+		UpdatePlanBillingIntervalYearly,
+		UpdatePlanBillingIntervalAnnual,
+	}
+}
 func (e *UpdatePlanBillingInterval) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -84,6 +103,14 @@ const (
 
 func (e UpdatePlanTaxBehavior) ToPointer() *UpdatePlanTaxBehavior {
 	return &e
+}
+
+// UpdatePlanTaxBehaviorValues returns every known UpdatePlanTaxBehavior value in schema order.
+func UpdatePlanTaxBehaviorValues() []UpdatePlanTaxBehavior {
+	return []UpdatePlanTaxBehavior{
+		UpdatePlanTaxBehaviorExclusive,
+		UpdatePlanTaxBehaviorInclusive,
+	}
 }
 func (e *UpdatePlanTaxBehavior) UnmarshalJSON(data []byte) error {
 	var v string

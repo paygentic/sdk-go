@@ -14,6 +14,14 @@ func (e SubscriptionVersionPolicy) ToPointer() *SubscriptionVersionPolicy {
 	return &e
 }
 
+// SubscriptionVersionPolicyValues returns every known SubscriptionVersionPolicy value in schema order.
+func SubscriptionVersionPolicyValues() []SubscriptionVersionPolicy {
+	return []SubscriptionVersionPolicy{
+		SubscriptionVersionPolicyFloating,
+		SubscriptionVersionPolicyPinned,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SubscriptionVersionPolicy) IsExact() bool {
 	if e != nil {

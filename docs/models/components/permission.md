@@ -38,6 +38,7 @@ custom := components.Permission("custom_value")
 | `PermissionSubscriptionsRead`                | subscriptions:read                           |
 | `PermissionSubscriptionAdjustmentsRead`      | subscriptionAdjustments:read                 |
 | `PermissionSubscriptionProposalsRead`        | subscriptionProposals:read                   |
+| `PermissionContractsRead`                    | contracts:read                               |
 | `PermissionDiscountsRead`                    | discounts:read                               |
 | `PermissionGrantsRead`                       | grants:read                                  |
 | `PermissionEntitlementsRead`                 | entitlements:read                            |
@@ -85,6 +86,7 @@ custom := components.Permission("custom_value")
 | `PermissionSubscriptionsWrite`               | subscriptions:write                          |
 | `PermissionSubscriptionAdjustmentsWrite`     | subscriptionAdjustments:write                |
 | `PermissionSubscriptionProposalsWrite`       | subscriptionProposals:write                  |
+| `PermissionContractsWrite`                   | contracts:write                              |
 | `PermissionDiscountsWrite`                   | discounts:write                              |
 | `PermissionGrantsWrite`                      | grants:write                                 |
 | `PermissionEntitlementsWrite`                | entitlements:write                           |
@@ -129,3 +131,4 @@ custom := components.Permission("custom_value")
 | `PermissionSubscriptionsAutoApprove`         | subscriptions:autoApprove                    |
 | `PermissionOrganizationResetData`            | organization:resetData                       |
 | `PermissionSubscriptionProposalsApprove`     | subscriptionProposals:approve                |
+| `PermissionContractsApprove`                 | contracts:approve                            |

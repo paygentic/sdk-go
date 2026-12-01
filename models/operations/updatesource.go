@@ -19,6 +19,14 @@ const (
 func (e UpdateSourceProcessingMode) ToPointer() *UpdateSourceProcessingMode {
 	return &e
 }
+
+// UpdateSourceProcessingModeValues returns every known UpdateSourceProcessingMode value in schema order.
+func UpdateSourceProcessingModeValues() []UpdateSourceProcessingMode {
+	return []UpdateSourceProcessingMode{
+		UpdateSourceProcessingModeAutomatic,
+		UpdateSourceProcessingModeManual,
+	}
+}
 func (e *UpdateSourceProcessingMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

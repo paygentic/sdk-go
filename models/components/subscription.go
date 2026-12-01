@@ -20,6 +20,13 @@ const (
 func (e SubscriptionObject) ToPointer() *SubscriptionObject {
 	return &e
 }
+
+// SubscriptionObjectValues returns every known SubscriptionObject value in schema order.
+func SubscriptionObjectValues() []SubscriptionObject {
+	return []SubscriptionObject{
+		SubscriptionObjectSubscription,
+	}
+}
 func (e *SubscriptionObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -370,6 +377,14 @@ func (e SubscriptionElapsedPeriodBilling) ToPointer() *SubscriptionElapsedPeriod
 	return &e
 }
 
+// SubscriptionElapsedPeriodBillingValues returns every known SubscriptionElapsedPeriodBilling value in schema order.
+func SubscriptionElapsedPeriodBillingValues() []SubscriptionElapsedPeriodBilling {
+	return []SubscriptionElapsedPeriodBilling{
+		SubscriptionElapsedPeriodBillingNone,
+		SubscriptionElapsedPeriodBillingPerPeriod,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SubscriptionElapsedPeriodBilling) IsExact() bool {
 	if e != nil {
@@ -391,6 +406,15 @@ const (
 
 func (e SubscriptionStatusEnum) ToPointer() *SubscriptionStatusEnum {
 	return &e
+}
+
+// SubscriptionStatusEnumValues returns every known SubscriptionStatusEnum value in schema order.
+func SubscriptionStatusEnumValues() []SubscriptionStatusEnum {
+	return []SubscriptionStatusEnum{
+		SubscriptionStatusEnumPendingPayment,
+		SubscriptionStatusEnumActive,
+		SubscriptionStatusEnumTerminated,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -417,6 +441,17 @@ const (
 
 func (e TerminationChangeReason) ToPointer() *TerminationChangeReason {
 	return &e
+}
+
+// TerminationChangeReasonValues returns every known TerminationChangeReason value in schema order.
+func TerminationChangeReasonValues() []TerminationChangeReason {
+	return []TerminationChangeReason{
+		TerminationChangeReasonCommercial,
+		TerminationChangeReasonCorrection,
+		TerminationChangeReasonMigration,
+		TerminationChangeReasonUnspecified,
+		TerminationChangeReasonContractual,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -593,7 +628,7 @@ type Subscription struct {
 	RenewalReminderEnabled optionalnullable.OptionalNullable[bool] `json:"renewalReminderEnabled,omitzero"`
 	// Number of days before renewal to send the reminder. Null means use plan default.
 	RenewalReminderDays optionalnullable.OptionalNullable[int64] `json:"renewalReminderDays,omitzero"`
-	// Payment term in days ("Net X") snapshotted onto every invoice the subscription generates (invoice dueAt = invoice issue date + paymentTermDays). Defaults to 0 ("due on issue"); a non-zero value is valid on any subscription, whatever its payment method.
+	// Payment term in days ("Net X") snapshotted onto every invoice the subscription generates (invoice dueAt = invoice issue date + paymentTermDays). Set at the start: the one the start named, else the customer's `paymentTermDays`, else the merchant's `defaultPaymentTermDays`, else 0 ("due on issue"). A non-zero value is valid on any subscription, whatever its payment method.
 	PaymentTermDays int64 `json:"paymentTermDays"`
 	// Subscription-level auto-approval override. Null means plan default is used.
 	AutoApprove optionalnullable.OptionalNullable[bool] `json:"autoApprove,omitzero"`

@@ -14,6 +14,14 @@ func (e RateType) ToPointer() *RateType {
 	return &e
 }
 
+// RateTypeValues returns every known RateType value in schema order.
+func RateTypeValues() []RateType {
+	return []RateType{
+		RateTypeAmount,
+		RateTypeProportion,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RateType) IsExact() bool {
 	if e != nil {

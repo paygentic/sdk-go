@@ -29,6 +29,13 @@ const (
 func (e ListCustomerPaymentMethodsObject) ToPointer() *ListCustomerPaymentMethodsObject {
 	return &e
 }
+
+// ListCustomerPaymentMethodsObjectValues returns every known ListCustomerPaymentMethodsObject value in schema order.
+func ListCustomerPaymentMethodsObjectValues() []ListCustomerPaymentMethodsObject {
+	return []ListCustomerPaymentMethodsObject{
+		ListCustomerPaymentMethodsObjectList,
+	}
+}
 func (e *ListCustomerPaymentMethodsObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

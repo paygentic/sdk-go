@@ -19,6 +19,13 @@ const (
 func (e WebhookPortalObject) ToPointer() *WebhookPortalObject {
 	return &e
 }
+
+// WebhookPortalObjectValues returns every known WebhookPortalObject value in schema order.
+func WebhookPortalObjectValues() []WebhookPortalObject {
+	return []WebhookPortalObject{
+		WebhookPortalObjectWebhookPortal,
+	}
+}
 func (e *WebhookPortalObject) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
