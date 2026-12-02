@@ -59,6 +59,8 @@ func main() {
                 // res.Properties.DynamicPriceProperties is populated
             case components.PricePropertiesTypeVolumePriceProperties:
                 // res.Properties.VolumePriceProperties is populated
+            case components.PricePropertiesTypePackagePriceProperties:
+                // res.Properties.PackagePriceProperties is populated
             case components.PricePropertiesTypePercentagePriceProperties:
                 // res.Properties.PercentagePriceProperties is populated
             default:
@@ -183,6 +185,8 @@ func main() {
                 // res.Properties.DynamicPriceProperties is populated
             case components.PricePropertiesTypeVolumePriceProperties:
                 // res.Properties.VolumePriceProperties is populated
+            case components.PricePropertiesTypePackagePriceProperties:
+                // res.Properties.PackagePriceProperties is populated
             case components.PricePropertiesTypePercentagePriceProperties:
                 // res.Properties.PercentagePriceProperties is populated
             default:
@@ -252,6 +256,8 @@ func main() {
                 // res.Properties.DynamicPriceProperties is populated
             case components.PricePropertiesTypeVolumePriceProperties:
                 // res.Properties.VolumePriceProperties is populated
+            case components.PricePropertiesTypePackagePriceProperties:
+                // res.Properties.PackagePriceProperties is populated
             case components.PricePropertiesTypePercentagePriceProperties:
                 // res.Properties.PercentagePriceProperties is populated
             default:

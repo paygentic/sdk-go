@@ -88,7 +88,7 @@ type Price struct {
 	InvoiceDisplayName string                                    `json:"invoiceDisplayName"`
 	// Presentation only. Prices sharing this value, within one billing period, print as a single row on the rendered invoice PDF and are described by this string. Every member still bills its own line item on the ledger, this API and the compliance document. The combined row's rate is derived from the members' own rates. Requires the 'standard' pricing model. Sample values: 'Cross Border Fees', 'FX Fees'
 	InvoiceDisplayGroup optionalnullable.OptionalNullable[string] `json:"invoiceDisplayGroup,omitzero"`
-	// Pricing model of a price as returned by the API. Includes the legacy models ('dynamic', 'percentage') retained for existing prices; 'standard' and 'volume' can be created (see PriceModelInput).
+	// Pricing model of a price as returned by the API. Includes the legacy models ('dynamic', 'percentage') retained for existing prices; 'standard', 'volume' and 'package' can be created (see PriceModelInput).
 	Model       *PriceModel      `json:"model,omitzero"`
 	PaymentTerm PricePaymentTerm `json:"paymentTerm"`
 	Properties  PriceProperties  `json:"properties"`

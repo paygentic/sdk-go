@@ -22,3 +22,4 @@ custom := components.PlanPriceModel("custom_value")
 | `PlanPriceModelDynamic`    | dynamic                    |
 | `PlanPriceModelVolume`     | volume                     |
 | `PlanPriceModelPercentage` | percentage                 |
+| `PlanPriceModelPackage`    | package                    |

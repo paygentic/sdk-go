@@ -7,12 +7,13 @@ import (
 	"fmt"
 )
 
-// PriceModelInput - Pricing model accepted when creating or updating a price. 'standard' takes a single rate in properties.unitPrice; 'volume' takes a ladder of bands in properties.tiers. Percentage-style and revenue-share pricing are expressed with 'standard' plus a unit-price multiplier (e.g. 10% ⇒ unitPrice '0.1'). The legacy 'dynamic' and 'percentage' models remain billable and readable on existing prices but can no longer be created.
+// PriceModelInput - Pricing model accepted when creating or updating a price. 'standard' takes a single rate in properties.unitPrice; 'volume' takes a ladder of bands in properties.tiers; 'package' bills whole blocks and takes properties.blockSize, properties.blockRate and properties.window, and only on a credit price. Percentage-style and revenue-share pricing are expressed with 'standard' plus a unit-price multiplier (e.g. 10% ⇒ unitPrice '0.1'). The legacy 'dynamic' and 'percentage' models remain billable and readable on existing prices but can no longer be created.
 type PriceModelInput string
 
 const (
 	PriceModelInputStandard PriceModelInput = "standard"
 	PriceModelInputVolume   PriceModelInput = "volume"
+	PriceModelInputPackage  PriceModelInput = "package"
 )
 
 func (e PriceModelInput) ToPointer() *PriceModelInput {
@@ -24,6 +25,7 @@ func PriceModelInputValues() []PriceModelInput {
 	return []PriceModelInput{
 		PriceModelInputStandard,
 		PriceModelInputVolume,
+		PriceModelInputPackage,
 	}
 }
 func (e *PriceModelInput) UnmarshalJSON(data []byte) error {
@@ -35,6 +37,8 @@ func (e *PriceModelInput) UnmarshalJSON(data []byte) error {
 	case "standard":
 		fallthrough
 	case "volume":
+		fallthrough
+	case "package":
 		*e = PriceModelInput(v)
 		return nil
 	default:

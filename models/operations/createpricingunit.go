@@ -9,7 +9,7 @@ type CreatePricingUnitRequest struct {
 	Identifier string `json:"identifier"`
 	// Human-readable name shown in the UI.
 	DisplayName string `json:"displayName"`
-	// Short label used on invoice lines (e.g. `credits`).
+	// Short label for the unit (e.g. `credits`). It is the unit name on credit overage lines.
 	ShortName string `json:"shortName"`
 	// Default rate converting one credit to the invoicing currency ($/credit), as a decimal string.
 	ConversionRate string `json:"conversionRate"`

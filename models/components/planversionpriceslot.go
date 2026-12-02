@@ -47,6 +47,7 @@ const (
 	PlanVersionPriceSlotModelDynamic    PlanVersionPriceSlotModel = "dynamic"
 	PlanVersionPriceSlotModelVolume     PlanVersionPriceSlotModel = "volume"
 	PlanVersionPriceSlotModelPercentage PlanVersionPriceSlotModel = "percentage"
+	PlanVersionPriceSlotModelPackage    PlanVersionPriceSlotModel = "package"
 )
 
 func (e PlanVersionPriceSlotModel) ToPointer() *PlanVersionPriceSlotModel {
@@ -60,6 +61,7 @@ func PlanVersionPriceSlotModelValues() []PlanVersionPriceSlotModel {
 		PlanVersionPriceSlotModelDynamic,
 		PlanVersionPriceSlotModelVolume,
 		PlanVersionPriceSlotModelPercentage,
+		PlanVersionPriceSlotModelPackage,
 	}
 }
 
@@ -67,7 +69,7 @@ func PlanVersionPriceSlotModelValues() []PlanVersionPriceSlotModel {
 func (e *PlanVersionPriceSlotModel) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "standard", "dynamic", "volume", "percentage":
+		case "standard", "dynamic", "volume", "percentage", "package":
 			return true
 		}
 	}

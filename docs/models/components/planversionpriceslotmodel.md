@@ -22,3 +22,4 @@ custom := components.PlanVersionPriceSlotModel("custom_value")
 | `PlanVersionPriceSlotModelDynamic`    | dynamic                               |
 | `PlanVersionPriceSlotModelVolume`     | volume                                |
 | `PlanVersionPriceSlotModelPercentage` | percentage                            |
+| `PlanVersionPriceSlotModelPackage`    | package                               |

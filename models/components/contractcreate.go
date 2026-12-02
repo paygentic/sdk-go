@@ -118,7 +118,7 @@ type ContractCreate struct {
 	BillingAnchor optionalnullable.OptionalNullable[time.Time] `json:"billingAnchor,omitzero"`
 	// The date billing starts. Null: the contract start.
 	BillingStartsAt optionalnullable.OptionalNullable[time.Time] `json:"billingStartsAt,omitzero"`
-	// The yearly price uplift, in percent.
+	// The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
 	UpliftPercent optionalnullable.OptionalNullable[string] `json:"upliftPercent,omitzero"`
 	Note          optionalnullable.OptionalNullable[string] `json:"note,omitzero"`
 	// Charge the invoices with the customer's stored payment method.

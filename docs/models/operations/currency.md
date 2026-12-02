@@ -21,3 +21,4 @@ value := operations.CurrencyUsd
 | `CurrencyEur` | EUR           |
 | `CurrencyGbp` | GBP           |
 | `CurrencyAud` | AUD           |
+| `CurrencyCad` | CAD           |

@@ -92,7 +92,7 @@ type PoolGrantPurchaseResponse struct {
 	Price string `json:"price"`
 	// The three-letter ISO 4217 currency code (e.g., 'usd').
 	Currency string `json:"currency"`
-	// Payment session(s) for the customer to complete the purchase.
+	// Payment session(s) for the customer to complete the purchase. Empty when the merchant has no settlement route.
 	PaymentSessions []PoolGrantPurchaseResponsePaymentSession `json:"paymentSessions"`
 }
 

@@ -32,7 +32,7 @@ generation:
     generateNewTests: true
     skipResponseBodyAssertions: false
 go:
-  version: 0.8.16
+  version: 0.8.17
   additionalDependencies: {}
   allowUnknownFieldsInWeakUnions: false
   baseErrorName: ClientError

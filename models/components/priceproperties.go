@@ -51,6 +51,77 @@ func (p *PercentagePriceProperties) GetPercentage() string {
 	return p.Percentage
 }
 
+// Window - The span over which usage is rounded up to whole blocks. Only 'billing_period' is supported: usage is totalled over each billed period of the price and rounded up once. A package price must set pricingUnitId, and cannot set grantDiscountEnabled or invoiceDisplayGroup.
+type Window string
+
+const (
+	WindowBillingPeriod Window = "billing_period"
+)
+
+func (e Window) ToPointer() *Window {
+	return &e
+}
+
+// WindowValues returns every known Window value in schema order.
+func WindowValues() []Window {
+	return []Window{
+		WindowBillingPeriod,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Window) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "billing_period":
+			return true
+		}
+	}
+	return false
+}
+
+// PackagePriceProperties - Package pricing model: usage is billed in whole blocks, rounded up once per window. Credit prices only.
+type PackagePriceProperties struct {
+	// Units in one block, as a decimal string greater than 0, capped at 6 decimal places and less than 1e65 in magnitude. Sample values: '10' bills in blocks of 10 units, '1000000' in blocks of a million.
+	BlockSize string `json:"blockSize"`
+	// Credits charged per block, as a decimal string of zero or greater, capped at 6 decimal places and less than 1e65 in magnitude. Total per window = ceil(usage / blockSize) × blockRate: with blockSize '10' and blockRate '5', 11 units cost 10 credits and 10 units cost 5. A package is not additive, so two windows of 11 units cost 20 credits while one window of 22 costs 15.
+	BlockRate string `json:"blockRate"`
+	// The span over which usage is rounded up to whole blocks. Only 'billing_period' is supported: usage is totalled over each billed period of the price and rounded up once. A package price must set pricingUnitId, and cannot set grantDiscountEnabled or invoiceDisplayGroup.
+	Window Window `json:"window"`
+}
+
+func (p PackagePriceProperties) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PackagePriceProperties) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (p *PackagePriceProperties) GetBlockSize() string {
+	if p == nil {
+		return ""
+	}
+	return p.BlockSize
+}
+
+func (p *PackagePriceProperties) GetBlockRate() string {
+	if p == nil {
+		return ""
+	}
+	return p.BlockRate
+}
+
+func (p *PackagePriceProperties) GetWindow() Window {
+	if p == nil {
+		return Window("")
+	}
+	return p.Window
+}
+
 type VolumeTier struct {
 	// Inclusive upper bound of the band, as a decimal string greater than 0, capped at 6 decimal places, and less than 1e65 in magnitude. Bounds must strictly ascend across the ladder. Null on the last band only, which carries the remainder. Sample values: '100' bounds the band at 100 units, null leaves the top open.
 	UpTo *string `json:"upTo"`
@@ -170,6 +241,7 @@ const (
 	PricePropertiesTypeStandardPriceProperties   PricePropertiesType = "StandardPriceProperties"
 	PricePropertiesTypeDynamicPriceProperties    PricePropertiesType = "DynamicPriceProperties"
 	PricePropertiesTypeVolumePriceProperties     PricePropertiesType = "VolumePriceProperties"
+	PricePropertiesTypePackagePriceProperties    PricePropertiesType = "PackagePriceProperties"
 	PricePropertiesTypePercentagePriceProperties PricePropertiesType = "PercentagePriceProperties"
 	PricePropertiesTypeUnknown                   PricePropertiesType = "Unknown"
 )
@@ -178,6 +250,7 @@ type PriceProperties struct {
 	StandardPriceProperties   *StandardPriceProperties   `queryParam:"inline" union:"member"`
 	DynamicPriceProperties    *DynamicPriceProperties    `queryParam:"inline" union:"member"`
 	VolumePriceProperties     *VolumePriceProperties     `queryParam:"inline" union:"member"`
+	PackagePriceProperties    *PackagePriceProperties    `queryParam:"inline" union:"member"`
 	PercentagePriceProperties *PercentagePriceProperties `queryParam:"inline" union:"member"`
 	UnknownRaw                json.RawMessage            `json:"-" union:"unknown"`
 
@@ -208,6 +281,15 @@ func CreatePricePropertiesVolumePriceProperties(volumePriceProperties VolumePric
 	return PriceProperties{
 		VolumePriceProperties: &volumePriceProperties,
 		Type:                  typ,
+	}
+}
+
+func CreatePricePropertiesPackagePriceProperties(packagePriceProperties PackagePriceProperties) PriceProperties {
+	typ := PricePropertiesTypePackagePriceProperties
+
+	return PriceProperties{
+		PackagePriceProperties: &packagePriceProperties,
+		Type:                   typ,
 	}
 }
 
@@ -265,6 +347,14 @@ func (u *PriceProperties) UnmarshalJSON(data []byte) error {
 		})
 	}
 
+	var packagePriceProperties PackagePriceProperties = PackagePriceProperties{}
+	if err := utils.UnmarshalJSON(data, &packagePriceProperties, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  PricePropertiesTypePackagePriceProperties,
+			Value: &packagePriceProperties,
+		})
+	}
+
 	var percentagePriceProperties PercentagePriceProperties = PercentagePriceProperties{}
 	if err := utils.UnmarshalJSON(data, &percentagePriceProperties, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
@@ -302,6 +392,9 @@ func (u *PriceProperties) UnmarshalJSON(data []byte) error {
 	case PricePropertiesTypeVolumePriceProperties:
 		u.VolumePriceProperties = best.Value.(*VolumePriceProperties)
 		return nil
+	case PricePropertiesTypePackagePriceProperties:
+		u.PackagePriceProperties = best.Value.(*PackagePriceProperties)
+		return nil
 	case PricePropertiesTypePercentagePriceProperties:
 		u.PercentagePriceProperties = best.Value.(*PercentagePriceProperties)
 		return nil
@@ -326,6 +419,10 @@ func (u PriceProperties) MarshalJSON() ([]byte, error) {
 
 	if u.VolumePriceProperties != nil {
 		return utils.MarshalJSON(u.VolumePriceProperties, "", true)
+	}
+
+	if u.PackagePriceProperties != nil {
+		return utils.MarshalJSON(u.PackagePriceProperties, "", true)
 	}
 
 	if u.PercentagePriceProperties != nil {

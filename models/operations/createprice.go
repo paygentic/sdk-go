@@ -52,7 +52,7 @@ type CreatePriceRequest struct {
 	FeeID *string `json:"feeId,omitzero"`
 	// Unique identifier for a pricing unit
 	PricingUnitID *string `json:"pricingUnitId,omitzero"`
-	// Pricing calculation model. Required for billable metrics, optional for fees (defaults to 'standard'). 'standard' and 'volume' are accepted; fees only support 'standard'. For percentage/revenue-share use 'standard' with a unit-price multiplier. Legacy prices using 'dynamic'/'percentage' stay readable and billable but cannot be created.
+	// Pricing calculation model. Required for billable metrics, optional for fees (defaults to 'standard'). 'standard', 'volume' and 'package' are accepted; fees only support 'standard'; 'package' requires a pricingUnitId. For percentage/revenue-share use 'standard' with a unit-price multiplier. Legacy prices using 'dynamic'/'percentage' stay readable and billable but cannot be created.
 	Model *components.PriceModelInput `json:"model,omitzero"`
 	// Line item label shown on customer invoices. Sample values: 'Claude Token Consumption', 'Storage Usage (GB)', 'Inference API Calls', 'Image Generation Count', 'Training Compute Hours', 'Data Transfer (TB)'
 	InvoiceDisplayName string `json:"invoiceDisplayName"`

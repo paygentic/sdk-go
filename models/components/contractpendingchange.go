@@ -16,7 +16,7 @@ type ContractPendingChange struct {
 	BillingAnchor *time.Time `json:"billingAnchor"`
 	// The date billing starts, when it is not the contract start.
 	BillingStartsAt *time.Time `json:"billingStartsAt"`
-	// The yearly price uplift, in percent.
+	// The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
 	UpliftPercent    *string `json:"upliftPercent"`
 	Note             *string `json:"note"`
 	AutoCharge       bool    `json:"autoCharge"`

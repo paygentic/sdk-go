@@ -8,7 +8,7 @@ import (
 )
 
 type CreateCreditPoolGrantRequestBody struct {
-	// Credits to allocate (in the pool's pricing unit).
+	// Credits to allocate (in the pool's pricing unit), up to 8 decimal places.
 	Amount float64 `json:"amount"`
 	// Drawdown priority (lower = consumed first). Defaults to 0.
 	Priority *int64 `json:"priority,omitzero"`

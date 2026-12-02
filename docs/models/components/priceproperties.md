@@ -21,6 +21,12 @@ priceProperties := components.CreatePricePropertiesDynamicPriceProperties(compon
 priceProperties := components.CreatePricePropertiesVolumePriceProperties(components.VolumePriceProperties{/* values here */})
 ```
 
+### PackagePriceProperties
+
+```go
+priceProperties := components.CreatePricePropertiesPackagePriceProperties(components.PackagePriceProperties{/* values here */})
+```
+
 ### PercentagePriceProperties
 
 ```go
@@ -39,6 +45,8 @@ switch priceProperties.Type {
 		// priceProperties.DynamicPriceProperties is populated
 	case components.PricePropertiesTypeVolumePriceProperties:
 		// priceProperties.VolumePriceProperties is populated
+	case components.PricePropertiesTypePackagePriceProperties:
+		// priceProperties.PackagePriceProperties is populated
 	case components.PricePropertiesTypePercentagePriceProperties:
 		// priceProperties.PercentagePriceProperties is populated
 	default:

@@ -2,7 +2,7 @@
 
 package components
 
-// PriceModel - Pricing model of a price as returned by the API. Includes the legacy models ('dynamic', 'percentage') retained for existing prices; 'standard' and 'volume' can be created (see PriceModelInput).
+// PriceModel - Pricing model of a price as returned by the API. Includes the legacy models ('dynamic', 'percentage') retained for existing prices; 'standard', 'volume' and 'package' can be created (see PriceModelInput).
 type PriceModel string
 
 const (
@@ -10,6 +10,7 @@ const (
 	PriceModelDynamic    PriceModel = "dynamic"
 	PriceModelVolume     PriceModel = "volume"
 	PriceModelPercentage PriceModel = "percentage"
+	PriceModelPackage    PriceModel = "package"
 )
 
 func (e PriceModel) ToPointer() *PriceModel {
@@ -23,6 +24,7 @@ func PriceModelValues() []PriceModel {
 		PriceModelDynamic,
 		PriceModelVolume,
 		PriceModelPercentage,
+		PriceModelPackage,
 	}
 }
 
@@ -30,7 +32,7 @@ func PriceModelValues() []PriceModel {
 func (e *PriceModel) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "standard", "dynamic", "volume", "percentage":
+		case "standard", "dynamic", "volume", "percentage", "package":
 			return true
 		}
 	}

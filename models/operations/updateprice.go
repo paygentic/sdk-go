@@ -17,7 +17,7 @@ type UpdatePriceRequestBody struct {
 	InvoiceDisplayName *string `json:"invoiceDisplayName,omitzero"`
 	// Presentation only. Prices sharing this value, within one billing period, print as a single row on the rendered invoice PDF and are described by this string. Every member still bills its own line item on the ledger, this API and the compliance document. The combined row's rate is derived from the members' own rates. Requires the 'standard' pricing model. Sample values: 'Cross Border Fees', 'FX Fees'
 	InvoiceDisplayGroup optionalnullable.OptionalNullable[string] `json:"invoiceDisplayGroup,omitzero"`
-	// The pricing model to set. 'standard' and 'volume' are accepted. Legacy 'dynamic'/'percentage' prices can still be edited (other fields) but cannot be switched back to those models. Percentage/revenue-share is expressed via 'standard' with a unit-price multiplier.
+	// The pricing model to set. 'standard', 'volume' and 'package' are accepted. Legacy 'dynamic'/'percentage' prices can still be edited (other fields) but cannot be switched back to those models. Percentage/revenue-share is expressed via 'standard' with a unit-price multiplier.
 	Model      *components.PriceModelInput `json:"model,omitzero"`
 	Properties *components.PriceProperties `json:"properties,omitzero"`
 	// Feature to associate. Set to null to remove existing feature. Omit to leave unchanged.

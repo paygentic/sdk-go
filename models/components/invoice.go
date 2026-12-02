@@ -41,6 +41,74 @@ func (e *InvoiceObject) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type InvoiceCreditPool struct {
+	// The credit pool ID
+	PoolID string `json:"poolId"`
+	// The short name of the pool's pricing unit, such as 'credits'. Every amount below is in this unit
+	Unit string `json:"unit"`
+	// Credits the invoice's credit price lines drew in this period, as a decimal string. Equals included plus overage
+	Used string `json:"used"`
+	// Credits of used that the pool's grants funded, as a decimal string
+	Included string `json:"included"`
+	// Credits of used that no grant funded, as a decimal string. Billed in money by the invoice's credit_overage lines
+	Overage string `json:"overage"`
+	// Credits the pool's grants still hold after this invoice's period, as a decimal string. Grants that end at or before the period end hold nothing, and a refill effective exactly at the period end is not counted. Null when an earlier period of the pool leaves the figure inexact
+	Remaining *string `json:"remaining"`
+}
+
+func (i InvoiceCreditPool) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(i, "", false)
+}
+
+func (i *InvoiceCreditPool) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &i, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (i *InvoiceCreditPool) GetPoolID() string {
+	if i == nil {
+		return ""
+	}
+	return i.PoolID
+}
+
+func (i *InvoiceCreditPool) GetUnit() string {
+	if i == nil {
+		return ""
+	}
+	return i.Unit
+}
+
+func (i *InvoiceCreditPool) GetUsed() string {
+	if i == nil {
+		return ""
+	}
+	return i.Used
+}
+
+func (i *InvoiceCreditPool) GetIncluded() string {
+	if i == nil {
+		return ""
+	}
+	return i.Included
+}
+
+func (i *InvoiceCreditPool) GetOverage() string {
+	if i == nil {
+		return ""
+	}
+	return i.Overage
+}
+
+func (i *InvoiceCreditPool) GetRemaining() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Remaining
+}
+
 // InvoiceLineItems - Line items (only present if expand=lineItems query parameter is provided, or if expand=items is, which implies it)
 type InvoiceLineItems struct {
 	// The invoice ID
@@ -317,6 +385,8 @@ type Invoice struct {
 	FailureReason *string `json:"failureReason,omitzero"`
 	// Whether a payment for this invoice is currently being processed (the payment session is in the 'processing' state). Clients should not offer manual 'mark as paid' while true. Only populated by GET /invoices/{id}.
 	PaymentInFlight *bool `json:"paymentInFlight,omitzero"`
+	// What this invoice's credit price lines drew from each credit pool, one entry per pool and never summed across pools. Present only when the invoice draws a pool whose draws are planned or issued. Only populated by GET /invoices/{id}.
+	CreditPools []InvoiceCreditPool `json:"creditPools,omitzero"`
 	// The end of the grace period for accepting usage events
 	GracePeriodEnd time.Time `json:"gracePeriodEnd"`
 	// Grand total (subtotal + tax) in decimal dollars (real-time for ACTIVE/CLOSING/CLOSED, cached otherwise)
@@ -449,6 +519,13 @@ func (i *Invoice) GetPaymentInFlight() *bool {
 		return nil
 	}
 	return i.PaymentInFlight
+}
+
+func (i *Invoice) GetCreditPools() []InvoiceCreditPool {
+	if i == nil {
+		return nil
+	}
+	return i.CreditPools
 }
 
 func (i *Invoice) GetGracePeriodEnd() time.Time {
