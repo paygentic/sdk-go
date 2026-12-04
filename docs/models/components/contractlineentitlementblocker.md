@@ -1,0 +1,12 @@
+# ContractLineEntitlementBlocker
+
+A line of a contract holds the entitlement.
+
+
+## Fields
+
+| Field                                                                                                   | Type                                                                                                    | Required                                                                                                | Description                                                                                             |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `Kind`                                                                                                  | `string`                                                                                                | :heavy_check_mark:                                                                                      | N/A                                                                                                     |
+| `ContractID`                                                                                            | `string`                                                                                                | :heavy_check_mark:                                                                                      | The contract that holds the blocking line. It is the contract itself when two of its own lines collide. |
+| `LineID`                                                                                                | `string`                                                                                                | :heavy_check_mark:                                                                                      | Unique identifier for a contract line. It stays the same in every version of the contract.              |

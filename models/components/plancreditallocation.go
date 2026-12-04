@@ -7,8 +7,10 @@ type PlanCreditAllocation struct {
 	PricingUnitID string `json:"pricingUnitId"`
 	// Number of credits minted into the customer's pool for this pricing unit each time the allocation is provisioned. Must be a positive number.
 	Amount float64 `json:"amount"`
-	// ISO 8601 duration (e.g. 'P1M') controlling how often the allocation's credits are re-minted on the customer's pool. Recurrence is opt-in: when omitted, the allocation is minted once at subscription activation and never refills — even on a recurring plan. Set this field explicitly for credits that should replenish each period.
+	// ISO 8601 duration (e.g. 'P1M') controlling how often the allocation's credits are refilled on the customer's pool. Recurrence is opt-in: when omitted, the allocation is minted once at subscription activation and never refills — even on a recurring plan. Set this field explicitly for credits that should replenish each period. Each refill is its own grant with its own expiry (see `expiry`).
 	RecurrencePeriod *string `json:"recurrencePeriod,omitzero"`
+	// When each refill's credits expire. Optional on write and always returned on read; an allocation stored without one reads as `never`. `end_of_period` is accepted only with a `recurrencePeriod`.
+	Expiry *PlanCreditExpiry `json:"expiry,omitzero"`
 }
 
 func (p *PlanCreditAllocation) GetPricingUnitID() string {
@@ -30,4 +32,32 @@ func (p *PlanCreditAllocation) GetRecurrencePeriod() *string {
 		return nil
 	}
 	return p.RecurrencePeriod
+}
+
+func (p *PlanCreditAllocation) GetExpiry() *PlanCreditExpiry {
+	if p == nil {
+		return nil
+	}
+	return p.Expiry
+}
+
+func (p *PlanCreditAllocation) GetExpiryNever() *PlanCreditExpiryNever {
+	if v := p.GetExpiry(); v != nil {
+		return v.PlanCreditExpiryNever
+	}
+	return nil
+}
+
+func (p *PlanCreditAllocation) GetExpiryEndOfPeriod() *PlanCreditExpiryEndOfPeriod {
+	if v := p.GetExpiry(); v != nil {
+		return v.PlanCreditExpiryEndOfPeriod
+	}
+	return nil
+}
+
+func (p *PlanCreditAllocation) GetExpiryAfter() *PlanCreditExpiryAfter {
+	if v := p.GetExpiry(); v != nil {
+		return v.PlanCreditExpiryAfter
+	}
+	return nil
 }

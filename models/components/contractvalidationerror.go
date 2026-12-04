@@ -40,7 +40,7 @@ func (e *ContractValidationErrorScope) IsExact() bool {
 // ContractValidationError - One reason the version that waits cannot be approved.
 type ContractValidationError struct {
 	Scope ContractValidationErrorScope `json:"scope"`
-	// For example `LINE_ITEM_ARCHIVED`, `LINE_DATES_OUTSIDE_TERM` or `LINE_TERM_END_NOT_ON_WINDOW_BOUNDARY`.
+	// For example `CONTRACT_CURRENCY_NOT_ENABLED`, `LINE_ITEM_ARCHIVED`, `LINE_DATES_OUTSIDE_TERM`, `LINE_NEGATIVE_RATE`, `LINE_ENTITLEMENT_FEATURE_CONFLICT` or `LINE_TERM_END_NOT_ON_WINDOW_BOUNDARY`.
 	Code string `json:"code"`
 	// Unique identifier for a contract line. It stays the same in every version of the contract.
 	LineID *string `json:"lineId,omitzero"`
@@ -48,7 +48,9 @@ type ContractValidationError struct {
 	Field *string `json:"field,omitzero"`
 	// On `LINE_TERM_END_NOT_ON_WINDOW_BOUNDARY`, the two dates either side of the term end that a window boundary allows.
 	AllowedDates []time.Time `json:"allowedDates,omitzero"`
-	Message      string      `json:"message"`
+	// On `LINE_ENTITLEMENT_FEATURE_CONFLICT` and `LINE_ENTITLEMENT_METER_CONFLICT`, what already holds the entitlement the line would collide with: a line of a contract, or an entitlement that no contract line owns, such as a subscription's.
+	Conflicts []ContractEntitlementBlocker `json:"conflicts,omitzero"`
+	Message   string                       `json:"message"`
 }
 
 func (c ContractValidationError) MarshalJSON() ([]byte, error) {
@@ -95,6 +97,13 @@ func (c *ContractValidationError) GetAllowedDates() []time.Time {
 		return nil
 	}
 	return c.AllowedDates
+}
+
+func (c *ContractValidationError) GetConflicts() []ContractEntitlementBlocker {
+	if c == nil {
+		return nil
+	}
+	return c.Conflicts
 }
 
 func (c *ContractValidationError) GetMessage() string {

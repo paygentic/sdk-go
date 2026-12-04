@@ -124,6 +124,8 @@ type ListInvoicesRequest struct {
 	SubscriptionID *string `queryParam:"style=form,explode=true,name=subscriptionId"`
 	// Filter invoices by customer ID. Authorizes against the customer's merchant; takes precedence as the merchant source when combined with other filters.
 	CustomerID *string `queryParam:"style=form,explode=true,name=customerId"`
+	// Filter to the invoices that carry at least one line item of this contract: a line generated from it, or a manual line added to one of its lines. Authorizes against the contract's merchant, as `customerId` does; a `customerId` or `merchantId` sent beside it narrows the list.
+	ContractID *string `queryParam:"style=form,explode=true,name=contractId"`
 	// Filter invoices by merchant ID
 	MerchantID *string `queryParam:"style=form,explode=true,name=merchantId"`
 }
@@ -179,6 +181,13 @@ func (l *ListInvoicesRequest) GetCustomerID() *string {
 		return nil
 	}
 	return l.CustomerID
+}
+
+func (l *ListInvoicesRequest) GetContractID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.ContractID
 }
 
 func (l *ListInvoicesRequest) GetMerchantID() *string {
