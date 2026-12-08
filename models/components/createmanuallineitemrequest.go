@@ -15,7 +15,7 @@ type CreateManualLineItemRequest struct {
 	ContractLineID *string `json:"contractLineId,omitzero"`
 	// A customer of your merchant, for a line that belongs to the customer only, with no subscription. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided.
 	CustomerID *string `json:"customerId,omitzero"`
-	// The invoice ID to attach this item directly to. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. The invoice must be ACTIVE or CLOSING; any other status is refused with 409.
+	// The invoice ID to attach this item directly to. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. The invoice must be ACTIVE, CLOSING or DRAFT; any other status is refused with 409. A DRAFT goes back to CLOSED and is calculated again with the line, so its totals and estimated tax include the line before it can be approved. Without periodStart and periodEnd, the line is dated now, kept inside the invoice's period.
 	InvoiceID *string `json:"invoiceId,omitzero"`
 	// Human-readable label shown on the invoice.
 	DisplayName string `json:"displayName"`
@@ -29,9 +29,9 @@ type CreateManualLineItemRequest struct {
 	UnitPrice float64 `json:"unitPrice"`
 	// When to collect this item into an invoice. Defaults to now. Ignored when invoiceId is provided.
 	InvoiceAt optionalnullable.OptionalNullable[time.Time] `json:"invoiceAt,omitzero"`
-	// Start of the billing period for display purposes. Defaults to now.
+	// Start of the billing period for display purposes. Defaults to now; with invoiceId, to now kept inside the invoice's period. If that default is after the periodEnd you send, it is periodEnd.
 	PeriodStart optionalnullable.OptionalNullable[time.Time] `json:"periodStart,omitzero"`
-	// End of the billing period for display purposes. Defaults to now.
+	// End of the billing period for display purposes. Defaults to now; with invoiceId, to now kept inside the invoice's period. If that default is before the periodStart you send, it is periodStart.
 	PeriodEnd optionalnullable.OptionalNullable[time.Time] `json:"periodEnd,omitzero"`
 	// Optional caller-provided idempotency key. Auto-generated if not provided.
 	IdempotencyKey optionalnullable.OptionalNullable[string] `json:"idempotencyKey,omitzero"`

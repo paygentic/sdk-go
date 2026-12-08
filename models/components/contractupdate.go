@@ -153,18 +153,22 @@ func (u ContractUpdateLine) MarshalJSON() ([]byte, error) {
 
 type ContractUpdate struct {
 	// Unique identifier for a customer
-	CustomerID    *string    `json:"customerId,omitzero"`
-	Currency      *string    `json:"currency,omitzero"`
-	Name          *string    `json:"name,omitzero"`
-	ContractStart *time.Time `json:"contractStart,omitzero"`
-	ContractEnd   *time.Time `json:"contractEnd,omitzero"`
+	CustomerID *string `json:"customerId,omitzero"`
+	Currency   *string `json:"currency,omitzero"`
+	// Fixed at create: a value other than the contract's own is refused.
+	RenewalOf     optionalnullable.OptionalNullable[string] `json:"renewalOf,omitzero"`
+	Name          *string                                   `json:"name,omitzero"`
+	ContractStart *time.Time                                `json:"contractStart,omitzero"`
+	ContractEnd   *time.Time                                `json:"contractEnd,omitzero"`
 	// The date the contract's billing cycles are counted from. Null: the contract start.
 	BillingAnchor optionalnullable.OptionalNullable[time.Time] `json:"billingAnchor,omitzero"`
-	// The date billing starts. Null: the contract start.
+	// The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
 	BillingStartsAt optionalnullable.OptionalNullable[time.Time] `json:"billingStartsAt,omitzero"`
 	// The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
 	UpliftPercent optionalnullable.OptionalNullable[string] `json:"upliftPercent,omitzero"`
-	Note          optionalnullable.OptionalNullable[string] `json:"note,omitzero"`
+	// The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. Changed like any other field, through the pending change.
+	AutoRenewal *string                                   `json:"autoRenewal,omitzero"`
+	Note        optionalnullable.OptionalNullable[string] `json:"note,omitzero"`
 	// Charge the invoices with the customer's stored payment method.
 	AutoCharge *bool `json:"autoCharge,omitzero"`
 	// Pay the invoices by bank transfer only.
@@ -202,6 +206,13 @@ func (c *ContractUpdate) GetCurrency() *string {
 		return nil
 	}
 	return c.Currency
+}
+
+func (c *ContractUpdate) GetRenewalOf() optionalnullable.OptionalNullable[string] {
+	if c == nil {
+		return nil
+	}
+	return c.RenewalOf
 }
 
 func (c *ContractUpdate) GetName() *string {
@@ -244,6 +255,13 @@ func (c *ContractUpdate) GetUpliftPercent() optionalnullable.OptionalNullable[st
 		return nil
 	}
 	return c.UpliftPercent
+}
+
+func (c *ContractUpdate) GetAutoRenewal() *string {
+	if c == nil {
+		return nil
+	}
+	return c.AutoRenewal
 }
 
 func (c *ContractUpdate) GetNote() optionalnullable.OptionalNullable[string] {

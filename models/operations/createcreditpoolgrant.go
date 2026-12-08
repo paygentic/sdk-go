@@ -20,7 +20,7 @@ type CreateCreditPoolGrantRequestBody struct {
 	RecurrenceAnchor *time.Time `json:"recurrenceAnchor,omitzero"`
 	// When the block expires (per-block expiry).
 	ExpiresAt *time.Time `json:"expiresAt,omitzero"`
-	// Idempotency key; a repeat with the same key returns the existing grant.
+	// Idempotency key; a repeat with the same key returns the existing grant. Keys starting with `sub-refill:` or `sub-activate:` are reserved for Paygentic and are refused with a 400.
 	IdempotencyKey *string `json:"idempotencyKey,omitzero"`
 }
 

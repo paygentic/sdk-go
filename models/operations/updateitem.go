@@ -3,14 +3,53 @@
 package operations
 
 import (
+	"encoding/json"
+	"fmt"
 	"github.com/paygentic/sdk-go/internal/utils"
 	"github.com/paygentic/sdk-go/optionalnullable"
 )
+
+// UpdateItemRenewal - Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included. Send null to clear it.
+type UpdateItemRenewal string
+
+const (
+	UpdateItemRenewalInclude UpdateItemRenewal = "include"
+	UpdateItemRenewalExclude UpdateItemRenewal = "exclude"
+)
+
+func (e UpdateItemRenewal) ToPointer() *UpdateItemRenewal {
+	return &e
+}
+
+// UpdateItemRenewalValues returns every known UpdateItemRenewal value in schema order.
+func UpdateItemRenewalValues() []UpdateItemRenewal {
+	return []UpdateItemRenewal{
+		UpdateItemRenewalInclude,
+		UpdateItemRenewalExclude,
+	}
+}
+func (e *UpdateItemRenewal) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "include":
+		fallthrough
+	case "exclude":
+		*e = UpdateItemRenewal(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateItemRenewal: %v", v)
+	}
+}
 
 type UpdateItemRequestBody struct {
 	Name *string `json:"name,omitzero"`
 	// The product this item belongs to.
 	CatalogID optionalnullable.OptionalNullable[string] `json:"catalogId,omitzero"`
+	// Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included. Send null to clear it.
+	Renewal optionalnullable.OptionalNullable[UpdateItemRenewal] `json:"renewal,omitzero"`
 	// Set to true to retire this item from your catalog, or false to restore it. Archived items remain readable and continue to resolve on historical invoices. Archiving also releases this item's claim on its external codes: any reference it holds as primary becomes non-primary, freeing that (provider, externalId) for a replacement item while the reference stays attached so this item's own invoice lines keep resolving it. Restoring the item does not reclaim primary status. Archiving is rejected while live billableMetrics or fees are anchored to the item — re-tag or retire those charges first.
 	Archived *bool          `json:"archived,omitzero"`
 	Metadata map[string]any `json:"metadata,omitzero"`
@@ -39,6 +78,13 @@ func (u *UpdateItemRequestBody) GetCatalogID() optionalnullable.OptionalNullable
 		return nil
 	}
 	return u.CatalogID
+}
+
+func (u *UpdateItemRequestBody) GetRenewal() optionalnullable.OptionalNullable[UpdateItemRenewal] {
+	if u == nil {
+		return nil
+	}
+	return u.Renewal
 }
 
 func (u *UpdateItemRequestBody) GetArchived() *bool {

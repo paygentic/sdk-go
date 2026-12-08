@@ -42,6 +42,8 @@ type ContractLine struct {
 	// Whether the supply is in the scope of tax.
 	SupplyScope       ContractSupplyScope `json:"supplyScope"`
 	OutsideScopeLabel *string             `json:"outsideScopeLabel"`
+	// Whether the line is copied into the contract's renewal: `include` copies it, `exclude` ends it with the contract.
+	Renewal *ContractLineRenewal `json:"renewal,omitzero"`
 }
 
 func (c ContractLine) MarshalJSON() ([]byte, error) {
@@ -200,4 +202,11 @@ func (c *ContractLine) GetOutsideScopeLabel() *string {
 		return nil
 	}
 	return c.OutsideScopeLabel
+}
+
+func (c *ContractLine) GetRenewal() *ContractLineRenewal {
+	if c == nil {
+		return nil
+	}
+	return c.Renewal
 }

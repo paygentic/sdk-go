@@ -32,9 +32,9 @@ type ContractItemLineEntry struct {
 	BillingAnchor optionalnullable.OptionalNullable[time.Time] `json:"billingAnchor,omitzero"`
 	// Days before the charge date to invoice it, from -3650 to 3650. Null: invoice on the charge date.
 	InvoiceOffsetDays optionalnullable.OptionalNullable[int64] `json:"invoiceOffsetDays,omitzero"`
-	// The feature the line grants, when it grants one.
+	// The feature the line grants, when it grants one. Only a line with a billable metric takes one: else `validation` reports LINE_ENTITLEMENT_WITHOUT_METRIC and approval is refused.
 	FeatureID optionalnullable.OptionalNullable[string] `json:"featureId,omitzero"`
-	// The entitlement the line grants, as a plan price states it.
+	// The entitlement the line grants, as a plan price states it. Only a line with a billable metric takes one: else `validation` reports LINE_ENTITLEMENT_WITHOUT_METRIC and approval is refused.
 	EntitlementTemplate optionalnullable.OptionalNullable[map[string]any] `json:"entitlementTemplate,omitzero"`
 	// The line's name on the invoice. Defaults to the item's name.
 	InvoiceDisplayName *string `json:"invoiceDisplayName,omitzero"`
@@ -48,6 +48,8 @@ type ContractItemLineEntry struct {
 	SupplyScope *ContractSupplyScope `json:"supplyScope,omitzero"`
 	// The label of an outside-scope supply on the invoice.
 	OutsideScopeLabel optionalnullable.OptionalNullable[string] `json:"outsideScopeLabel,omitzero"`
+	// Whether the line is copied into the contract's renewal: `include` copies it, `exclude` ends it with the contract.
+	Renewal *ContractLineRenewal `json:"renewal,omitzero"`
 }
 
 func (c ContractItemLineEntry) MarshalJSON() ([]byte, error) {
@@ -192,4 +194,11 @@ func (c *ContractItemLineEntry) GetOutsideScopeLabel() optionalnullable.Optional
 		return nil
 	}
 	return c.OutsideScopeLabel
+}
+
+func (c *ContractItemLineEntry) GetRenewal() *ContractLineRenewal {
+	if c == nil {
+		return nil
+	}
+	return c.Renewal
 }

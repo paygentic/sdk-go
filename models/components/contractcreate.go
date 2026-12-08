@@ -110,17 +110,21 @@ type ContractCreate struct {
 	// Unique identifier for a customer
 	CustomerID string `json:"customerId"`
 	// The contract's currency, as an ISO 4217 code. It cannot change after create.
-	Currency      string    `json:"currency"`
+	Currency string `json:"currency"`
+	// Unique identifier for a contract.
+	RenewalOf     *string   `json:"renewalOf,omitzero"`
 	Name          string    `json:"name"`
 	ContractStart time.Time `json:"contractStart"`
 	ContractEnd   time.Time `json:"contractEnd"`
 	// The date the contract's billing cycles are counted from. Null: the contract start.
 	BillingAnchor optionalnullable.OptionalNullable[time.Time] `json:"billingAnchor,omitzero"`
-	// The date billing starts. Null: the contract start.
+	// The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
 	BillingStartsAt optionalnullable.OptionalNullable[time.Time] `json:"billingStartsAt,omitzero"`
 	// The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
 	UpliftPercent optionalnullable.OptionalNullable[string] `json:"upliftPercent,omitzero"`
-	Note          optionalnullable.OptionalNullable[string] `json:"note,omitzero"`
+	// The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. The renewal job creates the next contract this long, starting at `contractEnd`, the merchant's `contractRenewalLeadTime` before it. Left out on create, the contract takes the merchant's `contractAutoRenewalDefault`.
+	AutoRenewal *string                                   `json:"autoRenewal,omitzero"`
+	Note        optionalnullable.OptionalNullable[string] `json:"note,omitzero"`
 	// Charge the invoices with the customer's stored payment method.
 	AutoCharge bool `json:"autoCharge"`
 	// Pay the invoices by bank transfer only.
@@ -156,6 +160,13 @@ func (c *ContractCreate) GetCurrency() string {
 		return ""
 	}
 	return c.Currency
+}
+
+func (c *ContractCreate) GetRenewalOf() *string {
+	if c == nil {
+		return nil
+	}
+	return c.RenewalOf
 }
 
 func (c *ContractCreate) GetName() string {
@@ -198,6 +209,13 @@ func (c *ContractCreate) GetUpliftPercent() optionalnullable.OptionalNullable[st
 		return nil
 	}
 	return c.UpliftPercent
+}
+
+func (c *ContractCreate) GetAutoRenewal() *string {
+	if c == nil {
+		return nil
+	}
+	return c.AutoRenewal
 }
 
 func (c *ContractCreate) GetNote() optionalnullable.OptionalNullable[string] {

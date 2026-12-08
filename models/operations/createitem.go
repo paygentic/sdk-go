@@ -3,8 +3,46 @@
 package operations
 
 import (
+	"encoding/json"
+	"fmt"
 	"github.com/paygentic/sdk-go/internal/utils"
+	"github.com/paygentic/sdk-go/optionalnullable"
 )
+
+// CreateItemRenewal - Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included.
+type CreateItemRenewal string
+
+const (
+	CreateItemRenewalInclude CreateItemRenewal = "include"
+	CreateItemRenewalExclude CreateItemRenewal = "exclude"
+)
+
+func (e CreateItemRenewal) ToPointer() *CreateItemRenewal {
+	return &e
+}
+
+// CreateItemRenewalValues returns every known CreateItemRenewal value in schema order.
+func CreateItemRenewalValues() []CreateItemRenewal {
+	return []CreateItemRenewal{
+		CreateItemRenewalInclude,
+		CreateItemRenewalExclude,
+	}
+}
+func (e *CreateItemRenewal) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "include":
+		fallthrough
+	case "exclude":
+		*e = CreateItemRenewal(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateItemRenewal: %v", v)
+	}
+}
 
 type CreateItemRequest struct {
 	// Unique identifier for an organization
@@ -13,6 +51,8 @@ type CreateItemRequest struct {
 	Name string `json:"name"`
 	// Unique identifier for a product
 	CatalogID *string `json:"catalogId,omitzero"`
+	// Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included.
+	Renewal optionalnullable.OptionalNullable[CreateItemRenewal] `json:"renewal,omitzero"`
 	// Optional key-value metadata
 	Metadata map[string]any `json:"metadata,omitzero"`
 }
@@ -47,6 +87,13 @@ func (c *CreateItemRequest) GetCatalogID() *string {
 		return nil
 	}
 	return c.CatalogID
+}
+
+func (c *CreateItemRequest) GetRenewal() optionalnullable.OptionalNullable[CreateItemRenewal] {
+	if c == nil {
+		return nil
+	}
+	return c.Renewal
 }
 
 func (c *CreateItemRequest) GetMetadata() map[string]any {

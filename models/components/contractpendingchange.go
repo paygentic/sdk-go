@@ -14,10 +14,12 @@ type ContractPendingChange struct {
 	ContractEnd   time.Time `json:"contractEnd"`
 	// The date the contract's billing cycles are counted from.
 	BillingAnchor *time.Time `json:"billingAnchor"`
-	// The date billing starts, when it is not the contract start.
+	// The date billing starts, when it is not the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
 	BillingStartsAt *time.Time `json:"billingStartsAt"`
 	// The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
-	UpliftPercent    *string `json:"upliftPercent"`
+	UpliftPercent *string `json:"upliftPercent"`
+	// The term of each renewal: `off`, or an ISO 8601 duration such as `P1Y`.
+	AutoRenewal      *string `json:"autoRenewal,omitzero"`
 	Note             *string `json:"note"`
 	AutoCharge       bool    `json:"autoCharge"`
 	BankTransferOnly bool    `json:"bankTransferOnly"`
@@ -83,6 +85,13 @@ func (c *ContractPendingChange) GetUpliftPercent() *string {
 		return nil
 	}
 	return c.UpliftPercent
+}
+
+func (c *ContractPendingChange) GetAutoRenewal() *string {
+	if c == nil {
+		return nil
+	}
+	return c.AutoRenewal
 }
 
 func (c *ContractPendingChange) GetNote() *string {

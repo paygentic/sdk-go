@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/paygentic/sdk-go/internal/utils"
+	"github.com/paygentic/sdk-go/optionalnullable"
 	"time"
 )
 
@@ -39,6 +40,37 @@ func (e *ItemObject) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// ItemRenewal - Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included.
+type ItemRenewal string
+
+const (
+	ItemRenewalInclude ItemRenewal = "include"
+	ItemRenewalExclude ItemRenewal = "exclude"
+)
+
+func (e ItemRenewal) ToPointer() *ItemRenewal {
+	return &e
+}
+
+// ItemRenewalValues returns every known ItemRenewal value in schema order.
+func ItemRenewalValues() []ItemRenewal {
+	return []ItemRenewal{
+		ItemRenewalInclude,
+		ItemRenewalExclude,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ItemRenewal) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "include", "exclude":
+			return true
+		}
+	}
+	return false
+}
+
 type Item struct {
 	// Unique identifier for an item
 	ID     string      `json:"id"`
@@ -50,6 +82,8 @@ type Item struct {
 	ExternalReferences []ExternalReference `json:"externalReferences"`
 	// The product this item belongs to.
 	CatalogID *string `json:"catalogId"`
+	// Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included.
+	Renewal optionalnullable.OptionalNullable[ItemRenewal] `json:"renewal,omitzero"`
 	// When this item was retired from the catalog. Null while active.
 	ArchivedAt *time.Time `json:"archivedAt"`
 	CreatedAt  time.Time  `json:"createdAt"`
@@ -114,6 +148,13 @@ func (i *Item) GetCatalogID() *string {
 		return nil
 	}
 	return i.CatalogID
+}
+
+func (i *Item) GetRenewal() optionalnullable.OptionalNullable[ItemRenewal] {
+	if i == nil {
+		return nil
+	}
+	return i.Renewal
 }
 
 func (i *Item) GetArchivedAt() *time.Time {
