@@ -64,6 +64,8 @@ type CreateCustomerRequest struct {
 	TaxRates map[string]float64 `json:"taxRates,omitzero"`
 	// Payment term in days ("Net X") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Without it both take the merchant's `defaultPaymentTermDays`.
 	PaymentTermDays *int64 `json:"paymentTermDays,omitzero"`
+	// How this customer pays a bank-transfer-only invoice, or any invoice while the merchant has payments disabled (no active Stripe or Airwallex account), such as account name, IBAN, BIC and a reference instruction. Free text; line breaks are kept. Replaces the merchant's payment details on this customer's invoices; without it the merchant's apply. Fixed on each invoice when it is issued. Setting it needs the `merchants:write` permission, as the merchant's own payment details do.
+	InvoicePaymentDetails *string `json:"invoicePaymentDetails,omitzero"`
 	// A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production.
 	TestClockID *string `json:"testClockId,omitzero"`
 }
@@ -126,6 +128,13 @@ func (c *CreateCustomerRequest) GetPaymentTermDays() *int64 {
 		return nil
 	}
 	return c.PaymentTermDays
+}
+
+func (c *CreateCustomerRequest) GetInvoicePaymentDetails() *string {
+	if c == nil {
+		return nil
+	}
+	return c.InvoicePaymentDetails
 }
 
 func (c *CreateCustomerRequest) GetTestClockID() *string {

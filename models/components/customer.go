@@ -139,6 +139,8 @@ type Customer struct {
 	ExternalID *string `json:"externalId,omitzero"`
 	// Payment term in days of this customer's invoices that belong to the customer rather than to a subscription, and of subscriptions started for it without their own term. Absent when the customer takes the merchant's `defaultPaymentTermDays`.
 	PaymentTermDays *int64 `json:"paymentTermDays,omitzero"`
+	// How this customer pays a bank-transfer-only invoice, or any invoice while the merchant has payments disabled, in place of the merchant's payment details. Absent when the customer takes the merchant's.
+	InvoicePaymentDetails *string `json:"invoicePaymentDetails,omitzero"`
 	// The test clock of this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock.
 	TestClockID *string `json:"testClockId,omitzero"`
 	// An object mapping plan IDs, metric IDs, or 'default' to a tax rate percentage (e.g., 13 for 13%)
@@ -221,6 +223,13 @@ func (c *Customer) GetPaymentTermDays() *int64 {
 		return nil
 	}
 	return c.PaymentTermDays
+}
+
+func (c *Customer) GetInvoicePaymentDetails() *string {
+	if c == nil {
+		return nil
+	}
+	return c.InvoicePaymentDetails
 }
 
 func (c *Customer) GetTestClockID() *string {

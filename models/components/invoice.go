@@ -417,6 +417,8 @@ type Invoice struct {
 	DueAt optionalnullable.OptionalNullable[time.Time] `json:"dueAt,omitzero"`
 	// Payment term in days ("Net X"). On a DRAFT that belongs to a customer, the term set on it with `PATCH /v2/invoices/{id}`, or null when none is set and the invoice follows its customer's or merchant's term. Once issued, the term recorded on it at issue, or null where none was recorded. `dueAt` is the authoritative due date.
 	PaymentTermDays *int64 `json:"paymentTermDays"`
+	// How to pay this invoice, as the invoice prints it in its "How to pay" block: the customer's `invoicePaymentDetails`, else the merchant's, decided as the invoice issues and never changed after. Set only on a bank-transfer-only invoice, or on an invoice issued while the merchant had payments disabled (no active Stripe or Airwallex account), and only where text was set; null on every other invoice. A bank-transfer-only invoice with null names no account to pay. Before issue it is null, except on an APPROVED invoice that is being issued, or one cancelled after an issue attempt.
+	InvoicePaymentDetails optionalnullable.OptionalNullable[string] `json:"invoicePaymentDetails,omitzero"`
 	// Payment URL for completing payment (only present when status is ISSUED and unpaidAmount > 0)
 	PaymentURL optionalnullable.OptionalNullable[string] `json:"paymentUrl,omitzero"`
 	// Link to the invoice document, or null when there is none. For Paygentic-rendered documents this is GET /v2/invoices/{id}/pdf, which requires authentication; for documents supplied by the tax provider it is the provider's own direct link. The URL is stable and does not expire. Branch on pdfSource rather than on the shape of this URL.
@@ -628,6 +630,13 @@ func (i *Invoice) GetPaymentTermDays() *int64 {
 		return nil
 	}
 	return i.PaymentTermDays
+}
+
+func (i *Invoice) GetInvoicePaymentDetails() optionalnullable.OptionalNullable[string] {
+	if i == nil {
+		return nil
+	}
+	return i.InvoicePaymentDetails
 }
 
 func (i *Invoice) GetPaymentURL() optionalnullable.OptionalNullable[string] {

@@ -171,7 +171,7 @@ type ContractUpdate struct {
 	Note        optionalnullable.OptionalNullable[string] `json:"note,omitzero"`
 	// Charge the invoices with the customer's stored payment method.
 	AutoCharge *bool `json:"autoCharge,omitzero"`
-	// Pay the invoices by bank transfer only.
+	// Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared.
 	BankTransferOnly *bool `json:"bankTransferOnly,omitzero"`
 	// End the contract early on this date.
 	TerminatedAt      optionalnullable.OptionalNullable[time.Time] `json:"terminatedAt,omitzero"`

@@ -127,7 +127,7 @@ type ContractCreate struct {
 	Note        optionalnullable.OptionalNullable[string] `json:"note,omitzero"`
 	// Charge the invoices with the customer's stored payment method.
 	AutoCharge bool `json:"autoCharge"`
-	// Pay the invoices by bank transfer only.
+	// Pay the invoices by bank transfer only. Their invoices print payment details, so the customer or the merchant needs `invoicePaymentDetails`: without them a create with `true` answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`.
 	BankTransferOnly bool `json:"bankTransferOnly"`
 	// Two separate choices. `contract`: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected.
 	AutoApprove ContractAutoApprove `json:"autoApprove"`
