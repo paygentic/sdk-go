@@ -122,6 +122,8 @@ type ContractCreate struct {
 	BillingStartsAt optionalnullable.OptionalNullable[time.Time] `json:"billingStartsAt,omitzero"`
 	// The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
 	UpliftPercent optionalnullable.OptionalNullable[string] `json:"upliftPercent,omitzero"`
+	// The prompt payment discount to offer, or null for none. Left out on a PATCH, it keeps its value. `percent` must be greater than 0 and less than 100, and `windowDays` at least 1, or the request is refused with a 400. No other setting is checked against it.
+	PromptPaymentDiscount optionalnullable.OptionalNullable[ContractPromptPaymentDiscount] `json:"promptPaymentDiscount,omitzero"`
 	// The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. The renewal job creates the next contract this long, starting at `contractEnd`, the merchant's `contractRenewalLeadTime` before it. Left out on create, the contract takes the merchant's `contractAutoRenewalDefault`.
 	AutoRenewal *string                                   `json:"autoRenewal,omitzero"`
 	Note        optionalnullable.OptionalNullable[string] `json:"note,omitzero"`
@@ -209,6 +211,13 @@ func (c *ContractCreate) GetUpliftPercent() optionalnullable.OptionalNullable[st
 		return nil
 	}
 	return c.UpliftPercent
+}
+
+func (c *ContractCreate) GetPromptPaymentDiscount() optionalnullable.OptionalNullable[ContractPromptPaymentDiscount] {
+	if c == nil {
+		return nil
+	}
+	return c.PromptPaymentDiscount
 }
 
 func (c *ContractCreate) GetAutoRenewal() *string {

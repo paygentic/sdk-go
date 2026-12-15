@@ -2,7 +2,7 @@
 
 package paygentic
 
-// Generated from OpenAPI doc version 0.1.0 and generator version 2.970.2
+// Generated from OpenAPI doc version 0.1.0 and generator version 2.973.3
 
 import (
 	"context"
@@ -191,11 +191,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Client {
 	sdk := &Client{
-		SDKVersion: "0.8.20",
+		SDKVersion: "0.8.21",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.8.20 2.970.2 0.1.0 github.com/paygentic/sdk-go",
-			SDKVersion:        "0.8.20",
-			GenVersion:        "2.970.2",
+			UserAgent:         "speakeasy-sdk/go 0.8.21 2.973.3 0.1.0 github.com/paygentic/sdk-go",
+			SDKVersion:        "0.8.21",
+			GenVersion:        "2.973.3",
 			OpenAPIDocVersion: "0.1.0",
 			ServerList:        ServerList,
 		},

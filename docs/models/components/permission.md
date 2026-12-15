@@ -63,6 +63,7 @@ custom := components.Permission("custom_value")
 | `PermissionExternalReferencesRead`           | externalReferences:read                      |
 | `PermissionMerchantIntegrationsRead`         | merchantIntegrations:read                    |
 | `PermissionAccountingConnectionsRead`        | accountingConnections:read                   |
+| `PermissionArrImportsRead`                   | arrImports:read                              |
 | `PermissionWebhooksRead`                     | webhooks:read                                |
 | `PermissionTestClocksRead`                   | testClocks:read                              |
 | `PermissionApprovalsRead`                    | approvals:read                               |
@@ -111,6 +112,7 @@ custom := components.Permission("custom_value")
 | `PermissionExternalReferencesWrite`          | externalReferences:write                     |
 | `PermissionMerchantIntegrationsWrite`        | merchantIntegrations:write                   |
 | `PermissionAccountingConnectionsWrite`       | accountingConnections:write                  |
+| `PermissionArrImportsWrite`                  | arrImports:write                             |
 | `PermissionWebhooksWrite`                    | webhooks:write                               |
 | `PermissionTestClocksWrite`                  | testClocks:write                             |
 | `PermissionApprovalsWrite`                   | approvals:write                              |

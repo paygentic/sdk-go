@@ -166,9 +166,13 @@ type ContractUpdate struct {
 	BillingStartsAt optionalnullable.OptionalNullable[time.Time] `json:"billingStartsAt,omitzero"`
 	// The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
 	UpliftPercent optionalnullable.OptionalNullable[string] `json:"upliftPercent,omitzero"`
+	// The prompt payment discount to offer, or null for none. Left out on a PATCH, it keeps its value. `percent` must be greater than 0 and less than 100, and `windowDays` at least 1, or the request is refused with a 400. No other setting is checked against it.
+	PromptPaymentDiscount optionalnullable.OptionalNullable[ContractPromptPaymentDiscount] `json:"promptPaymentDiscount,omitzero"`
 	// The term of each renewal: `off`, or an ISO 8601 duration of one day or more, such as `P1Y`. Changed like any other field, through the pending change.
-	AutoRenewal *string                                   `json:"autoRenewal,omitzero"`
-	Note        optionalnullable.OptionalNullable[string] `json:"note,omitzero"`
+	AutoRenewal *string `json:"autoRenewal,omitzero"`
+	// Why a change was made. `correction` repairs data that was entered wrong; `migration` moves a contract from another system; `commercial` is a real change to the deal; `contractual` applies a step the original contract scheduled, such as an annual uplift. Defaults to `unspecified`.
+	ChangeReason *ChangeReason                             `json:"changeReason,omitzero"`
+	Note         optionalnullable.OptionalNullable[string] `json:"note,omitzero"`
 	// Charge the invoices with the customer's stored payment method.
 	AutoCharge *bool `json:"autoCharge,omitzero"`
 	// Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs `invoicePaymentDetails` on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared.
@@ -257,11 +261,25 @@ func (c *ContractUpdate) GetUpliftPercent() optionalnullable.OptionalNullable[st
 	return c.UpliftPercent
 }
 
+func (c *ContractUpdate) GetPromptPaymentDiscount() optionalnullable.OptionalNullable[ContractPromptPaymentDiscount] {
+	if c == nil {
+		return nil
+	}
+	return c.PromptPaymentDiscount
+}
+
 func (c *ContractUpdate) GetAutoRenewal() *string {
 	if c == nil {
 		return nil
 	}
 	return c.AutoRenewal
+}
+
+func (c *ContractUpdate) GetChangeReason() *ChangeReason {
+	if c == nil {
+		return nil
+	}
+	return c.ChangeReason
 }
 
 func (c *ContractUpdate) GetNote() optionalnullable.OptionalNullable[string] {

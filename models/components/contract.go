@@ -68,11 +68,15 @@ type Contract struct {
 	BillingStartsAt *time.Time `json:"billingStartsAt"`
 	// The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
 	UpliftPercent *string `json:"upliftPercent"`
+	// The prompt payment discount the contract offers, or null for none.
+	PromptPaymentDiscount *ContractPromptPaymentDiscount `json:"promptPaymentDiscount"`
 	// The term of each renewal: `off`, or an ISO 8601 duration such as `P1Y`.
-	AutoRenewal      *string `json:"autoRenewal,omitzero"`
-	Note             *string `json:"note"`
-	AutoCharge       bool    `json:"autoCharge"`
-	BankTransferOnly bool    `json:"bankTransferOnly"`
+	AutoRenewal *string `json:"autoRenewal,omitzero"`
+	// Why a change was made. `correction` repairs data that was entered wrong; `migration` moves a contract from another system; `commercial` is a real change to the deal; `contractual` applies a step the original contract scheduled, such as an annual uplift. Defaults to `unspecified`.
+	ChangeReason     *ChangeReason `json:"changeReason,omitzero"`
+	Note             *string       `json:"note"`
+	AutoCharge       bool          `json:"autoCharge"`
+	BankTransferOnly bool          `json:"bankTransferOnly"`
 	// Two separate choices. `contract`: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected.
 	AutoApprove ContractAutoApprove `json:"autoApprove"`
 	// The date the contract was ended early.
@@ -220,11 +224,25 @@ func (c *Contract) GetUpliftPercent() *string {
 	return c.UpliftPercent
 }
 
+func (c *Contract) GetPromptPaymentDiscount() *ContractPromptPaymentDiscount {
+	if c == nil {
+		return nil
+	}
+	return c.PromptPaymentDiscount
+}
+
 func (c *Contract) GetAutoRenewal() *string {
 	if c == nil {
 		return nil
 	}
 	return c.AutoRenewal
+}
+
+func (c *Contract) GetChangeReason() *ChangeReason {
+	if c == nil {
+		return nil
+	}
+	return c.ChangeReason
 }
 
 func (c *Contract) GetNote() *string {
