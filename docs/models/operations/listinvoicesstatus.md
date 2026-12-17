@@ -22,6 +22,7 @@ value := operations.ListInvoicesStatusActive
 | `ListInvoicesStatusClosed`        | CLOSED                            |
 | `ListInvoicesStatusCalculating`   | CALCULATING                       |
 | `ListInvoicesStatusDraft`         | DRAFT                             |
+| `ListInvoicesStatusApproved`      | APPROVED                          |
 | `ListInvoicesStatusIssued`        | ISSUED                            |
 | `ListInvoicesStatusPaymentFailed` | PAYMENT_FAILED                    |
 | `ListInvoicesStatusPaid`          | PAID                              |

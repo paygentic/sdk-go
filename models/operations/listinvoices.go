@@ -49,6 +49,7 @@ const (
 	ListInvoicesStatusClosed        ListInvoicesStatus = "CLOSED"
 	ListInvoicesStatusCalculating   ListInvoicesStatus = "CALCULATING"
 	ListInvoicesStatusDraft         ListInvoicesStatus = "DRAFT"
+	ListInvoicesStatusApproved      ListInvoicesStatus = "APPROVED"
 	ListInvoicesStatusIssued        ListInvoicesStatus = "ISSUED"
 	ListInvoicesStatusPaymentFailed ListInvoicesStatus = "PAYMENT_FAILED"
 	ListInvoicesStatusPaid          ListInvoicesStatus = "PAID"
@@ -69,6 +70,7 @@ func ListInvoicesStatusValues() []ListInvoicesStatus {
 		ListInvoicesStatusClosed,
 		ListInvoicesStatusCalculating,
 		ListInvoicesStatusDraft,
+		ListInvoicesStatusApproved,
 		ListInvoicesStatusIssued,
 		ListInvoicesStatusPaymentFailed,
 		ListInvoicesStatusPaid,
@@ -92,6 +94,8 @@ func (e *ListInvoicesStatus) UnmarshalJSON(data []byte) error {
 	case "CALCULATING":
 		fallthrough
 	case "DRAFT":
+		fallthrough
+	case "APPROVED":
 		fallthrough
 	case "ISSUED":
 		fallthrough

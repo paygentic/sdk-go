@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"github.com/paygentic/sdk-go/internal/utils"
 	"github.com/paygentic/sdk-go/models/components"
+	"time"
 )
 
 type RecordInvoicePaymentRequestBody struct {
@@ -15,6 +16,21 @@ type RecordInvoicePaymentRequestBody struct {
 	Method components.InvoicePaymentMethod `json:"method"`
 	// Optional note for `out_of_band` that describes how you received the payment (for example, 'Wire transfer received 2026-03-25'). Ignored for `hosted_link`.
 	Reason *string `json:"reason,omitzero"`
+	// For `out_of_band`: the amount you received, as a decimal string in the invoice currency (for example `1560.00`). It must be the amount due, which settles the invoice, or the invoice's `promptPaymentDiscount.discountedAmount`, which settles it only when `receivedAt` is on or before `promptPaymentDiscount.discountDeadline` (UTC date) and takes the discount. Any other amount returns 400 naming the amount due, the discounted amount and the deadline; part-payments are not supported. When omitted, the amount due is assumed and no discount is taken. Ignored for `hosted_link`.
+	Amount *string `json:"amount,omitzero"`
+	// For `out_of_band`: when you received the payment. It becomes the invoice's `paidAt`. It cannot be before the invoice's `issuedAt` or after the current time (the test clock's time for a test-clock customer or subscription), or the request returns 400. A payment recorded days later keeps the discount if it was received by the deadline. Defaults to the time of the request. Ignored for `hosted_link`.
+	ReceivedAt *time.Time `json:"receivedAt,omitzero"`
+}
+
+func (r RecordInvoicePaymentRequestBody) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
+}
+
+func (r *RecordInvoicePaymentRequestBody) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (r *RecordInvoicePaymentRequestBody) GetMethod() components.InvoicePaymentMethod {
@@ -29,6 +45,20 @@ func (r *RecordInvoicePaymentRequestBody) GetReason() *string {
 		return nil
 	}
 	return r.Reason
+}
+
+func (r *RecordInvoicePaymentRequestBody) GetAmount() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Amount
+}
+
+func (r *RecordInvoicePaymentRequestBody) GetReceivedAt() *time.Time {
+	if r == nil {
+		return nil
+	}
+	return r.ReceivedAt
 }
 
 type RecordInvoicePaymentRequest struct {

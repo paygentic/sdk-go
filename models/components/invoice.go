@@ -169,6 +169,150 @@ func (i *InvoiceLineItems) GetTotalCount() int64 {
 	return i.TotalCount
 }
 
+// Filing - Whether the tax records of the discount are filed with Quaderno: `pending` until filed, `filed` when done, `needs_manual_filing` when Quaderno refused and you file it by hand.
+type Filing string
+
+const (
+	FilingPending           Filing = "pending"
+	FilingFiled             Filing = "filed"
+	FilingNeedsManualFiling Filing = "needs_manual_filing"
+)
+
+func (e Filing) ToPointer() *Filing {
+	return &e
+}
+
+// FilingValues returns every known Filing value in schema order.
+func FilingValues() []Filing {
+	return []Filing{
+		FilingPending,
+		FilingFiled,
+		FilingNeedsManualFiling,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Filing) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "pending", "filed", "needs_manual_filing":
+			return true
+		}
+	}
+	return false
+}
+
+// Taken - The outcome once the discount is taken by marking a bank payment paid with the discounted `amount`; null until then. The invoice's totals and document do not change: this holds what was received.
+type Taken struct {
+	// The amount received, in the invoice's currency.
+	AmountReceived string `json:"amountReceived"`
+	// When the payment was received. The same instant as the invoice's `paidAt`.
+	ReceivedAt time.Time `json:"receivedAt"`
+	// Whether the tax records of the discount are filed with Quaderno: `pending` until filed, `filed` when done, `needs_manual_filing` when Quaderno refused and you file it by hand.
+	Filing Filing `json:"filing"`
+}
+
+func (t Taken) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(t, "", false)
+}
+
+func (t *Taken) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &t, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (t *Taken) GetAmountReceived() string {
+	if t == nil {
+		return ""
+	}
+	return t.AmountReceived
+}
+
+func (t *Taken) GetReceivedAt() time.Time {
+	if t == nil {
+		return time.Time{}
+	}
+	return t.ReceivedAt
+}
+
+func (t *Taken) GetFiling() Filing {
+	if t == nil {
+		return Filing("")
+	}
+	return t.Filing
+}
+
+// PromptPaymentDiscount - The prompt payment discount this invoice offers, copied from its contract's terms as the invoice issues and never changed after. Null on an invoice that offers none: a subscription invoice, a customer-only invoice, and an invoice issued before it, or one whose contracts did not carry the same terms. The discount applies to a payment received on or before `discountDeadline`.
+type PromptPaymentDiscount struct {
+	// Percent off, as a decimal string (e.g. "2.5").
+	Percent string `json:"percent"`
+	// Midnight UTC of the last date a payment can be received to take the discount: the issue date plus the contract's window, and never later than `dueAt`.
+	DiscountDeadline time.Time `json:"discountDeadline"`
+	// The discount before tax, in the invoice's currency. Worked out per taxed line, each rounded half-up to the minor unit, then summed.
+	DiscountAmount string `json:"discountAmount"`
+	// How much less tax is due if the discount is taken, in the invoice's currency. Worked out once per tax the lines were filed under, on the sum of their rounded discounts, rounded half-up, then summed.
+	TaxReduction string `json:"taxReduction"`
+	// The amount that settles the invoice if the discount is taken: the amount due less `discountAmount` and `taxReduction`.
+	DiscountedAmount string `json:"discountedAmount"`
+	// The outcome once the discount is taken by marking a bank payment paid with the discounted `amount`; null until then. The invoice's totals and document do not change: this holds what was received.
+	Taken *Taken `json:"taken"`
+}
+
+func (p PromptPaymentDiscount) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PromptPaymentDiscount) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (p *PromptPaymentDiscount) GetPercent() string {
+	if p == nil {
+		return ""
+	}
+	return p.Percent
+}
+
+func (p *PromptPaymentDiscount) GetDiscountDeadline() time.Time {
+	if p == nil {
+		return time.Time{}
+	}
+	return p.DiscountDeadline
+}
+
+func (p *PromptPaymentDiscount) GetDiscountAmount() string {
+	if p == nil {
+		return ""
+	}
+	return p.DiscountAmount
+}
+
+func (p *PromptPaymentDiscount) GetTaxReduction() string {
+	if p == nil {
+		return ""
+	}
+	return p.TaxReduction
+}
+
+func (p *PromptPaymentDiscount) GetDiscountedAmount() string {
+	if p == nil {
+		return ""
+	}
+	return p.DiscountedAmount
+}
+
+func (p *PromptPaymentDiscount) GetTaken() *Taken {
+	if p == nil {
+		return nil
+	}
+	return p.Taken
+}
+
 // PdfSource - Who produced the document at pdfUrl, or null when there is none. `paygentic` means pdfUrl is this API's download endpoint and the request must carry your API key; `tax_provider` means it is the provider's own link, which opens directly in a browser.
 type PdfSource string
 
@@ -239,7 +383,7 @@ func (e *DocumentWithheldReason) IsExact() bool {
 	return false
 }
 
-// InvoiceStatus - The current status of the invoice. PROJECTED is returned only by GET /v2/invoices/projected and is never the status of a stored invoice.
+// InvoiceStatus - The current status of the invoice. APPROVED: the invoice was approved and Paygentic is issuing it; it moves to ISSUED on its own, usually within seconds, unless it is cancelled first. PROJECTED is returned only by GET /v2/invoices/projected and is never the status of a stored invoice.
 type InvoiceStatus string
 
 const (
@@ -248,6 +392,7 @@ const (
 	InvoiceStatusClosed        InvoiceStatus = "CLOSED"
 	InvoiceStatusCalculating   InvoiceStatus = "CALCULATING"
 	InvoiceStatusDraft         InvoiceStatus = "DRAFT"
+	InvoiceStatusApproved      InvoiceStatus = "APPROVED"
 	InvoiceStatusIssued        InvoiceStatus = "ISSUED"
 	InvoiceStatusPaymentFailed InvoiceStatus = "PAYMENT_FAILED"
 	InvoiceStatusPaid          InvoiceStatus = "PAID"
@@ -269,6 +414,7 @@ func InvoiceStatusValues() []InvoiceStatus {
 		InvoiceStatusClosed,
 		InvoiceStatusCalculating,
 		InvoiceStatusDraft,
+		InvoiceStatusApproved,
 		InvoiceStatusIssued,
 		InvoiceStatusPaymentFailed,
 		InvoiceStatusPaid,
@@ -283,7 +429,7 @@ func InvoiceStatusValues() []InvoiceStatus {
 func (e *InvoiceStatus) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "ACTIVE", "CLOSING", "CLOSED", "CALCULATING", "DRAFT", "ISSUED", "PAYMENT_FAILED", "PAID", "CANCELLED", "WRITTEN_OFF", "FAILED", "PROJECTED":
+		case "ACTIVE", "CLOSING", "CLOSED", "CALCULATING", "DRAFT", "APPROVED", "ISSUED", "PAYMENT_FAILED", "PAID", "CANCELLED", "WRITTEN_OFF", "FAILED", "PROJECTED":
 			return true
 		}
 	}
@@ -417,6 +563,8 @@ type Invoice struct {
 	DueAt optionalnullable.OptionalNullable[time.Time] `json:"dueAt,omitzero"`
 	// Payment term in days ("Net X"). On a DRAFT that belongs to a customer, the term set on it with `PATCH /v2/invoices/{id}`, or null when none is set and the invoice follows its customer's or merchant's term. Once issued, the term recorded on it at issue, or null where none was recorded. `dueAt` is the authoritative due date.
 	PaymentTermDays *int64 `json:"paymentTermDays"`
+	// The prompt payment discount this invoice offers, copied from its contract's terms as the invoice issues and never changed after. Null on an invoice that offers none: a subscription invoice, a customer-only invoice, and an invoice issued before it, or one whose contracts did not carry the same terms. The discount applies to a payment received on or before `discountDeadline`.
+	PromptPaymentDiscount optionalnullable.OptionalNullable[PromptPaymentDiscount] `json:"promptPaymentDiscount,omitzero"`
 	// How to pay this invoice, as the invoice prints it in its "How to pay" block: the customer's `invoicePaymentDetails`, else the merchant's, decided as the invoice issues and never changed after. Set only on a bank-transfer-only invoice, or on an invoice issued while the merchant had payments disabled (no active Stripe or Airwallex account), and only where text was set; null on every other invoice. A bank-transfer-only invoice with null names no account to pay. Before issue it is null, except on an APPROVED invoice that is being issued, or one cancelled after an issue attempt.
 	InvoicePaymentDetails optionalnullable.OptionalNullable[string] `json:"invoicePaymentDetails,omitzero"`
 	// Payment URL for completing payment (only present when status is ISSUED and unpaidAmount > 0)
@@ -435,7 +583,7 @@ type Invoice struct {
 	Permalink optionalnullable.OptionalNullable[string] `json:"permalink,omitzero"`
 	// The sequence number of this invoice period
 	SequenceNumber int64 `json:"sequenceNumber"`
-	// The current status of the invoice. PROJECTED is returned only by GET /v2/invoices/projected and is never the status of a stored invoice.
+	// The current status of the invoice. APPROVED: the invoice was approved and Paygentic is issuing it; it moves to ISSUED on its own, usually within seconds, unless it is cancelled first. PROJECTED is returned only by GET /v2/invoices/projected and is never the status of a stored invoice.
 	Status InvoiceStatus `json:"status"`
 	// The subscription ID this invoice belongs to. Absent on an invoice that belongs to a customer rather than a subscription.
 	SubscriptionID *string `json:"subscriptionId,omitzero"`
@@ -630,6 +778,13 @@ func (i *Invoice) GetPaymentTermDays() *int64 {
 		return nil
 	}
 	return i.PaymentTermDays
+}
+
+func (i *Invoice) GetPromptPaymentDiscount() optionalnullable.OptionalNullable[PromptPaymentDiscount] {
+	if i == nil {
+		return nil
+	}
+	return i.PromptPaymentDiscount
 }
 
 func (i *Invoice) GetInvoicePaymentDetails() optionalnullable.OptionalNullable[string] {

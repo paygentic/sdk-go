@@ -50,9 +50,9 @@ type UpdateSubscriptionRequestBody struct {
 	TerminatedBy *string `json:"terminatedBy,omitzero"`
 	// Explanation for subscription cancellation. Sample values: 'Customer requested cancellation', 'Payment failure', 'Service migration', 'Contract expiration'
 	TerminationReason *string `json:"terminationReason,omitzero"`
-	// Enable or disable automatic charging of invoices using stored payment methods.
+	// Enable or disable automatic charging of invoices using stored payment methods. At a merchant with a tax account, auto-charge and bank-transfer-only billing never reach checkout, where the customer's address is asked for, so they need the customer's two-letter country: turning it on for a subscription that is not tax-exempt, for a customer without one, answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing changes.
 	AutoCharge *bool `json:"autoCharge,omitzero"`
-	// When true, forces tax rate to 0%.
+	// When true, forces tax rate to 0%. Setting it to false on an auto-charge or bank-transfer-only subscription at a merchant with a tax account needs the customer's two-letter country: without one it answers 400 `ADDRESS_COUNTRY_REQUIRED`, and nothing changes.
 	TaxExempt *bool `json:"taxExempt,omitzero"`
 	// Deprecated. This field is ignored and has no effect.
 	//

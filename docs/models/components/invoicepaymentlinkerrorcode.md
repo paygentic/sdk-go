@@ -23,3 +23,4 @@ custom := components.InvoicePaymentLinkErrorCode("custom_value")
 | `InvoicePaymentLinkErrorCodeInvoiceNotLinkableStatus` | INVOICE_NOT_LINKABLE_STATUS                           |
 | `InvoicePaymentLinkErrorCodeInvoiceNoBalance`         | INVOICE_NO_BALANCE                                    |
 | `InvoicePaymentLinkErrorCodeMerchantNoPaymentAccount` | MERCHANT_NO_PAYMENT_ACCOUNT                           |
+| `InvoicePaymentLinkErrorCodeInvoiceBankTransferOnly`  | INVOICE_BANK_TRANSFER_ONLY                            |

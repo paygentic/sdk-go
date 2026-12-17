@@ -191,10 +191,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Client {
 	sdk := &Client{
-		SDKVersion: "0.8.21",
+		SDKVersion: "0.8.22",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.8.21 2.973.3 0.1.0 github.com/paygentic/sdk-go",
-			SDKVersion:        "0.8.21",
+			UserAgent:         "speakeasy-sdk/go 0.8.22 2.973.3 0.1.0 github.com/paygentic/sdk-go",
+			SDKVersion:        "0.8.22",
 			GenVersion:        "2.973.3",
 			OpenAPIDocVersion: "0.1.0",
 			ServerList:        ServerList,
