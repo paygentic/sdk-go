@@ -95,7 +95,7 @@ type PaymentSession struct {
 	Currency string `json:"currency"`
 	// Lifecycle status of the session.
 	Status PaymentSessionStatus `json:"status"`
-	// Stripe Connect account ID (acct_*) when the session is routed to a connected account.
+	// Provider-side ID of the merchant's payment account, which Paygentic creates and operates. For Stripe this is a Connect account ID (acct_*).
 	MerchantPaymentAccountID optionalnullable.OptionalNullable[string] `json:"merchantPaymentAccountId,omitzero"`
 	// Provider payment intent reference — Stripe PaymentIntent ID (pi_*) or Airwallex intent ID (int_*). Null until the intent is created on first checkout load.
 	ProviderPaymentRef optionalnullable.OptionalNullable[string] `json:"providerPaymentRef,omitzero"`

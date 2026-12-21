@@ -41,7 +41,7 @@ func (e *PurchaseGrantResponseObject) UnmarshalJSON(data []byte) error {
 }
 
 type PurchaseGrantResponsePaymentSession struct {
-	// The Stripe checkout URL for the customer to complete payment.
+	// The hosted payment page URL for the customer to complete payment.
 	URL string `json:"url"`
 	// When the payment session expires.
 	ExpiresAt optionalnullable.OptionalNullable[time.Time] `json:"expiresAt,omitzero"`

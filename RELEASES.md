@@ -699,3 +699,13 @@ Based on:
 - [go v0.8.22] .
 ### Releases
 - [Go v0.8.22] https://github.com/paygentic/sdk-go/releases/tag/v0.8.22 - .
+
+## 2026-12-21 08:41:33
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.7 (2.973.8) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [go v0.8.23] .
+### Releases
+- [Go v0.8.23] https://github.com/paygentic/sdk-go/releases/tag/v0.8.23 - .

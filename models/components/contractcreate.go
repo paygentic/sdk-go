@@ -137,6 +137,8 @@ type ContractCreate struct {
 	Lines []ContractCreateLine `json:"lines"`
 	// The record in another system, such as a CRM deal, that the contract comes from. A create that names a record that already has a contract returns that contract and creates nothing.
 	ExternalReference *ContractExternalReference `json:"externalReference,omitzero"`
+	// Your key for this request, for safe retries: at least one character that is not a space. A create with a key your merchant already created a contract under answers 200 with that contract, whatever its status and whatever this body says, and creates nothing, once the body passes the checks every create runs first (the schema, a supported currency, and `contracts:approve` for `autoApprove.contract`). The key is checked before the `externalReference`.
+	IdempotencyKey *string `json:"idempotencyKey,omitzero"`
 }
 
 func (c ContractCreate) MarshalJSON() ([]byte, error) {
@@ -267,4 +269,11 @@ func (c *ContractCreate) GetExternalReference() *ContractExternalReference {
 		return nil
 	}
 	return c.ExternalReference
+}
+
+func (c *ContractCreate) GetIdempotencyKey() *string {
+	if c == nil {
+		return nil
+	}
+	return c.IdempotencyKey
 }
