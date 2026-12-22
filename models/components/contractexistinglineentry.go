@@ -50,8 +50,10 @@ type ContractExistingLineEntry struct {
 	OutsideScopeLabel optionalnullable.OptionalNullable[string] `json:"outsideScopeLabel,omitzero"`
 	// Whether the line is copied into the contract's renewal: `include` copies it, `exclude` ends it with the contract.
 	Renewal *ContractLineRenewal `json:"renewal,omitzero"`
-	// The item the line sells. It must belong to your merchant. Leave it out to keep the line's item.
+	// The line's item, which cannot change. Leave it out, or send the line's current item: the item of the line in force, else of the draft or pending change. Another of your items is refused with 400 `CONTRACT_LINE_ITEM_CHANGED`. An item that is not yours, or does not exist, is 404 `Item not found`, checked first. To sell another item, leave the line out and add a new item entry with `replacesLineId`.
 	ItemID *string `json:"itemId,omitzero"`
+	// The line this one replaced, which cannot change. Leave it out, or send the line's current value, as a GET returns it. Another value is refused with 400 `CONTRACT_LINE_REPLACES_CHANGED`. Only a new item entry names a line to replace.
+	ReplacesLineID optionalnullable.OptionalNullable[string] `json:"replacesLineId,omitzero"`
 }
 
 func (c ContractExistingLineEntry) MarshalJSON() ([]byte, error) {
@@ -210,4 +212,11 @@ func (c *ContractExistingLineEntry) GetItemID() *string {
 		return nil
 	}
 	return c.ItemID
+}
+
+func (c *ContractExistingLineEntry) GetReplacesLineID() optionalnullable.OptionalNullable[string] {
+	if c == nil {
+		return nil
+	}
+	return c.ReplacesLineID
 }

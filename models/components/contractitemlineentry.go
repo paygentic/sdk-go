@@ -50,6 +50,8 @@ type ContractItemLineEntry struct {
 	OutsideScopeLabel optionalnullable.OptionalNullable[string] `json:"outsideScopeLabel,omitzero"`
 	// Whether the line is copied into the contract's renewal: `include` copies it, `exclude` ends it with the contract.
 	Renewal *ContractLineRenewal `json:"renewal,omitzero"`
+	// Unique identifier for a contract line. It stays the same in every version of the contract.
+	ReplacesLineID *string `json:"replacesLineId,omitzero"`
 }
 
 func (c ContractItemLineEntry) MarshalJSON() ([]byte, error) {
@@ -201,4 +203,11 @@ func (c *ContractItemLineEntry) GetRenewal() *ContractLineRenewal {
 		return nil
 	}
 	return c.Renewal
+}
+
+func (c *ContractItemLineEntry) GetReplacesLineID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ReplacesLineID
 }

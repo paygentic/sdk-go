@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 5f9f8092-429e-454b-8c55-a2d2d1508328
 management:
-  docChecksum: 96590f932a128e04c99ef006c06b07cd
+  docChecksum: 81009a41a461ec0397f52b6bab352648
   docVersion: 0.1.0
   speakeasyVersion: 1.814.7
   generationVersion: 2.973.8
-  releaseVersion: 0.8.23
-  configChecksum: 36d8147259ff6fde06664d648c9659ba
+  releaseVersion: 0.8.24
+  configChecksum: f966a89a893781feb4ef25aabf7dc3f7
   repoURL: https://github.com/paygentic/sdk-go.git
   installationURL: https://github.com/paygentic/sdk-go
 persistentEdits:
-  generation_id: a64497dd-fc12-44ba-a846-abe2b5cbe231
-  pristine_commit_hash: 5c5c0e8c9aad2ecfec07958b701183dc5ea57a57
-  pristine_tree_hash: 95481a2aa87b8208ccd3851d7add524fe88f8dd1
+  generation_id: 241db5de-293a-4aec-8496-6f4d9cfaeb6b
+  pristine_commit_hash: 77cac9c5a1575f21afe39830d09cfbae574584bf
+  pristine_tree_hash: 092eb6d9cb8370303dbc5769962faf30f6f32455
 features:
   go:
     additionalDependencies: 0.1.0
@@ -63,12 +63,12 @@ trackedFiles:
     pristine_git_object: a1fb385bf7d1d3f785698b48678bf54d907a8f6c
   client.go:
     id: d633516feaf9
-    last_write_checksum: sha1:9aba01177c721887dcc015af2054988bf6ff6292
-    pristine_git_object: 7e26ff71219cc191bf5f754e141f60e287e5cac3
+    last_write_checksum: sha1:2ae0a133f8b928b88a11cfa8f88c8d9a7086fe64
+    pristine_git_object: 18be17eb8b0448a01b154849ad86a519cefb3abb
   contracts.go:
     id: aecea367608e
-    last_write_checksum: sha1:8d1f3945be40a3d4ed7ae3b6bc68b47fd5eee870
-    pristine_git_object: d40a0dbd50e08fea23badd1d20d1ac12fb6fc0c4
+    last_write_checksum: sha1:803e13295dc3172dde448ff4fa7cd77b128833cb
+    pristine_git_object: 0cf73e9701947975ac1e3b58a6c61f55edab1eee
   costs.go:
     id: 247b6e6ecaf3
     last_write_checksum: sha1:1cbf585e0b952b284701b765e0ce93bcb554d5e7
@@ -231,20 +231,20 @@ trackedFiles:
     pristine_git_object: aaaeafef81b5c6aa640c01e30d2274d987a05e3d
   docs/models/components/contractexistinglineentry.md:
     id: 61b9ca886db1
-    last_write_checksum: sha1:b0024d516c76f37526eea992ab34ea3752a76ab0
-    pristine_git_object: bf309e223ab085ca458b098c20368e42ebdfd67a
+    last_write_checksum: sha1:dac238948ed7c277b6c8b1487a72a1bb0077ecef
+    pristine_git_object: cc158fb3690dc23f9102cdceb956ff916e75cd0d
   docs/models/components/contractexternalreference.md:
     id: 5bf42b073a97
     last_write_checksum: sha1:e42abefad70a2189e9f6a33629189f9602c0d64c
     pristine_git_object: 654bc9784b0c6b9330af42ae8d56ebd22d282765
   docs/models/components/contractitemlineentry.md:
     id: bb472dd046ba
-    last_write_checksum: sha1:8f402ba399382ddfc15cd9f836c1a6f5d72fa110
-    pristine_git_object: 4de2071fcb42cab9f76abecdd63885eaa1f31b7d
+    last_write_checksum: sha1:cb649705dbdc932c08a109ef2f698b50ef55ba7d
+    pristine_git_object: 53d373382454bbcbe86957d51a35452e2faaee00
   docs/models/components/contractline.md:
     id: ce6dd561783d
-    last_write_checksum: sha1:6846c383298d00e0f6b5854c9122697843d84f35
-    pristine_git_object: dd620896e0ebcd1489c8076ba1bfb942f5b7b898
+    last_write_checksum: sha1:fa5fc23ec5f6be2bb5c2e283ad96aabf02aa6cc3
+    pristine_git_object: 2509d0331eb3724b4188858558f67c4d41995194
   docs/models/components/contractlineentitlementblocker.md:
     id: e3ae7cd10d57
     last_write_checksum: sha1:2daee9cbf4e3944ac461b192cb8c56c0977bcb05
@@ -3347,8 +3347,8 @@ trackedFiles:
     pristine_git_object: 520a58e6d8a8be7cfed905335ab263796f73c28c
   docs/sdks/contracts/README.md:
     id: da897d096992
-    last_write_checksum: sha1:70f470be3826aaa6dcb476598611ace5e7a47aa9
-    pristine_git_object: facc4e39e7b2168aae076a95d00dc2b517aadb27
+    last_write_checksum: sha1:c68602e8c87c90c1f287a137ec3a0e2bb7424fc7
+    pristine_git_object: 7fd8dd29add246d5d36e39489e3b2b1c1f30ef02
   docs/sdks/costs/README.md:
     id: 8d96b80b9dde
     last_write_checksum: sha1:ee6e0c4cd12fe54529138383bb14f32b48a03ec2
@@ -3651,20 +3651,20 @@ trackedFiles:
     pristine_git_object: 01534ca0ea95a6bc6a5a149a76ad6f1324c2901f
   models/components/contractexistinglineentry.go:
     id: dafd02cfd44a
-    last_write_checksum: sha1:81474468f3cd2e3b9d19fb03558358c2b21ebf69
-    pristine_git_object: e268d492d5e0992ec110ec0b36d9d359f2ae47c1
+    last_write_checksum: sha1:2943b6e5bde79a87318057ef41fa34708172ca7c
+    pristine_git_object: b001e5fdb79f8d8847b79da7f5f775ffd1259ce8
   models/components/contractexternalreference.go:
     id: c010217e2e45
     last_write_checksum: sha1:6bd8708b0b907a07aa4c0b062681b98fc2c33383
     pristine_git_object: a79033b6cdc09697aca41d4d948b2b7a01bea149
   models/components/contractitemlineentry.go:
     id: 403ed0da0b63
-    last_write_checksum: sha1:884b3ab62ed64e2bcf870b94bdd656ddbd353552
-    pristine_git_object: c59e57c4ed4c0f87f0e1f80326734eca66fede46
+    last_write_checksum: sha1:e18dd6f11ddd7c8c12c66a50c4bd0d0088a89b76
+    pristine_git_object: 371a6cf086fcf2fa1b274b32fc0fe060ed1782e8
   models/components/contractline.go:
     id: a33779472315
-    last_write_checksum: sha1:1fdc4f37abc19f8b507aabd2a9c92047619f3702
-    pristine_git_object: 69811712112ff3c791db6c88617427d5c7389736
+    last_write_checksum: sha1:33a76c7ef71727fbcdfbf11b365dda1fcb46307f
+    pristine_git_object: 6428abe08335bc372578dcfde49a72e8928356b4
   models/components/contractlineentitlementblocker.go:
     id: e65d0a27caa7
     last_write_checksum: sha1:d7ef079c5b143545fd147bb26f7b19df8ba3212f
@@ -8422,4 +8422,4 @@ generatedTests:
   updateContract: "2026-12-01T13:24:01Z"
   decideContract: "2026-12-01T13:24:01Z"
   getContractProjected: "2026-12-01T13:24:01Z"
-releaseNotes: "## Go SDK Changes:\n* `Client.Contracts.CreateContract()`: \n  *  `request.Request.IdempotencyKey` **Added**\n"
+releaseNotes: "## Go SDK Changes:\n* `Client.Contracts.CreateContract()`: \n  *  `request.Request.Lines[].union(ContractItemLineEntry).ReplacesLineId` **Added**\n  *  `response.Lines[].ReplacesLineId` **Added**\n* `Client.Contracts.ListContracts()`:  `response.Data[].Lines[].ReplacesLineId` **Added**\n* `Client.Contracts.GetContract()`:  `response.Lines[].ReplacesLineId` **Added**\n* `Client.Contracts.UpdateContract()`: \n  *  `request.Body.Lines[]` **Changed**\n  *  `response.Lines[].ReplacesLineId` **Added**\n* `Client.Contracts.DecideContract()`:  `response.Lines[].ReplacesLineId` **Added**\n"

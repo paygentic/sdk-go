@@ -4,6 +4,7 @@ package components
 
 import (
 	"github.com/paygentic/sdk-go/internal/utils"
+	"github.com/paygentic/sdk-go/optionalnullable"
 	"time"
 )
 
@@ -44,6 +45,8 @@ type ContractLine struct {
 	OutsideScopeLabel *string             `json:"outsideScopeLabel"`
 	// Whether the line is copied into the contract's renewal: `include` copies it, `exclude` ends it with the contract.
 	Renewal *ContractLineRenewal `json:"renewal,omitzero"`
+	// The line whose billing this one continues, if any: the line it replaced, or, when that line was itself new in the same change and never billed, the line that one replaced. It billed from that line's next billing moment.
+	ReplacesLineID optionalnullable.OptionalNullable[string] `json:"replacesLineId,omitzero"`
 }
 
 func (c ContractLine) MarshalJSON() ([]byte, error) {
@@ -209,4 +212,11 @@ func (c *ContractLine) GetRenewal() *ContractLineRenewal {
 		return nil
 	}
 	return c.Renewal
+}
+
+func (c *ContractLine) GetReplacesLineID() optionalnullable.OptionalNullable[string] {
+	if c == nil {
+		return nil
+	}
+	return c.ReplacesLineID
 }
